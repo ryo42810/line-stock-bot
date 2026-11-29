@@ -1,5 +1,6 @@
 """X投稿用の画像づくりと、Xへの自動投稿"""
 import datetime
+import json
 import os
 import re
 import subprocess
@@ -792,6 +793,25 @@ def post_to_x(text, image=None):
     return res.json()["data"]["id"]
 
 
+DO_LOG_FILE = "do_log.jsonl"  # Xに出した・はじいた・失敗した投稿の記録（1行＝1件。くじらチームのPDCAで使う）
+DO_LOG_HEAD = 40  # 記録に残す本文のはじめの長さ
+
+
+def log_do(text, result, detail="", now=None):
+    """Xへの投稿の結果を1行で残す。result: posted（出した）/ blocked（チェックではじいた）/ failed（失敗）
+    記録に失敗しても、投稿は止めない"""
+    try:
+        now = now or datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+        row = {
+            "date": now.strftime("%Y-%m-%d"), "time": now.strftime("%H:%M"), "result": result,
+            "head": " ".join(text.split())[:DO_LOG_HEAD], "detail": detail,
+        }
+        with open(DO_LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(json.dumps(row, ensure_ascii=False) + "\n")
+    except Exception as e:
+        print("投稿の記録に失敗:", e)
+
+
 def post_all_to_x(posts):
     """[(文章, 画像パス or None), ...] を間隔をあけて順に投稿。結果の文言を返す"""
     if not x_enabled():
@@ -803,6 +823,7 @@ def post_all_to_x(posts):
         if problem:
             print(f"X投稿をスキップ: {problem}")
             results.append(f"⏭ スキップ（{problem}）")
+            log_do(text, "blocked", problem)
             continue
         if i > 0:
             time.sleep(X_POST_INTERVAL_MIN * 60)
@@ -810,7 +831,9 @@ def post_all_to_x(posts):
             post_id = post_to_x(text, image)
             print("Xに投稿しました:", post_id)
             results.append(f"✅ 投稿 https://x.com/i/web/status/{post_id}")
+            log_do(text, "posted", f"https://x.com/i/web/status/{post_id}")
         except Exception as e:
             print("X投稿に失敗:", e)
             results.append(f"⚠️ 失敗（{str(e)[:80]}）")
+            log_do(text, "failed", str(e)[:80])
     return "Xへの自動投稿\n" + "\n".join(results) if results else ""
