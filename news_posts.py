@@ -207,6 +207,11 @@ def fallback_post(picked, when, market_rows=()):
     return "\n\n".join(blocks)
 
 
+def has_content(picked):
+    """1社でも「何がどう変わったか」を読み取れていれば True（全社が「〇〇を発表」だけなら、中身のない投稿になる）"""
+    return any((d.get("point") or "").strip() not in ("", f"{d['kind']}を発表") for d in picked)
+
+
 def write_news(tools, client, model, picked, when, today, market_rows=()):
     """PDFの1ページ目を読んで、各社の一言（point）と投稿文を作る。失敗したらタイトルだけで作る"""
     for d in picked:
@@ -298,7 +303,14 @@ def build(tools, client, model, tdnet_items, today, state, when, held=(), market
         return {}
     picked = choose(news, cap_rank(tools))
     print(f"株ニュースに使う会社: {[(d['code'], d['kind'], d['rank']) for d in picked]}")
-    post = tools.format_x_post(write_news(tools, client, model, picked, when, today, market_rows))
+    raw = write_news(tools, client, model, picked, when, today, market_rows)
+    if not has_content(picked):
+        # 資料から中身を読み取れなかった（「〇〇を発表」としか書けない）ときは、Xにもラインにも出さない（くじらチームの共通ガイドライン5）
+        print(f"株ニュース: 中身を読み取れなかったので、今回は出しません: {[(d['code'], d['kind']) for d in picked]}")
+        for d in picked:
+            news_state["posted"][doc_key(d)] = today.isoformat()  # 同じ開示を何度も選び直さない
+        return {}
+    post = tools.format_x_post(raw)
     if any(d["code"] in held for d in picked):
         post = post.rstrip() + ("\n\n※保有中の銘柄です" if len(picked) == 1 else "\n\n※この中に保有中の銘柄があります")
     stocks = []

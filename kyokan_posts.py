@@ -13,7 +13,7 @@
 - チャットのスキル「投稿文作成」で作った投稿も、このファイルに source="chat" で入れれば同じように出る
 
 ストックの1件： {"id", "type", "theme", "post", "source", "created", "status", "date", "time"}
-status： pending（出番待ち）→ queued（その日の予約に並べた）→ posted（出した）
+status： pending（出番待ち）→ queued（その日の予約に並べた）→ posted（出した）／blocked（出す前のチェックではじかれた）
 """
 import difflib
 import json
@@ -271,7 +271,9 @@ def reconcile(items, queue, today):
         result = status.get((item.get("date"), item.get("time")))
         if result == "posted":
             item["status"] = "posted"
-        elif result == "skipped" or (result is None and item.get("date", "") < today.isoformat()):
+        elif result == "blocked":
+            item["status"] = "blocked"  # 出す前のチェックではじかれた。直さないかぎり何度出しても同じなので、出番待ちには戻さない
+        elif result in ("skipped", "failed") or (result is None and item.get("date", "") < today.isoformat()):
             item.update(status="pending", date="", time="")
 
 
