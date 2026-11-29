@@ -94,5 +94,35 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(first_patch[2]["children"][0]["type"], "quote")
 
 
+class DoLogTest(unittest.TestCase):
+    """Xに出した・はじいた・失敗した投稿を、1行ずつ記録する"""
+
+    def test_log_rows(self):
+        import datetime
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "do_log.jsonl")
+            posts = [("東宝、年初来高値かぁ。\n映画の優待って強い。", None), ("気になる人はフォローしてね", None), ("失敗する投稿", None)]
+
+            def fake_post(text, image=None):
+                if "失敗" in text:
+                    raise RuntimeError("投稿失敗 500")
+                return "123"
+
+            with mock.patch.object(x_media, "DO_LOG_FILE", path), mock.patch.object(x_media, "x_enabled", lambda: True), \
+                    mock.patch.object(x_media, "post_to_x", fake_post), mock.patch.object(x_media.time, "sleep", lambda s: None):
+                x_media.post_all_to_x(posts)
+            rows = [json.loads(line) for line in open(path, encoding="utf-8")]
+        self.assertEqual([r["result"] for r in rows], ["posted", "blocked", "failed"])
+        self.assertEqual(rows[0]["head"], "東宝、年初来高値かぁ。 映画の優待って強い。")
+        self.assertTrue(rows[0]["detail"].endswith("/status/123"))
+        self.assertIn("反応を頼む", rows[1]["detail"])
+        self.assertRegex(rows[0]["date"], r"^\d{4}-\d{2}-\d{2}$")
+
+    def test_log_failure_does_not_stop_posting(self):
+        with mock.patch.object(x_media, "DO_LOG_FILE", "/no/such/dir/do_log.jsonl"):
+            x_media.log_do("本文", "posted")  # 例外を出さない
+
+
 if __name__ == "__main__":
     unittest.main()
