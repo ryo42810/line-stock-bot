@@ -21,6 +21,7 @@ import re
 import unicodedata
 
 import ai
+import kujira_rules
 import quick_posts
 import x_queue
 
@@ -31,11 +32,11 @@ BATCH = 15  # 1回に作り足す本数
 NUMBER_TYPES = ("kazu",)  # 仮の数字を使ってよい型
 CHAT_ONLY_TYPES = ("kazu",)  # チャットで作って検算したもの（source="chat"）だけ入れる型。botの作り足しでは作らない
 PREFER_AT = {"18:39": "kazu"}  # この枠（もとの時刻）は、ストックにこの型があれば先に出す
-ASK_WORDS = ("教えて", "リプで", "リプして", "いいねして", "フォローして", "リポストして", "保存して")  # 反応を頼む言い方（Xの収益化のルールで禁止）
+ASK_WORDS = kujira_rules.ASK_WORDS  # 反応を頼む言い方（Xの収益化のルールで禁止）。正本は kujira_rules.py
 SIMILAR = 0.6  # これ以上似ていたら同じ内容とみなす（0〜1）
-HASHTAGS = "#株 #株クラ"  # すべての投稿の最後に付ける（AIには書かせず、予約に並べるときにプログラムで付ける）
+HASHTAGS = kujira_rules.HASHTAGS  # すべての投稿の最後に付ける（AIには書かせず、予約に並べるときにプログラムで付ける）
 MAX_CHARS = 130  # 本文の長さの上限（全角で数える。ハッシュタグを付けても140字に収まるように）
-NG_WORDS = ("絶対上がる", "必ず上がる", "今すぐ買え", "買うべき", "儲かる", "爆益確定")
+NG_WORDS = kujira_rules.NG_WORDS  # 株価の断定・売買のすすめ。正本は kujira_rules.py
 
 # 伸びている株クラの投稿（2026/11 にXで調査）を参考にした5つの型
 TYPES = {
@@ -219,6 +220,7 @@ def generate(client, items, n=BATCH):
     lines = "\n".join(f"- [{TYPES.get(i.get('type'), {}).get('name', '')}] " + i["post"].replace("\n", " ") for i in past) or "（まだありません）"
     types = "\n\n".join(f"## {key}：{TYPES[key]['name']}\n{TYPES[key]['how']}\n例：\n{TYPES[key]['example']}" for key in BOT_TYPES)
     prompt = PROMPT.format(n=n, per=max(1, n // len(BOT_TYPES)), types=types, max_chars=MAX_CHARS, past=lines, type_keys="/".join(BOT_TYPES))
+    prompt += "\n" + kujira_rules.prompt_block()  # くじらチームの共通ルール（team/guideline.md）
     response = client.messages.create(effort="high", max_tokens=6000, messages=[{"role": "user", "content": prompt}])
     return parse(ai.text_of(response))
 

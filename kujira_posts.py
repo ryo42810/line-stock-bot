@@ -17,8 +17,10 @@ import unicodedata
 
 import yfinance as yf
 
+import kujira_rules
+
 PLAN = {0: "matome", 1: "one_yutai", 2: "kaisetsu", 3: "one_haito"}
-HASHTAGS = "#株 #株クラ"  # すべての投稿で、この2つにそろえる（2026/11/22に決定）
+HASHTAGS = kujira_rules.HASHTAGS  # すべての投稿で、この2つにそろえる（2026/11/22に決定）。正本は kujira_rules.py
 FEATURE_COOLDOWN_DAYS = 45  # 同じ銘柄を「今日の1銘柄」に出すのは、この日数あけてから
 FEATURE_KEEP_DAYS = 120
 

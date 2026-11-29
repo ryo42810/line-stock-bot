@@ -13,6 +13,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
+import kujira_rules  # noqa: E402
+
 IMAGE_DIR = "images"
 IMAGE_KEEP_DAYS = 14
 REPO = os.environ.get("GITHUB_REPOSITORY", "ryo42810/line-stock-bot")
@@ -22,7 +24,7 @@ BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 X_AUTO_POST = (os.environ.get("X_AUTO_POST") or "").strip().lower() == "on"
 X_KEYS = {k: (os.environ.get(k) or "").strip() for k in ("X_API_KEY", "X_API_SECRET", "X_ACCESS_TOKEN", "X_ACCESS_TOKEN_SECRET")}
 X_POST_INTERVAL_MIN = 30  # 同時に何本も出すと伸びにくいので、投稿の間隔をあける
-X_NG_WORDS = ["絶対上がる", "必ず上がる", "絶対に上がる", "今すぐ買え", "買うべき", "儲かる"]
+X_NG_WORDS = list(kujira_rules.NG_WORDS)  # 正本は kujira_rules.py
 
 # トンマナ（アカウントの画像と統一：白背景・ダークネイビー・スカイブルー・ゴールド・フォレストグリーン）
 COLORS = {
@@ -754,10 +756,8 @@ def check_post(text):
         return "空の投稿"
     if "http" in text:
         return "URLが入っている（URL付きの投稿は料金が約13倍）"
-    hit = [w for w in X_NG_WORDS if w in text]
-    if hit:
-        return f"NGワード {hit}"
-    return ""
+    # 反応を頼む言い方・株価の断定（くじらチームの共通ルール。どの型の投稿にも当てる）
+    return kujira_rules.problem_of(text)
 
 
 def post_to_x(text, image=None):
