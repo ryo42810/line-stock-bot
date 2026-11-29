@@ -112,7 +112,8 @@ class DoLogTest(unittest.TestCase):
             with mock.patch.object(x_media, "DO_LOG_FILE", path), mock.patch.object(x_media, "x_enabled", lambda: True), \
                     mock.patch.object(x_media, "post_to_x", fake_post), mock.patch.object(x_media.time, "sleep", lambda s: None):
                 x_media.post_all_to_x(posts)
-            rows = [json.loads(line) for line in open(path, encoding="utf-8")]
+            with open(path, encoding="utf-8") as f:
+                rows = [json.loads(line) for line in f]
         self.assertEqual([r["result"] for r in rows], ["posted", "blocked", "failed"])
         self.assertEqual(rows[0]["head"], "東宝、年初来高値かぁ。 映画の優待って強い。")
         self.assertTrue(rows[0]["detail"].endswith("/status/123"))
@@ -122,6 +123,34 @@ class DoLogTest(unittest.TestCase):
     def test_log_failure_does_not_stop_posting(self):
         with mock.patch.object(x_media, "DO_LOG_FILE", "/no/such/dir/do_log.jsonl"):
             x_media.log_do("本文", "posted")  # 例外を出さない
+
+
+class FixesTest(unittest.TestCase):
+    """中身のない株ニュースを出さない／はじかれた投稿を「出した」扱いにしない"""
+
+    def test_news_without_content_is_not_posted(self):
+        import news_posts
+        empty = [{"code": "9009", "kind": "業績修正", "point": "業績修正を発表"}]
+        mixed = empty + [{"code": "2802", "kind": "増配", "point": "年間配当を60円から70円に増額"}]
+        self.assertFalse(news_posts.has_content(empty))
+        self.assertFalse(news_posts.has_content([{"code": "1", "kind": "増配", "point": ""}]))
+        self.assertTrue(news_posts.has_content(mixed))
+
+    def test_blocked_post_does_not_return_to_stock(self):
+        import datetime
+        today = datetime.date(2026, 11, 30)
+        items = [
+            {"type": "flip", "status": "queued", "date": "2026-11-30", "time": "07:21"},
+            {"type": "join", "status": "queued", "date": "2026-11-30", "time": "12:10"},
+            {"type": "kazu", "status": "queued", "date": "2026-11-30", "time": "18:39"},
+        ]
+        queue = [
+            {"date": "2026-11-30", "time": "07:21", "status": "blocked"},
+            {"date": "2026-11-30", "time": "12:10", "status": "failed"},
+            {"date": "2026-11-30", "time": "18:39", "status": "posted"},
+        ]
+        kyokan_posts.reconcile(items, queue, today)
+        self.assertEqual([i["status"] for i in items], ["blocked", "pending", "posted"])
 
 
 if __name__ == "__main__":

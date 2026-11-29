@@ -196,7 +196,8 @@ def run(now_fn, post_fn, notify, enabled=True, early_limit_min=300, sleep=time.s
             notify(f"⏭ {item['time']}に出す予定だったXの投稿は、起動が{now:%H:%M}まで遅れたため見送りました。\n使うときは、LINEに届いている下書きをコピーして投稿してください。")
         else:
             result = post_fn([(item["post"], image)])
-            item["status"] = "posted"
+            # チェックではじいた投稿・失敗した投稿を「出した」扱いにしない（共感ポストのストックと、毎日のPDCAの数え方に効く）
+            item["status"] = "blocked" if "⏭ スキップ" in result else "failed" if "⚠️ 失敗" in result else "posted"
             last_posted = now_fn()
             if "⚠️" in result or "⏭" in result:
                 notify(result)
