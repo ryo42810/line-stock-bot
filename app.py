@@ -21,6 +21,7 @@ import earnings_calendar
 import earnings_watch
 import week_ahead
 import kujira_posts
+import kujira_rules
 import news_posts
 import x_queue
 import kyokan_posts
@@ -110,10 +111,12 @@ X_POST_STYLE = """## X投稿の書き方（共通）
 - 「使ってみた」「もらった」「買った」などの体験談は書かない（事実ではないため）
 - 実在の人物の発言や口コミを作らない
 - 「絶対上がる」「今すぐ買え」など、株価の断定や売買の指示はしない。強い言い切りは、事実や注目度についてだけ使う"""
+# くじらチームの共通ルール（team/guideline.md の「書かないこと」）を、すべてのX投稿の依頼文に足す
+X_POST_STYLE += "\n\n" + kujira_rules.prompt_block()
 
 # Xのハッシュタグ（AIには書かせず、プログラムで最後の行に付ける）。すべての投稿で「#株 #株クラ」の2つにそろえる（2026/11/22に決定）
-X_HASHTAGS_MORNING = "#株 #株クラ"
-X_HASHTAGS_EVENING = "#株 #株クラ"
+X_HASHTAGS_MORNING = kujira_rules.HASHTAGS
+X_HASHTAGS_EVENING = kujira_rules.HASHTAGS
 
 # 投稿の種類ごとの入り方（口調と合図はそろえつつ、入り方だけ作り分ける。2026/11/16に決定）
 X_GO = "じゃ、見ていこう🐳"

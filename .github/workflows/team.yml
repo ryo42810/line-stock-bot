@@ -1,0 +1,35 @@
+name: Team Guideline Sync
+
+# くじらチームの共通ガイドラインと指摘ログ（team/*.md）が main に入ったら、個人のNotionに写す（team_sync.py）
+# AI・LINE・Xは使わない。正本はリポジトリで、Notionは読むための写し
+on:
+  workflow_dispatch: # 手動実行用ボタン
+  push:
+    branches: [main]
+    paths:
+      - 'team/**'
+      - 'team_sync.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: team-guideline-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install requests
+        run: pip install requests
+      - name: Sync to Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PAGE_ID: ${{ secrets.NOTION_PAGE_ID }}
+        run: python team_sync.py
