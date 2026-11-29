@@ -20,6 +20,7 @@ import subprocess
 import time
 
 QUEUE_FILE = "x_queue.json"
+DO_LOG_FILE = "do_log.jsonl"  # x_media.DO_LOG_FILE と同じ（Xに出した・はじいた・失敗した投稿の記録）
 KEEP_DAYS = 7
 MIN_GAP_MIN = 30  # 遅れて2本が重なったときも、これだけ間隔をあける
 MAX_RUN_MIN = 320  # 1回の起動で動ける長さ（GitHub Actionsは1回6時間まで）
@@ -200,4 +201,4 @@ def run(now_fn, post_fn, notify, enabled=True, early_limit_min=300, sleep=time.s
             if "⚠️" in result or "⏭" in result:
                 notify(result)
         save(items, now.date())
-        push(f"Xの予約投稿を更新（{now:%m/%d %H:%M}）")
+        push(f"Xの予約投稿を更新（{now:%m/%d %H:%M}）", files=(DO_LOG_FILE,))  # 投稿の記録（do_log.jsonl）も一緒に保存する
