@@ -8959,5 +8959,168 @@
    ],
    "kenri_day": 0
   }
+ ],
+ "2026-11-30": [
+  {
+   "code": "9023",
+   "name": "東京メトロ",
+   "category": "好材料",
+   "price": 1446.0,
+   "buy": true,
+   "headline": "11/27引け後に自己株式取得を決定、需給改善期待",
+   "yutai": "200株以上で全線きっぷ3枚（年2回）、3月は地下鉄博物館招待券等の施設優待券も",
+   "kenri_months": [
+    3,
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "9446",
+   "name": "サカイＨＤ",
+   "category": "好材料",
+   "price": 616.0,
+   "buy": true,
+   "headline": "ToSTNeT-3による自己株式の買付けを発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "8025",
+   "name": "ツカモト",
+   "category": "懸念材料",
+   "price": 1508.0,
+   "buy": false,
+   "headline": "事業整理に伴う特別損失計上の見込みを開示",
+   "yutai": "100株以上で3,000円相当の優待品（ファッション・オリジナル品等）",
+   "kenri_months": [
+    3
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "6276",
+   "name": "シリウスＶ",
+   "category": "好材料",
+   "price": 272.0,
+   "buy": false,
+   "headline": "26年12月期の配当予想を修正し復配へ",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "6508",
+   "name": "明電舎",
+   "category": "好材料",
+   "price": 6881.0,
+   "buy": false,
+   "headline": "買い気配スタートで前週末12%高、勢い継続に注目",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "278A",
+   "name": "Terra Drone",
+   "category": "好材料",
+   "price": 5110.0,
+   "buy": false,
+   "headline": "買い気配から前週末15%超高、値上がり率上位",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "6166",
+   "name": "中村超硬",
+   "category": "好材料",
+   "price": 406.0,
+   "buy": false,
+   "headline": "一時ストップ高で12%高、注目度ランキング上位",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "6573",
+   "name": "ＣＲＡＶＩＡ",
+   "category": "好材料",
+   "price": 20.0,
+   "buy": true,
+   "headline": "さくらプロデュースのコスメ「PULMO」予約開始で急騰",
+   "yutai": "2026年6月見送り・12月未定（前回は自社商品20%割引、トークショー抽選招待）",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4369",
+   "name": "トリケミカル研究所",
+   "category": "決算",
+   "price": 2749.0,
+   "buy": false,
+   "headline": "本日第3四半期決算発表、半導体材料株の動向に注目",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3031",
+   "name": "ラクーンホールディングス",
+   "category": "決算",
+   "price": 638.0,
+   "buy": false,
+   "headline": "本日第2四半期決算を発表予定",
+   "yutai": "500株以上・1年以上継続保有で7,500円分のデジタルギフト（Amazonギフト等から選択）",
+   "kenri_months": [
+    4,
+    10
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7272",
+   "name": "ヤマハ発動機",
+   "category": "優待",
+   "price": 1768.0,
+   "buy": true,
+   "headline": "12月末権利の人気優待、配当利回り3.39%",
+   "yutai": "1年以上保有で1,000ポイント（名産品・観戦チケット等と交換、3年以上で3,000P）",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "3197",
+   "name": "すかいらーくホールディングス",
+   "category": "優待",
+   "price": 3735.0,
+   "buy": true,
+   "headline": "12月末権利の食事券優待、人気ランキング上位",
+   "yutai": "半年以上継続保有でグループ店舗の食事優待2,000円分、ポイント付与率加算",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4755",
+   "name": "楽天グループ",
+   "category": "優待",
+   "price": 542.5,
+   "buy": false,
+   "headline": "12月末権利の人気優待、最低投資金額5.42万円",
+   "yutai": "100株以上で6ヵ月間無料（継続特典で追加6ヵ月無料）",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  }
  ]
 }
