@@ -9122,5 +9122,201 @@
    ],
    "kenri_day": 0
   }
+ ],
+ "2026-12-01": [
+  {
+   "code": "2593",
+   "name": "伊藤園",
+   "category": "決算",
+   "price": 3276.0,
+   "buy": false,
+   "headline": "本日12月1日に第2四半期決算を発表予定",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "6305",
+   "name": "日立建機",
+   "category": "好材料",
+   "price": 5011.0,
+   "buy": true,
+   "headline": "株式分割と株主優待品の贈呈を発表。配当予想も修正",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9934",
+   "name": "因幡電産",
+   "category": "好材料",
+   "price": 2599.0,
+   "buy": true,
+   "headline": "増配と自己株式取得をあわせて発表し株主還元を強化",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "8887",
+   "name": "シーラホールディングス",
+   "category": "好材料",
+   "price": 291.0,
+   "buy": true,
+   "headline": "配当予想を修正し増配を発表",
+   "yutai": "利回りくんコイン（200株で1,000コイン=1,000円相当、株数に応じ増額）。長期保有で追加贈呈",
+   "kenri_months": [
+    11
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "3933",
+   "name": "チエル",
+   "category": "好材料",
+   "price": 469.0,
+   "buy": true,
+   "headline": "ToSTNeT-3による自社株買いと自己株式の消却を発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "7723",
+   "name": "愛知時計電機",
+   "category": "好材料",
+   "price": 2667.0,
+   "buy": false,
+   "headline": "ToSTNeT-3による自己株式の取得を発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4025",
+   "name": "多木化学",
+   "category": "好材料",
+   "price": 5740.0,
+   "buy": false,
+   "headline": "自己株式取得に係る事項の決定を発表",
+   "yutai": "買い物券・プリペイドカード1,000円分（400株以上3,000円分）",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4369",
+   "name": "トリケミカル研究所",
+   "category": "好材料",
+   "price": 2848.0,
+   "buy": false,
+   "headline": "3Q累計は半導体需要拡大で営業利益20.4%増と好調",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3402",
+   "name": "東レ",
+   "category": "好材料",
+   "price": 1451.5,
+   "buy": false,
+   "headline": "レーティング強気継続、目標株価1,800円に引き上げ",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3329",
+   "name": "東和フードサービス",
+   "category": "好材料",
+   "price": 2094.0,
+   "buy": false,
+   "headline": "中間期は増収増益で売上高は過去最高を記録",
+   "yutai": "自社店舗優待券500円×3枚またはアプリ1,500ポイント（株数に応じ増加）",
+   "kenri_months": [
+    4,
+    10
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7630",
+   "name": "壱番屋",
+   "category": "懸念材料",
+   "price": 1206.0,
+   "buy": false,
+   "headline": "期末配当予想を無配に修正し、株主優待制度も廃止",
+   "yutai": "自社店舗で使える優待券1,000円相当（株数に応じ増加）",
+   "kenri_months": [
+    2,
+    8
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7865",
+   "name": "ピープル",
+   "category": "懸念材料",
+   "price": 253.0,
+   "buy": false,
+   "headline": "配当予想を無配に修正。3Q累計は減収で最終赤字拡大",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "5184",
+   "name": "ニチリン",
+   "category": "懸念材料",
+   "price": 3875.0,
+   "buy": false,
+   "headline": "減損損失の計上と連結業績予想の修正を発表",
+   "yutai": "1年以上継続保有で選べる交換先1,000円分（3年以上3,000円分、株数で増額）",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "9889",
+   "name": "JBCCホールディングス",
+   "category": "懸念材料",
+   "price": 2009.0,
+   "buy": false,
+   "headline": "株式の売り出しを発表し売り気配、自己株取得も併せて発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3031",
+   "name": "ラクーンホールディングス",
+   "category": "懸念材料",
+   "price": 618.0,
+   "buy": false,
+   "headline": "中間期は増収も販管費増で営業利益44.1%減",
+   "yutai": "1年以上継続保有でデジタルギフト等7,500円分（1,000株以上15,000円分）",
+   "kenri_months": [
+    4,
+    10
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "6654",
+   "name": "不二電機工業(株)",
+   "category": "買い場候補",
+   "price": 1068.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "プリペイドカード500円分（3年以上1,000円分、株数で増額）",
+   "kenri_months": [
+    1,
+    7
+   ],
+   "kenri_day": 0
+  }
  ]
 }
