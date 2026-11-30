@@ -8,11 +8,12 @@
 - 6つ目の「仮の数字で見方を変える」の型（kazu）だけ、仮の数字（「仮に」「〜とする」などの、実在の銘柄を指さない数字）を使ってよい
   - この型は、チャットで作って検算したもの（source="chat"）だけをストックに入れる。botの自動作り足し（refill）では作らない
   - 18:39ごろの枠は、ストックにこの型があれば先に出す（2026/11/22の投稿で、この型の反応が良かったため）
+- 実験の対象の投稿（exp に実験の番号。例："E001"）は、同じ型の出番待ちの中でいちばん先に出す（PDCAボードの実験を早く判定するため。2026/11/30）
 - 過去に作った投稿（出したもの・ストック中のもの）と似ている投稿は、作り足すときにはじく
 - 投稿の最後には、かならず HASHTAGS（#株 #株クラ）を付ける。ストックには本文だけを持つ
 - チャットのスキル「投稿文作成」で作った投稿も、このファイルに source="chat" で入れれば同じように出る
 
-ストックの1件： {"id", "type", "theme", "post", "source", "created", "status", "date", "time"}
+ストックの1件： {"id", "type", "theme", "post", "source", "created", "status", "date", "time"}（実験の対象なら "exp" も）
 status： pending（出番待ち）→ queued（その日の予約に並べた）→ posted（出した）／blocked（出す前のチェックではじかれた）
 """
 import difflib
@@ -32,6 +33,7 @@ BATCH = 15  # 1回に作り足す本数
 NUMBER_TYPES = ("kazu",)  # 仮の数字を使ってよい型
 CHAT_ONLY_TYPES = ("kazu",)  # チャットで作って検算したもの（source="chat"）だけ入れる型。botの作り足しでは作らない
 PREFER_AT = {"18:39": "kazu"}  # この枠（もとの時刻）は、ストックにこの型があれば先に出す
+EXP_ID = re.compile(r"^E\d{3}$")  # 実験の番号（PDCAボードの data/pdca/experiments の id）
 ASK_WORDS = kujira_rules.ASK_WORDS  # 反応を頼む言い方（Xの収益化のルールで禁止）。正本は kujira_rules.py
 SIMILAR = 0.6  # これ以上似ていたら同じ内容とみなす（0〜1）
 HASHTAGS = kujira_rules.HASHTAGS  # すべての投稿の最後に付ける（AIには書かせず、予約に並べるときにプログラムで付ける）
@@ -174,7 +176,7 @@ def problem_of(post, kind=""):
 
 
 def add(items, candidates, source, today):
-    """candidates: [{"type", "theme", "post"}, ...] のうち、出してよくて、かぶらないものだけをストックに足す。足したものを返す"""
+    """candidates: [{"type", "theme", "post"（, "exp"）}, ...] のうち、出してよくて、かぶらないものだけをストックに足す。足したものを返す"""
     added = []
     for c in candidates:
         post = (c.get("post") or "").strip()
@@ -189,11 +191,15 @@ def add(items, candidates, source, today):
         if is_duplicate(post, theme, items + added):
             print(f"共感ポストをはじきました（過去の投稿とかぶる）: {post[:30]}")
             continue
-        added.append({
+        item = {
             "id": f"{today:%Y%m%d}-{source}-{len(items) + len(added) + 1:03d}",
             "type": kind, "theme": theme, "post": post, "source": source,
             "created": today.isoformat(), "status": "pending", "date": "", "time": "",
-        })
+        }
+        exp = (c.get("exp") or "").strip()
+        if source == "chat" and EXP_ID.match(exp):  # 実験の対象の印は、チャットで作ったものだけに付ける
+            item["exp"] = exp
+        added.append(item)
     items.extend(added)
     return added
 
@@ -243,11 +249,11 @@ def refill(items, today, client_fn, notify):
 
 
 def pick(items, last_type, prefer=""):
-    """出番待ちから1本選ぶ。チャットで作ったものを先に、前と同じ型は避ける。prefer の型があれば、それをいちばん先にする"""
+    """出番待ちから1本選ぶ。実験の対象を先に、次にチャットで作ったものを先に、前と同じ型は避ける。prefer の型があれば、それをいちばん先にする"""
     pending = [i for i in items if i.get("status") == "pending"]
     if not pending:
         return None
-    pending.sort(key=lambda i: (i.get("source") != "chat", i.get("created", ""), i.get("id", "")))
+    pending.sort(key=lambda i: (not i.get("exp"), i.get("source") != "chat", i.get("created", ""), i.get("id", "")))
     if prefer:
         first = next((i for i in pending if i.get("type") == prefer), None)
         if first:

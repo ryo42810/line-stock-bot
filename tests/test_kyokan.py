@@ -152,6 +152,31 @@ class KyokanTest(unittest.TestCase):
         k.add(items, POSTS[3:4], "chat", today)
         self.assertEqual(k.pick(items, "")["source"], "chat")
 
+    def test_experiment_posts_go_first_in_evening_slot(self):
+        """実験の対象（exp）の仮の数字は、先に入った仮の数字より先に出る（2026/11/30）"""
+        today = datetime.date(2026, 11, 22)
+        later = datetime.date(2026, 11, 30)
+        items = []
+        k.add(items, [KAZU], "chat", today)
+        exp_post = {"type": "kazu", "theme": "長期保有", "exp": "E001",
+                    "post": "仮に、優待の条件が3年保有だとする\n\n今日買っても\n受け取れるのは3年後"}
+        k.add(items, [exp_post], "chat", later)
+        self.assertEqual(items[-1]["exp"], "E001")
+        self.assertEqual(k.pick(items, "", prefer="kazu")["exp"], "E001")
+        # 実験の印が無ければ、今までどおり古い順
+        items[-1].pop("exp")
+        self.assertEqual(k.pick(items, "", prefer="kazu")["theme"], "手取り")
+
+    def test_experiment_mark_only_for_chat_and_valid_id(self):
+        today = datetime.date(2026, 11, 22)
+        items = []
+        bot = dict(POSTS[0], exp="E001")
+        bad = dict(POSTS[1], exp="E1")
+        k.add(items, [bot], "bot", today)
+        k.add(items, [bad], "chat", today)
+        self.assertNotIn("exp", items[0])
+        self.assertNotIn("exp", items[1])
+
     def test_queue_runs_prepare_and_posts_at_its_time(self):
         client = FakeClient([POSTS])
         now = [at(22, 7, 0)]
