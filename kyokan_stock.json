@@ -448,7 +448,8 @@
   "created": "2026-11-30",
   "status": "pending",
   "date": "",
-  "time": ""
+  "time": "",
+  "exp": "E001"
  },
  {
   "id": "20261130-chat-042",
@@ -459,6 +460,7 @@
   "created": "2026-11-30",
   "status": "pending",
   "date": "",
-  "time": ""
+  "time": "",
+  "exp": "E001"
  }
 ]
