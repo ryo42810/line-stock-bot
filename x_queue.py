@@ -11,6 +11,10 @@
 
 GitHub Actionsの定時実行は数時間遅れることが多いので、この回は1時間おきに予約してあり、
 起動できた回が次の時刻まで待つ（待てるのは5時間まで）。出すものが無ければ何もしないで終わる。
+
+1時間おきの予約は、実際には1日2〜3回しか起動しないことがある（12/1の12:34〜12/2の6:24、12/2の8:33から夕方まで起動なし）。
+そこで relay=True のときは、今日の予約が残ったまま待ち切れなくなったら "relay" を返し、
+ワークフローが次の回を自分で起動して待ちを引き継ぐ（x_queue.yml の「次の回に引き継ぐ」。改善案 #4、2026/12/02）。
 """
 import datetime
 import hashlib
@@ -24,6 +28,8 @@ DO_LOG_FILE = "do_log.jsonl"  # x_media.DO_LOG_FILE と同じ（Xに出した・
 KEEP_DAYS = 7
 MIN_GAP_MIN = 30  # 遅れて2本が重なったときも、これだけ間隔をあける
 MAX_RUN_MIN = 320  # 1回の起動で動ける長さ（GitHub Actionsは1回6時間まで）
+RELAY_CHECK_MIN = 15  # 引き継ぎを待つあいだ、これだけおきに最新の記録を見直す（あとから早い時刻の予約が入っても拾う）
+RELAY_FLAG = "x_queue_relay.flag"  # 次の回に引き継ぐ目印（ワークフローがこれを見て次の回を起動する）
 # まだ投稿が並んでいなくても、この時刻に向けて待つ（朝・夕方の回が、待っているあいだに並べる）
 ANCHORS = {"midday": datetime.time(11, 47), "close": datetime.time(15, 58), "evening": datetime.time(18, 4)}
 JITTER_MIN = 8  # 日ごとにずらす幅（0〜この分だけ後ろへ）
@@ -132,10 +138,12 @@ def next_item(items, now):
     return min(pending, key=lambda i: i["time"]) if pending else None
 
 
-def run(now_fn, post_fn, notify, enabled=True, early_limit_min=300, sleep=time.sleep, weekday_only=True, prepare=None, refresh=None):
+def run(now_fn, post_fn, notify, enabled=True, early_limit_min=300, sleep=time.sleep, weekday_only=True, prepare=None, refresh=None, relay=False):
     """予約を時刻どおりに出す。now_fn: いまの時刻（JST）/ post_fn: [(文章, 画像)] を投稿して結果の文言を返す / notify: LINEに知らせる
     prepare: 最初に1回呼ぶ（共感ポストの今日の分を予約に並べる。kyokan_posts.prepare）
-    refresh: 待ちから戻るたびに呼ぶ（その時刻にならないと作れない投稿を並べる。quick_posts.prepare）"""
+    refresh: 待ちから戻るたびに呼ぶ（その時刻にならないと作れない投稿を並べる。quick_posts.prepare）
+    relay: True なら、今日の予約が残っているのに待ち切れないとき、1回の起動の長さいっぱいまで待ってから "relay" を返す
+    （呼んだ側が次の回を起動する）。False なら今までどおり、すぐ終わってあとの回に任せる。それ以外は None を返す"""
     if not enabled:
         print("Xの自動投稿はオフなので、予約投稿は出しません")
         return
@@ -174,7 +182,16 @@ def run(now_fn, post_fn, notify, enabled=True, early_limit_min=300, sleep=time.s
                 return
             due, key = _at(now.date(), future[0][0].strftime("%H:%M"), tz), future[0][1]
         wait_sec = (due - now).total_seconds()
-        if wait_sec > early_limit_min * 60 or (due - started).total_seconds() > MAX_RUN_MIN * 60:
+        too_far = (due - started).total_seconds() > MAX_RUN_MIN * 60
+        if too_far and relay:
+            # 1時間おきの予約が起動しないことがあるので、待てるだけ待ってから次の回に引き継ぐ
+            rest = (started + datetime.timedelta(minutes=MAX_RUN_MIN) - now).total_seconds()
+            if rest > 60:
+                sleep(min(rest, RELAY_CHECK_MIN * 60))
+                continue  # 最新の記録を取り直す（待っているあいだに早い時刻の予約が入っていれば、そちらを出す）
+            print(f"次の予約（{due:%H:%M}）まで待ち切れないので、次の回に引き継ぎます")
+            return "relay"
+        if too_far or (not relay and wait_sec > early_limit_min * 60):
             print(f"次の予約（{due:%H:%M}）まで{wait_sec / 60:.0f}分あるので、この回はここで終わります（あとの回に任せます）")
             return
         if wait_sec > 0:

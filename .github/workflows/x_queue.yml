@@ -12,9 +12,12 @@ on:
     # 定時実行は5〜9時間遅れることが多いので、1時間おきに予約しておく。
     # 起動できた回が、次に出す時刻まで待つ（待てるのは5時間まで）。出すものが無ければすぐ終わる
     - cron: '20 * * * *'
+    # 実際には1日2〜3回しか起動しないことがある（12/1・12/2は夕方の予約が出ないまま時間切れ）。
+    # そのため、今日の予約が残ったまま待ち切れなかった回は、最後に次の回を自分で起動して待ちを引き継ぐ（下の「次の回に引き継ぐ」）
 
 permissions:
   contents: write # 予約投稿の記録（x_queue.json・kyokan_stock.json・quick_state.json）を保存するため
+  actions: write # 待ち切れなかったとき、次の回（このワークフロー）を起動して引き継ぐため
 
 concurrency:
   group: x-scheduled-posts
@@ -62,6 +65,14 @@ jobs:
       - name: Save state
         if: always()
         run: ./scripts/save_state.sh
+
+      - name: Hand over to the next run
+        # 今日の予約が残っているのに、この回の長さでは待ち切れなかったとき（app.py が x_queue_relay.flag を作る）。
+        # 次の回も同じように待ち、予約が無くなれば引き継がずに終わる。止めたいときは、この手順を消せば元に戻る
+        if: success() && hashFiles('x_queue_relay.flag') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run x_queue.yml --repo "${GITHUB_REPOSITORY}" --ref "${GITHUB_REF_NAME}"
 
       - name: Notify failure
         if: failure() && hashFiles('notified.flag') == ''
