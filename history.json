@@ -9318,5 +9318,180 @@
    ],
    "kenri_day": 0
   }
+ ],
+ "2026-12-02": [
+  {
+   "code": "7360",
+   "name": "オンデック",
+   "category": "好材料",
+   "price": 795.0,
+   "buy": false,
+   "headline": "26年11月期営業益予想を従来の2.7倍に上方修正しストップ高",
+   "yutai": "300株以上で電子ギフト10,000円相当（1pt=1円で各種電子マネー等に交換可）",
+   "kenri_months": [
+    11
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7380",
+   "name": "十六FG",
+   "category": "好材料",
+   "price": 2062.5,
+   "buy": true,
+   "headline": "業績予想と配当予想を上方修正し増配、急反発",
+   "yutai": "3月末200株以上でミネラルウォーター500ml24本、9月末1,000株以上で名産品カタログ",
+   "kenri_months": [
+    3,
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "9009",
+   "name": "京成電鉄",
+   "category": "好材料",
+   "price": 1614.5,
+   "buy": false,
+   "headline": "業績・配当予想の上方修正を発表し反発",
+   "yutai": "100株以上で電車定期券式乗車証1枚（株数に応じ増加、各種商品に交換可）、長期保有でQUOカード追加",
+   "kenri_months": [
+    3,
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "141A",
+   "name": "トライアルホールディングス",
+   "category": "好材料",
+   "price": 3630.0,
+   "buy": false,
+   "headline": "孫会社株式譲渡で特別利益計上、業績予想修正と増配",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "8876",
+   "name": "リログループ",
+   "category": "好材料",
+   "price": 2418.0,
+   "buy": false,
+   "headline": "ダルトン・インベの大量保有が判明し大幅続伸",
+   "yutai": "100株以上で会員限定割引サービス（スタンダード会員）＋宿泊補助券1,000円分",
+   "kenri_months": [
+    3
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "9213",
+   "name": "セイファート",
+   "category": "好材料",
+   "price": 932.0,
+   "buy": false,
+   "headline": "2万1000円分の株主優待導入を好感し買い気配",
+   "yutai": "200株以上で買い物券・プリペイドカード21,000円分",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7953",
+   "name": "菊水化学工業",
+   "category": "好材料",
+   "price": 402.0,
+   "buy": true,
+   "headline": "ToSTNeT-3による自己株式の取得を発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3261",
+   "name": "グラン",
+   "category": "好材料",
+   "price": 427.0,
+   "buy": false,
+   "headline": "新たに自己株式の取得を発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "2593",
+   "name": "伊藤園",
+   "category": "好材料",
+   "price": 3298.0,
+   "buy": false,
+   "headline": "中間決算で営業益22%増、天候不順でも増益確保",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "206A",
+   "name": "PRISM BioLab",
+   "category": "懸念材料",
+   "price": 81.0,
+   "buy": false,
+   "headline": "新株・新株予約権で6.6億円調達、希薄化懸念で急落",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9889",
+   "name": "JBCCホールディングス",
+   "category": "懸念材料",
+   "price": 2073.0,
+   "buy": false,
+   "headline": "株式の売り出しを発表し売り気配、自己株取得も併せて発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3003",
+   "name": "ヒューリック",
+   "category": "優待",
+   "price": 1970.5,
+   "buy": false,
+   "headline": "12月末権利の人気優待、配当利回り3.57%と高水準",
+   "yutai": "300株以上・2年以上継続保有でカタログギフト6,000円相当（3,000円相当2点）",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "3197",
+   "name": "すかいらーくホールディングス",
+   "category": "優待",
+   "price": 3697.0,
+   "buy": false,
+   "headline": "12月末権利の食事券優待、食事券カテゴリー人気2位",
+   "yutai": "100株以上・半年以上継続保有で自社グループ店舗の食事優待2,000円分（年2回）＋ポイント付与率加算",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7893",
+   "name": "株)プロネクサス 7893 東証PRM 1,006 +2 ( +0.20 % )",
+   "category": "買い場候補",
+   "price": 1004.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "100株以上で買い物券・プリペイドカード500円分（保有年数に応じ最大3,000円分）",
+   "kenri_months": [
+    3
+   ],
+   "kenri_day": 0
+  }
  ]
 }
