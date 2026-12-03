@@ -279,7 +279,8 @@ def reconcile(items, queue, today):
             item["status"] = "posted"
         elif result == "blocked":
             item["status"] = "blocked"  # 出す前のチェックではじかれた。直さないかぎり何度出しても同じなので、出番待ちには戻さない
-        elif result in ("skipped", "failed") or (result is None and item.get("date", "") < today.isoformat()):
+        elif result in ("skipped", "failed") or (result in (None, "pending") and item.get("date", "") < today.isoformat()):
+            # 前の日以前の予約が pending のまま（起動しないまま時間切れ）も、出番待ちに戻す（改善案 #5。12/1〜12/2 に041・042が queued のまま止まった）
             item.update(status="pending", date="", time="")
 
 

@@ -140,6 +140,17 @@ class KyokanTest(unittest.TestCase):
         self.assertNotEqual(stock[queue[1]["post"]]["status"], "skipped")
         self.assertIn(stock[queue[1]["post"]]["status"], ("pending", "queued"))
 
+    def test_post_left_pending_yesterday_goes_back_to_stock(self):
+        # 予約の回が起動しないまま前の日が終わった（x_queue.json では pending のまま）。ストックの queued も出番待ちに戻す
+        items = [{"id": "a", "type": "kazu", "post": "A", "status": "queued", "date": "2026-11-22", "time": "18:44"},
+                 {"id": "b", "type": "kazu", "post": "B", "status": "queued", "date": "2026-11-23", "time": "12:34"}]
+        queue = [{"date": "2026-11-22", "time": "18:44", "status": "pending"},
+                 {"date": "2026-11-23", "time": "12:34", "status": "pending"}]
+        k.reconcile(items, queue, datetime.date(2026, 11, 23))
+        self.assertEqual(items[0]["status"], "pending")
+        self.assertEqual(items[0]["date"], "")
+        self.assertEqual(items[1]["status"], "queued")  # 今日の分はまだ出る見込みがあるので、そのまま
+
     def test_late_start_skips_slots_already_past(self):
         client = FakeClient([POSTS])
         k.prepare(at(22, 10, 0), lambda: client, self.lines.append)
