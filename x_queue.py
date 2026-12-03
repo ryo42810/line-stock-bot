@@ -15,6 +15,7 @@ GitHub Actionsの定時実行は数時間遅れることが多いので、この
 1時間おきの予約は、実際には1日2〜3回しか起動しないことがある（12/1の12:34〜12/2の6:24、12/2の8:33から夕方まで起動なし）。
 そこで relay=True のときは、今日の予約が残ったまま待ち切れなくなったら "relay" を返し、
 ワークフローが次の回を自分で起動して待ちを引き継ぐ（x_queue.yml の「次の回に引き継ぐ」。改善案 #4、2026/12/02）。
+今日の予約が無くなったあと（夜・土日）も引き継ぎを続け、朝の予約の前に回が途切れないようにする（改善案 #6、2026/12/03。12/3の8:34が出なかったため）。
 """
 import datetime
 import hashlib
@@ -173,13 +174,18 @@ def run(now_fn, post_fn, notify, enabled=True, early_limit_min=300, sleep=time.s
             key = None
         else:
             # まだ並んでいない。次の決まった時刻が近ければ、そこまで待ってから見直す
-            if weekday_only and now.weekday() >= 5:
-                print("今日の予約はありません")
-                return
             future = sorted((t, k) for k, t in ANCHORS.items() if k not in waited_anchors and _at(now.date(), t.strftime("%H:%M"), tz) > now)
-            if not future:
-                print("今日の予約はもうありません")
-                return
+            if (weekday_only and now.weekday() >= 5) or not future:
+                if not relay:
+                    print("今日の予約はありません" if future else "今日の予約はもうありません")
+                    return
+                # 引き継ぎを切らさない（改善案 #6）。夜や土日も1つの回が待ち続け、次の日の朝の予約まで途切れないようにする
+                rest = (started + datetime.timedelta(minutes=MAX_RUN_MIN) - now).total_seconds()
+                if rest > 60:
+                    sleep(min(rest, RELAY_CHECK_MIN * 60))
+                    continue
+                print("いまは出す予約がないので、次の回に引き継ぎます")
+                return "relay"
             due, key = _at(now.date(), future[0][0].strftime("%H:%M"), tz), future[0][1]
         wait_sec = (due - now).total_seconds()
         too_far = (due - started).total_seconds() > MAX_RUN_MIN * 60

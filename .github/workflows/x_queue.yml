@@ -68,7 +68,7 @@ jobs:
 
       - name: Hand over to the next run
         # 今日の予約が残っているのに、この回の長さでは待ち切れなかったとき（app.py が x_queue_relay.flag を作る）。
-        # 次の回も同じように待ち、予約が無くなれば引き継がずに終わる。止めたいときは、この手順を消せば元に戻る
+        # 次の回も同じように待つ。夜・土日も途切れずに引き継ぐ（改善案 #6）。止めたいときは、この手順を消せば元に戻る（1時間おきの予約だけになる）
         if: success() && hashFiles('x_queue_relay.flag') != ''
         env:
           GH_TOKEN: ${{ github.token }}
