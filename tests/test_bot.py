@@ -192,9 +192,22 @@ class XQueueTest(unittest.TestCase):
         self.assertEqual([p[:2] for p in self.posted], [("12:34", "共感")])
         self.assertLessEqual(self.now - started, datetime.timedelta(minutes=x_queue.MAX_RUN_MIN))
         self.assertGreater(self.now - started, datetime.timedelta(minutes=x_queue.MAX_RUN_MIN - 2))  # すぐには終わらない（起動の空回りを防ぐ）
-        # 引き継いだ回が18:44に出す。予約が無くなれば引き継がない
-        self.assertIsNone(self.run_queue(self.now, relay=True))
+        # 引き継いだ回が18:44に出す。予約が無くなっても、夜のあいだ待ってから次の回に引き継ぐ（改善案 #6）
+        second = self.now
+        self.assertEqual(self.run_queue(self.now, relay=True), "relay")
         self.assertEqual([p[:2] for p in self.posted], [("12:34", "共感"), ("18:44", "仮の数字")])
+        self.assertGreater(self.now - second, datetime.timedelta(minutes=x_queue.MAX_RUN_MIN - 2))
+
+    def test_relay_keeps_going_overnight_and_posts_next_morning(self):
+        # 12/3の形：夜に予約が無くなっても回を切らさず、次の朝の予約（8:34）を出す
+        day2 = datetime.date(2026, 11, 18)
+        x_queue.enqueue(day2, [("08:34", "〇万円", None)], "10:30")
+        now = at(17, 22, 0)
+        for _ in range(4):  # 22:00から320分ずつ引き継ぐ
+            if self.run_queue(now, relay=True) != "relay":
+                break
+            now = self.now
+        self.assertEqual([p[:2] for p in self.posted], [("08:34", "〇万円")])
 
     def test_relay_picks_up_a_post_added_while_waiting(self):
         # 引き継ぎを待つあいだに、早い時刻の予約が入ったら（夕方の回が18:04を並べた）、そちらを先に出す
