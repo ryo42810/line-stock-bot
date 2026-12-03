@@ -2102,7 +2102,12 @@ def main():
             # 「〇万円あったら」（毎日2本）と大型株の値動き（平日の引け後）は、AIを使わずに作って並べる（quick_posts.py）
             prepare = lambda now: kyokan_posts.prepare(now, lambda: ai.Client("kyokan", now.date()), send_line_text)  # noqa: E731
             refresh = lambda now: quick_posts.prepare(sys.modules[__name__], now)  # noqa: E731
-            x_queue.run(now_jst, x_media.post_all_to_x, send_line_text, x_media.x_enabled(), EARLY_LIMIT_MIN, prepare=prepare, refresh=refresh)
+            # GitHub上では、待ち切れないときに次の回へ引き継ぐ（目印のファイルを見て、x_queue.yml が次の回を起動する）
+            on_actions = bool(os.environ.get("GITHUB_ACTIONS"))
+            result = x_queue.run(now_jst, x_media.post_all_to_x, send_line_text, x_media.x_enabled(), EARLY_LIMIT_MIN, prepare=prepare, refresh=refresh, relay=on_actions)
+            if result == "relay" and on_actions:
+                with open(x_queue.RELAY_FLAG, "w", encoding="utf-8") as f:
+                    f.write(now_jst().isoformat())
             return
         if mode == "topics":
             # 徹底解説のネタ候補（毎日16:00）。記録は topics_state.json に分けて持つ

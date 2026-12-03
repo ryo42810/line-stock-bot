@@ -101,7 +101,7 @@ class XQueueTest(unittest.TestCase):
         x_queue.QUEUE_FILE = self.old
         self.tmp.cleanup()
 
-    def run_queue(self, start):
+    def run_queue(self, start, relay=False):
         self.now = start
 
         def sleep(sec):
@@ -111,7 +111,7 @@ class XQueueTest(unittest.TestCase):
             self.posted.append((f"{self.now:%H:%M}", posts[0][0], posts[0][1]))
             return ""
 
-        x_queue.run(lambda: self.now, post, self.lines.append, sleep=sleep)
+        return x_queue.run(lambda: self.now, post, self.lines.append, sleep=sleep, relay=relay)
 
     def test_first_post_waits_until_its_time(self):
         waited = []
@@ -182,6 +182,46 @@ class XQueueTest(unittest.TestCase):
         x_queue.enqueue(today, [("18:00", "A", None), ("19:00", "B", None)], x_queue.EVENING_UNTIL)
         self.run_queue(at(17, 20, 10))
         self.assertEqual([p[:2] for p in self.posted], [("20:10", "A"), ("20:40", "B")])
+
+    def test_relay_hands_over_when_the_next_post_is_too_far(self):
+        # 12/1の形：12:34に出したあと、次は18:44。1回の起動（320分）では待ち切れないので、待てるだけ待って次の回に引き継ぐ
+        today = datetime.date(2026, 11, 17)
+        x_queue.enqueue(today, [("12:34", "共感", None), ("18:44", "仮の数字", None)], "21:30")
+        started = at(17, 12, 20)
+        self.assertEqual(self.run_queue(started, relay=True), "relay")
+        self.assertEqual([p[:2] for p in self.posted], [("12:34", "共感")])
+        self.assertLessEqual(self.now - started, datetime.timedelta(minutes=x_queue.MAX_RUN_MIN))
+        self.assertGreater(self.now - started, datetime.timedelta(minutes=x_queue.MAX_RUN_MIN - 2))  # すぐには終わらない（起動の空回りを防ぐ）
+        # 引き継いだ回が18:44に出す。予約が無くなれば引き継がない
+        self.assertIsNone(self.run_queue(self.now, relay=True))
+        self.assertEqual([p[:2] for p in self.posted], [("12:34", "共感"), ("18:44", "仮の数字")])
+
+    def test_relay_picks_up_a_post_added_while_waiting(self):
+        # 引き継ぎを待つあいだに、早い時刻の予約が入ったら（夕方の回が18:04を並べた）、そちらを先に出す
+        today = datetime.date(2026, 11, 17)
+        x_queue.enqueue(today, [("21:18", "〇万円", None)], "23:30")
+        old_sync = x_queue.sync
+
+        def arrive():
+            if self.now >= at(17, 17, 0) and len(x_queue.load()) == 1:
+                x_queue.sync = old_sync
+                x_queue.enqueue(today, [("17:30", "株ニュース", None)], x_queue.EVENING_UNTIL)
+
+        x_queue.sync = arrive
+        try:
+            self.assertEqual(self.run_queue(at(17, 13, 0), relay=True), "relay")
+        finally:
+            x_queue.sync = old_sync
+        self.assertEqual([p[:2] for p in self.posted], [("17:30", "株ニュース")])
+
+    def test_without_relay_nothing_changes(self):
+        # relay を付けない（手元で動かす）ときは、今までどおりすぐ終わって、あとの回に任せる
+        today = datetime.date(2026, 11, 17)
+        x_queue.enqueue(today, [("18:44", "仮の数字", None)], "21:30")
+        started = at(17, 12, 40)
+        self.assertIsNone(self.run_queue(started))
+        self.assertEqual(self.now, started)
+        self.assertEqual(self.posted, [])
 
     def test_morning_booking_from_the_evening_before(self):
         # 朝の回の予約は前の日の18:43から入っている。その回は次の日の分として扱い、早すぎるので何もしない
