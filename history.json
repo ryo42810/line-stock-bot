@@ -9493,5 +9493,197 @@
    ],
    "kenri_day": 0
   }
+ ],
+ "2026-12-04": [
+  {
+   "code": "9678",
+   "name": "カナモト",
+   "category": "好材料",
+   "price": 5520.0,
+   "buy": true,
+   "headline": "本決算で営業益25.6%増、増配と中計数値目標の上方修正を発表",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "5845",
+   "name": "全保連",
+   "category": "好材料",
+   "price": 1249.0,
+   "buy": false,
+   "headline": "通期営業益の上方修正と期末増配を発表し、注目度が急上昇",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "285A",
+   "name": "キオクシアHD",
+   "category": "好材料",
+   "price": 10370.0,
+   "buy": false,
+   "headline": "自己株式の取得枠設定を発表、売買代金・掲示板でも上位の注目株",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9008",
+   "name": "京王",
+   "category": "好材料",
+   "price": 719.2000122070312,
+   "buy": true,
+   "headline": "自己株式取得の決定を発表、株主還元強化で需給改善に期待",
+   "yutai": "電車全線優待乗車券2枚（100株・各回）、1,000株以上で株主優待券冊子等",
+   "kenri_months": [
+    3,
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "6592",
+   "name": "マブチモーター",
+   "category": "好材料",
+   "price": 1827.0,
+   "buy": true,
+   "headline": "ToSTNeT-3による自社株買いと自己株式消却の決定を発表",
+   "yutai": "1年以上継続保有で500円相当の品（株数・保有期間で増額）",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "6849",
+   "name": "日本光電",
+   "category": "好材料",
+   "price": 1484.5,
+   "buy": true,
+   "headline": "ToSTNeT-3による自己株式の取得を決定、還元策を評価か",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "5592",
+   "name": "くすりの窓口",
+   "category": "好材料",
+   "price": 2078.0,
+   "buy": false,
+   "headline": "期末配当予想の増額修正（増配）を発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4498",
+   "name": "サイバートラスト",
+   "category": "好材料",
+   "price": 1790.0,
+   "buy": false,
+   "headline": "米大手8社の耐量子暗号移行支持で急伸、値上がり率3位",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "6597",
+   "name": "HPCシステムズ",
+   "category": "好材料",
+   "price": 2398.0,
+   "buy": false,
+   "headline": "量子コンピュータの国家研究プロジェクト参画で10%超上昇",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "8081",
+   "name": "カナデン",
+   "category": "好材料",
+   "price": 2525.0,
+   "buy": false,
+   "headline": "映像セキュリティのビデオテクニカをグループ会社化、6日続伸",
+   "yutai": "買い物券・プリペイドカード500円分（1年以上保有で1,000円分）",
+   "kenri_months": [
+    3,
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "8887",
+   "name": "シーラHD",
+   "category": "好材料",
+   "price": 333.0,
+   "buy": false,
+   "headline": "27年5月期の年間配当予想を16円に増額",
+   "yutai": "利回りくんコイン1,000円分（200株、株数に応じ増額）＋長期保有優待",
+   "kenri_months": [
+    11
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4443",
+   "name": "Sansan",
+   "category": "懸念材料",
+   "price": 1968.0,
+   "buy": false,
+   "headline": "米セールスフォースの決算後の株価下落を受け、大幅反落",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "8174",
+   "name": "日本瓦斯",
+   "category": "懸念材料",
+   "price": 932.4000244140625,
+   "buy": false,
+   "headline": "野村が投資判断を引き下げ、スライド差損による減益を予想",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "1873",
+   "name": "日本ハウスHD",
+   "category": "決算",
+   "price": 322.0,
+   "buy": false,
+   "headline": "中間決算で純利益が2.5億円から29.9億円に急増、経常益も48.7%増",
+   "yutai": "ポテトスープ2個またはパンプキンスープ2個（1,000株以上）",
+   "kenri_months": [
+    4
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "436A",
+   "name": "サイバーソリューションズ",
+   "category": "決算",
+   "price": 1647.0,
+   "buy": false,
+   "headline": "中間決算は増収増益、メールセキュリティ需要が堅調",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "2776",
+   "name": "新都ＨＤ",
+   "category": "買い場候補",
+   "price": 75.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "総額1,000万円を対象株主で均等割りした金額（上限5,000円）＋初回記念優待",
+   "kenri_months": [
+    1
+   ],
+   "kenri_day": 0
+  }
  ]
 }
