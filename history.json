@@ -1,135 +1,4 @@
 {
- "2026-10-05": [
-  {
-   "code": "6474",
-   "name": "不二越",
-   "category": "好材料",
-   "price": 5780.0,
-   "buy": false,
-   "headline": "株式分割発表。構造改革の効果で営業利益72.8%増の大幅増益達成",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "8923",
-   "name": "トーセイ",
-   "category": "好材料",
-   "price": 1664.0,
-   "buy": true,
-   "headline": "通期業績予想を上方修正、配当を増配予定。好調な実績を反映",
-   "yutai": "自社運営ホテル宿泊割引券3,000円分と継続保有期間に応じてオリジナルQUOカード（1,000～3,000円分）",
-   "kenri_months": [
-    11
-   ],
-   "kenri_day": 30
-  },
-  {
-   "code": "9793",
-   "name": "ダイセキ",
-   "category": "好材料",
-   "price": 3485.0,
-   "buy": false,
-   "headline": "中間期は売上高3.8%増、営業利益12.0%増で過去最高を達成",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "9042",
-   "name": "阪急阪神",
-   "category": "好材料",
-   "price": 4456.0,
-   "buy": true,
-   "headline": "自己株式取得枠を拡大・期間延長。株主還元強化の意思を示す",
-   "yutai": "グループ優待券、阪急・阪神共通回数カード等",
-   "kenri_months": [
-    3,
-    9
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "7611",
-   "name": "ハイデ日高",
-   "category": "好材料",
-   "price": 2936.0,
-   "buy": true,
-   "headline": "中間配当と期末配当予想を増配修正。自己株式買付も継続",
-   "yutai": "国産和牛（①2～24枚分）または精肉（②1～7kg）",
-   "kenri_months": [
-    2,
-    8
-   ],
-   "kenri_day": 28
-  },
-  {
-   "code": "6146",
-   "name": "ディスコ",
-   "category": "好材料",
-   "price": 63730.0,
-   "buy": false,
-   "headline": "ラピダス主導の先端設計強化で半導体製造装置メーカーに追い風",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4493",
-   "name": "サイバーセキュリティクラウド",
-   "category": "好材料",
-   "price": 2118.0,
-   "buy": false,
-   "headline": "セキュリティ関連への資金流入が継続。注目度大幅上昇",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "8050",
-   "name": "セイコーグループ",
-   "category": "好材料",
-   "price": 10960.0,
-   "buy": false,
-   "headline": "リスク選好強まるなか、優良企業として注目を集める",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3905",
-   "name": "データセクション",
-   "category": "好材料",
-   "price": 1950.0,
-   "buy": false,
-   "headline": "データセンター・ETFテーマで資金流入。AI関連需要が支援",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "2593",
-   "name": "伊藤園",
-   "category": "懸念材料",
-   "price": 3088.0,
-   "buy": false,
-   "headline": "株主優待制度を廃止する方針。配当還元重視へシフト",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4564",
-   "name": "2 オンコセラ",
-   "category": "買い場候補",
-   "price": 20.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  }
- ],
  "2026-10-06": [
   {
    "code": "6474",
@@ -9683,6 +9552,217 @@
    "kenri_months": [
     1
    ],
+   "kenri_day": 0
+  }
+ ],
+ "2026-12-05": [
+  {
+   "code": "5845",
+   "name": "全保連",
+   "category": "好材料",
+   "price": 1336.0,
+   "buy": false,
+   "headline": "通期業績予想を上方修正し期末配当も増配、株価も約7%上昇",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "285A",
+   "name": "キオクシアHD",
+   "category": "好材料",
+   "price": 9743.0,
+   "buy": false,
+   "headline": "自己株式の取得枠設定を発表、出来高・掲示板でも上位の注目株",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9008",
+   "name": "京王",
+   "category": "好材料",
+   "price": 729.2000122070312,
+   "buy": true,
+   "headline": "自己株式取得を決定、株主還元の強化で需給改善に期待",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "5592",
+   "name": "くすりの窓口",
+   "category": "好材料",
+   "price": 2130.0,
+   "buy": false,
+   "headline": "期末配当予想を増配に修正、株主還元の拡充",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "8043",
+   "name": "スターゼン",
+   "category": "好材料",
+   "price": 1698.0,
+   "buy": false,
+   "headline": "株主優待制度の大幅拡充を発表、注目度が上昇",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9227",
+   "name": "MWCC",
+   "category": "好材料",
+   "price": 503.0,
+   "buy": false,
+   "headline": "リオティントから7.5億円受注、脱炭素技術の実証へ",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4371",
+   "name": "コアコンセプト・テクノロジー",
+   "category": "好材料",
+   "price": 1510.0,
+   "buy": false,
+   "headline": "ストップ高で+24.79%、閲覧数も前日比19.9倍に急増",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "6463",
+   "name": "TPR",
+   "category": "懸念材料",
+   "price": 1426.0,
+   "buy": false,
+   "headline": "特定子会社の株式譲渡に伴い特別損失を計上",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "7215",
+   "name": "ファルテック",
+   "category": "懸念材料",
+   "price": 351.0,
+   "buy": false,
+   "headline": "特定子会社の株式譲渡で連結・個別とも特別損失を計上",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "6723",
+   "name": "ルネサスエレクトロニクス",
+   "category": "懸念材料",
+   "price": 2809.5,
+   "buy": false,
+   "headline": "利益確定売りと投資負担への警戒で5%超の大幅反落",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "8174",
+   "name": "日本瓦斯",
+   "category": "懸念材料",
+   "price": 932.2000122070312,
+   "buy": false,
+   "headline": "野村が投資判断を引き下げ、スライド差損で減益予想",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3350",
+   "name": "メタプラネット",
+   "category": "懸念材料",
+   "price": 140.0,
+   "buy": false,
+   "headline": "ビットコインが5万1000ドル台に下落、12.5%安",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4755",
+   "name": "楽天グループ",
+   "category": "優待",
+   "price": 520.0,
+   "buy": false,
+   "headline": "12月末権利の人気優待、最低投資金額5.2万円と手頃",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "2702",
+   "name": "日本マクドナルドHD",
+   "category": "優待",
+   "price": 10360.0,
+   "buy": false,
+   "headline": "6月・12月末権利の食事券優待が人気、12月権利が近い",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "1605",
+   "name": "INPEX",
+   "category": "優待",
+   "price": 3460.0,
+   "buy": false,
+   "headline": "12月末権利の優待に配当利回り3.24%、人気ランキング上位",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9069",
+   "name": "センコーグループＨＤ",
+   "category": "買い場候補",
+   "price": 2252.5,
+   "buy": true,
+   "headline": "",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9678",
+   "name": "カナモト",
+   "category": "買い場候補",
+   "price": 5520.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "6058",
+   "name": "1 ベクトル -14.07 %",
+   "category": "買い場候補",
+   "price": 1967.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3042",
+   "name": ")セキュアヴェイル 3042 東証STD 716 +42 ( +6.23 % )",
+   "category": "買い場候補",
+   "price": 716.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "不明",
+   "kenri_months": [],
    "kenri_day": 0
   }
  ]
