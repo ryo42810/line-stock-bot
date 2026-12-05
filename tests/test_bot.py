@@ -569,9 +569,12 @@ class BudgetTest(unittest.TestCase):
 
 class PostFormatTest(unittest.TestCase):
     def test_hashtags_replace_ai_tags(self):
+        # 2026/12/6から、どの投稿にもハッシュタグを付けない。AIが書いた分も消す
+        self.assertEqual(kujira_posts.HASHTAGS, "")
         text = app.add_hashtags("今日の1銘柄はサンゲツ(8130)💰\n#適当なタグ", kujira_posts.HASHTAGS)
-        self.assertTrue(text.endswith(kujira_posts.HASHTAGS))
-        self.assertNotIn("#適当なタグ", text)
+        self.assertEqual(text, "今日の1銘柄はサンゲツ(8130)💰")
+        # 付けると決めたときは、最後の行に付く
+        self.assertTrue(app.add_hashtags("本文\n#適当なタグ", "#株 #株クラ").endswith("本文\n\n#株 #株クラ"))
 
     def test_diary_template_is_not_auto_posted_text(self):
         self.assertIn("自動投稿はしません", kujira_posts.DIARY_TEMPLATE)
@@ -625,6 +628,12 @@ class NotionLogTest(unittest.TestCase):
         self.assertEqual(entries[0]["title"], "【11/16(月)】今日の注目株 1銘柄")
         self.assertEqual(entries[0]["lines"], ["楽天 (4755)", "利回り: 1.0%"])
         self.assertTrue(entries[1]["x_draft"])
+        # ハッシュタグの無いX下書きは、送る側が知らせたものだけX下書きとして扱う（2026/12/6）
+        plain = "東宝、年初来高値かぁ。\n\n配当も増えてる👀"
+        self.assertFalse(notion_log.to_entries([{"type": "text", "text": plain}], "朝の配信")[0]["x_draft"])
+        notion_log.mark_x_draft(plain)
+        self.addCleanup(notion_log.X_DRAFTS.clear)
+        self.assertTrue(notion_log.to_entries([{"type": "text", "text": plain}], "朝の配信")[0]["x_draft"])
         self.assertEqual(entries[1]["images"], ["https://example.com/a.png"])
         self.assertEqual(entries[3]["kind"], "通知")
 
