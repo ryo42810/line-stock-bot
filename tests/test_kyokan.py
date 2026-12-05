@@ -128,6 +128,24 @@ class KyokanTest(unittest.TestCase):
         self.assertEqual(len(x_queue.load()), 3)
         self.assertEqual(client.calls, 1)
 
+    def test_hashtag_test_alternates_only_in_the_window(self):
+        # 12/7〜12/9は、あり・なしを交互に（同じ枠は日ごとに入れかわる）。期間の外は必ず付ける
+        days = [datetime.date(2026, 12, d) for d in (7, 8, 9)]
+        plan = [[k.tagged_on(d, s) for s in range(3)] for d in days]
+        self.assertEqual(plan[0], [not v for v in plan[1]])
+        self.assertEqual(plan[0], plan[2])
+        self.assertEqual(plan[0][0], not plan[0][1])
+        self.assertEqual(sorted(sum(day) for day in plan), [1, 1, 2])  # 9本のうち、あり4本・なし5本
+        self.assertTrue(all(k.tagged_on(datetime.date(2026, 12, d), s) for d in (6, 10) for s in range(3)))
+        self.assertEqual(k.with_tags("本文", False), "本文")
+        client = FakeClient([POSTS])
+        k.prepare(datetime.datetime(2026, 12, 7, 6, 0, tzinfo=at(22, 6, 0).tzinfo), lambda: client, self.lines.append)
+        queue = x_queue.load()
+        self.assertEqual([q["post"].endswith("#株 #株クラ") for q in queue], plan[0])
+        marks = sorted(i["tag_test"] for i in k.load() if i.get("tag_test"))
+        self.assertEqual(len(marks), 3)
+        self.assertEqual(marks.count("あり"), sum(plan[0]))
+
     def test_skipped_post_goes_back_to_stock(self):
         client = FakeClient([POSTS])
         k.prepare(at(22, 6, 0), lambda: client, self.lines.append)
