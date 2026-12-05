@@ -74,19 +74,8 @@ def flex_texts(node):
     return out
 
 
-X_DRAFTS = set()  # この回にLINEへ送るX下書きの文章（送る側が mark_x_draft で知らせる）
-
-
-def mark_x_draft(text):
-    """LINEに送る文章がX下書きだと知らせる（ハッシュタグを付けなくなったので、最後の行では見分けられない。2026/12/6）"""
-    if text and text.strip():
-        X_DRAFTS.add(text.strip())
-
-
 def is_x_draft(text):
-    """X下書きか。送る側が知らせたもの、または最後の行がハッシュタグのもの（前の決まりで作った分）"""
-    if text.strip() in X_DRAFTS:
-        return True
+    """最後の行がハッシュタグならX下書き（ハッシュタグはプログラムで最後に付けている）"""
     lines = [line.strip() for line in text.splitlines() if line.strip()]
     return bool(lines) and lines[-1].startswith("#")
 

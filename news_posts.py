@@ -21,7 +21,7 @@ import unicodedata
 import earnings_watch
 import kujira_rules
 
-HASHTAGS = kujira_rules.HASHTAGS  # 2026/12/6から空（ハッシュタグは付けない）。正本は kujira_rules.py
+HASHTAGS = kujira_rules.HASHTAGS  # すべての投稿で、この2つにそろえる（2026/11/22に決定）。正本は kujira_rules.py
 MAX_STOCKS = 1  # 1本の投稿で紹介する数（1社1論点）
 WITH_IMAGE = False  # 株ニュースの画像は付けない（文字だけのほうが読まれている）。週まとめの画像は今までどおり
 X_GO = "じゃ、見ていこう🐳"  # 合図（app.X_GO と同じ）
