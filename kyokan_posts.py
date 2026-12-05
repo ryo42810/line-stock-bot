@@ -10,7 +10,8 @@
   - 18:39ごろの枠は、ストックにこの型があれば先に出す（2026/11/22の投稿で、この型の反応が良かったため）
 - 実験の対象の投稿（exp に実験の番号。例："E001"）は、同じ型の出番待ちの中でいちばん先に出す（PDCAボードの実験を早く判定するため。2026/11/30）
 - 過去に作った投稿（出したもの・ストック中のもの）と似ている投稿は、作り足すときにはじく
-- 投稿の最後には、かならず HASHTAGS（#株 #株クラ）を付ける。ストックには本文だけを持つ
+- 投稿の最後には HASHTAGS（#株 #株クラ）を付ける。ストックには本文だけを持つ
+  - 2026/12/7〜12/9だけ、ハッシュタグあり・なしを交互に出して比べる（TAG_TEST。どちらで出したかはストックの tag_test に残す）
 - チャットのスキル「投稿文作成」で作った投稿も、このファイルに source="chat" で入れれば同じように出る
 
 ストックの1件： {"id", "type", "theme", "post", "source", "created", "status", "date", "time"}（実験の対象なら "exp" も）
@@ -32,6 +33,9 @@ MIN_STOCK = 9  # これより少なくなったら作り足す（3日分）
 BATCH = 15  # 1回に作り足す本数
 NUMBER_TYPES = ("kazu",)  # 仮の数字を使ってよい型
 CHAT_ONLY_TYPES = ("kazu",)  # チャットで作って検算したもの（source="chat"）だけ入れる型。botの作り足しでは作らない
+# ハッシュタグのある・なしの比べ（2026/12/7〜12/9の3日間）。この期間だけ、共感ポストはハッシュタグあり・なしを交互に出す。
+# 同じ枠（朝・昼・夜）が、日ごとに あり→なし→あり と入れかわるので、時刻のかたよりが出にくい。期間の外は今までどおり全部に付ける
+TAG_TEST = ("2026-12-07", "2026-12-09")
 PREFER_AT = {"18:39": "kazu"}  # この枠（もとの時刻）は、ストックにこの型があれば先に出す
 EXP_ID = re.compile(r"^E\d{3}$")  # 実験の番号（PDCAボードの data/pdca/experiments の id）
 ASK_WORDS = kujira_rules.ASK_WORDS  # 反応を頼む言い方（Xの収益化のルールで禁止）。正本は kujira_rules.py
@@ -204,9 +208,16 @@ def add(items, candidates, source, today):
     return added
 
 
-def with_tags(post):
-    """本文の最後に、決まったハッシュタグを付ける"""
-    return f"{post.rstrip()}\n\n{HASHTAGS}"
+def tagged_on(day, slot):
+    """その日・その枠（0＝朝、1＝昼、2＝夜）の投稿にハッシュタグを付けるか。比べの期間だけ交互、ほかの日は必ず付ける"""
+    if TAG_TEST[0] <= day.isoformat() <= TAG_TEST[1]:
+        return (day.toordinal() + slot) % 2 == 0
+    return True
+
+
+def with_tags(post, tagged=True):
+    """本文の最後に、決まったハッシュタグを付ける（tagged=False なら本文のまま）"""
+    return f"{post.rstrip()}\n\n{HASHTAGS}" if tagged else post.rstrip()
 
 
 def parse(text):
@@ -302,7 +313,7 @@ def prepare(now, client_fn, notify):
         print("共感ポストを作り足せませんでした:", type(e).__name__, str(e)[:200])
     booked = {(q.get("date"), q.get("time")) for q in queue}
     entries = []
-    for base, until in SLOTS:
+    for slot, (base, until) in enumerate(SLOTS):
         hhmm = x_queue.slot_time(today, base)
         if (today.isoformat(), hhmm) in booked or now > x_queue._at(today, until, now.tzinfo):
             continue
@@ -310,8 +321,11 @@ def prepare(now, client_fn, notify):
         if not item:
             print("共感ポストのストックがありません")
             break
+        tagged = tagged_on(today, slot)
         item.update(status="queued", date=today.isoformat(), time=hhmm)
-        entries.append((hhmm, until, with_tags(item["post"])))
+        if TAG_TEST[0] <= today.isoformat() <= TAG_TEST[1]:
+            item["tag_test"] = "あり" if tagged else "なし"  # 比べるときに、どちらで出したかを追えるように残す
+        entries.append((hhmm, until, with_tags(item["post"], tagged)))
     save(items)
     for hhmm, until, post in entries:
         x_queue.enqueue(today, [(hhmm, post, None)], until)
