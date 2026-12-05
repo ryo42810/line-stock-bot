@@ -97,7 +97,7 @@ X_POST_STYLE = """## X投稿の書き方（共通）
 - 1銘柄ごとに空行を入れ、スマホで読みやすくする
 - 「。」で終わる文や、絵文字で終わる文のあとは必ず改行する（1行に1文）
 - 絵文字は多めに使う（1行に1つ程度）。必ず言葉の後に付け、行頭には置かない（例: 「好材料📈」「出来高急増🔥」）
-- ハッシュタグは書かない。免責文も書かない
+- ハッシュタグは書かない（プログラムで最後に付ける）。免責文も書かない
 - 長さは220字程度まで
 
 ### 人が書いた文に見せる
@@ -114,7 +114,7 @@ X_POST_STYLE = """## X投稿の書き方（共通）
 # くじらチームの共通ルール（team/guideline.md の「書かないこと」）を、すべてのX投稿の依頼文に足す
 X_POST_STYLE += "\n\n" + kujira_rules.prompt_block()
 
-# Xのハッシュタグ。どの投稿にも付けない（2026/12/6に決定。kujira_rules.HASHTAGS が空）。AIが書いてしまった分は add_hashtags が消す
+# Xのハッシュタグ（AIには書かせず、プログラムで最後の行に付ける）。すべての投稿で「#株 #株クラ」の2つにそろえる（2026/11/22に決定）
 X_HASHTAGS_MORNING = kujira_rules.HASHTAGS
 X_HASHTAGS_EVENING = kujira_rules.HASHTAGS
 
@@ -1244,7 +1244,6 @@ def run(today, allow_x=True):
         ("yutai_news", news.get("post", "")), ("weekly", weekly.get("post", "")), ("survey", x_post_survey),
     ):
         if post:
-            notion_log.mark_x_draft(post)
             extra.append({"type": "text", "text": post})
             if images.get(kind) in urls:
                 extra.append(x_media.line_image_message(urls[images[kind]]))
@@ -1426,11 +1425,11 @@ def format_x_post(text):
 
 
 def add_hashtags(text, tags):
-    """AIが書いたハッシュタグだけの行を消す。tags が決まっていれば最後の行に付ける（2026/12/6から tags は空＝付けない）"""
+    """AIが書いたハッシュタグだけの行を消して、決まったハッシュタグを最後の行に付ける"""
     if not text:
         return ""
-    body = kujira_rules.strip_hashtags(text)
-    return f"{body}\n\n{tags}" if tags else body
+    lines = [l for l in text.strip().splitlines() if not re.fullmatch(r"\s*(#\S+\s*)+", l)]
+    return "\n".join(lines).rstrip() + "\n\n" + tags
 
 
 def stock_context(stock, disclosures, topic_text):
@@ -1720,8 +1719,7 @@ def x_performance_post(rows):
     ]
     if best["change"] > 0:
         lines += ["", "いちばん伸びたのは", f"{best['name']}({best['code']}) {best['change']:+.1f}%🚀"]
-    if X_HASHTAGS_EVENING:
-        lines += ["", X_HASHTAGS_EVENING]
+    lines += ["", X_HASHTAGS_EVENING]
     return "\n".join(lines)
 
 
@@ -1781,7 +1779,7 @@ def quarterly_growth_text(code):
 
 
 def ensure_x_format(post, default_hook):
-    """X下書きの最低限の形をそろえる：1行目がフックでなければ補い、（ハッシュタグは付けない）"""
+    """X下書きの最低限の形をそろえる：1行目がフックでなければ補い、最後に夕方のハッシュタグを付ける"""
     if not post:
         return ""
     lines = post.strip().splitlines()
@@ -2054,13 +2052,11 @@ def run_evening(today, allow_x=True):
     # X下書きは本文だけ（そのままコピペできるように）。順番は なぜ動いたか→明日の決算→実績報告（週末のみ）
     for post, image in ((movers_post, None), (earnings_post, None), (news.get("post", ""), news_image), (perf_post, perf_image)):
         if post:
-            notion_log.mark_x_draft(post)
             messages.append({"type": "text", "text": post})
             if image in urls:
                 messages.append(x_media.line_image_message(urls[image]))
     # 週の最終営業日は、自分の売買・配当の記録を書くための型を送る（実体験は自分で書く。自動投稿はしない）
     if is_week_end:
-        notion_log.mark_x_draft(kujira_posts.DIARY_TEMPLATE)
         messages.append({"type": "text", "text": kujira_posts.DIARY_TEMPLATE})
     if not messages:
         print("送る内容がありません")

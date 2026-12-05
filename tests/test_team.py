@@ -38,13 +38,6 @@ class RulesTest(unittest.TestCase):
         self.assertIn("NGワード", x_media.check_post("今すぐ買え"))
         self.assertTrue(x_media.check_post(" "))
 
-    def test_hashtag_lines_are_stripped(self):
-        # 前の決まりで予約に並んだ投稿も、出すときにハッシュタグの行を外す（2026/12/6）
-        self.assertEqual(kujira_rules.HASHTAGS, "")
-        self.assertEqual(kujira_rules.strip_hashtags("東宝、年初来高値かぁ。\n\n#株 #株クラ"), "東宝、年初来高値かぁ。")
-        self.assertEqual(kujira_rules.strip_hashtags("#朝活\nおはよう"), "おはよう")
-        self.assertEqual(kujira_rules.strip_hashtags("配当#1の話"), "配当#1の話")
-
     def test_lists_are_shared(self):
         self.assertIs(kyokan_posts.ASK_WORDS, kujira_rules.ASK_WORDS)
         self.assertEqual(kyokan_posts.HASHTAGS, kujira_rules.HASHTAGS)

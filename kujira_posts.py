@@ -20,7 +20,7 @@ import yfinance as yf
 import kujira_rules
 
 PLAN = {0: "matome", 1: "one_yutai", 2: "kaisetsu", 3: "one_haito"}
-HASHTAGS = kujira_rules.HASHTAGS  # 2026/12/6から空（ハッシュタグは付けない）。正本は kujira_rules.py
+HASHTAGS = kujira_rules.HASHTAGS  # すべての投稿で、この2つにそろえる（2026/11/22に決定）。正本は kujira_rules.py
 FEATURE_COOLDOWN_DAYS = 45  # 同じ銘柄を「今日の1銘柄」に出すのは、この日数あけてから
 FEATURE_KEEP_DAYS = 120
 
@@ -77,7 +77,9 @@ DIARY_TEMPLATE = """📝 今週の記録（自分で書く投稿）
 ・届いた配当・優待：〇〇
 ・反省：〇〇
 
-来週は〇〇を見ていく。"""
+来週は〇〇を見ていく。
+
+#株主優待 #高配当株 #株クラ"""
 
 # 水曜の解説のテーマ。週ごとに順番に使う。facts に書いたことだけを材料にする
 KAISETSU_TOPICS = [
