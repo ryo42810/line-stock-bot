@@ -819,6 +819,7 @@ def post_all_to_x(posts):
         return ""
     results = []
     for i, (text, image) in enumerate(p for p in posts if p[0]):
+        text = kujira_rules.strip_hashtags(text)  # ハッシュタグは付けない（2026/12/6）。前の決まりで予約に並んだ分もここで外す
         problem = check_post(text)
         if problem:
             print(f"X投稿をスキップ: {problem}")

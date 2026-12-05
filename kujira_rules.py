@@ -3,7 +3,8 @@
 正本は team/guideline.md。このファイルは、そこからbotが使う分を読み出す。
 - COMMON_RULES … guideline.md の「4. 書かないこと」（bot-common の印のあいだ）。AIに渡す依頼文の最後に足す
 - problem_of  … Xに出す前の、最後の機械チェック（反応を頼む言い方・株価の断定など）
-- HASHTAGS    … すべての投稿でそろえるハッシュタグ
+- HASHTAGS    … 投稿の最後に付けるハッシュタグ（2026/12/6から付けない。空にしてある）
+- strip_hashtags … ハッシュタグだけの行を消す（AIが書いたもの・前の決まりで付けたものを外す）
 
 guideline.md を読めないときは、下の FALLBACK_RULES を使う（botは止めない）。
 """
@@ -13,7 +14,8 @@ import re
 GUIDELINE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "team", "guideline.md")
 START, END = "<!-- bot-common:start -->", "<!-- bot-common:end -->"
 
-HASHTAGS = "#株 #株クラ"  # すべての投稿で、この2つにそろえる（2026/11/22に決定）
+HASHTAGS = ""  # どの投稿にもハッシュタグを付けない（2026/12/6に決定。それまでは "#株 #株クラ"）
+TAG_LINE = re.compile(r"\s*([#＃]\S+\s*)+")  # ハッシュタグだけの行
 
 # 反応を頼む言い方（Xの収益化のルールで、反応を繰り返し頼むことが禁じられている）
 ASK_WORDS = ("教えて", "リプで", "リプして", "いいねして", "フォローして", "リポストして", "保存して")
@@ -47,6 +49,13 @@ COMMON_RULES = common_rules()
 def prompt_block():
     """AIへの依頼文の最後に足す、共通ルールのかたまり"""
     return f"## くじらチームの共通ルール（上の書き方と食い違うときは、こちらを優先する）\n{COMMON_RULES}"
+
+
+def strip_hashtags(text):
+    """ハッシュタグだけの行を消す（本文の中の「#」には触らない）"""
+    if not text:
+        return ""
+    return "\n".join(l for l in text.strip().splitlines() if not TAG_LINE.fullmatch(l)).rstrip()
 
 
 def problem_of(text):

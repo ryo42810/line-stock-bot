@@ -118,8 +118,8 @@ class KyokanTest(unittest.TestCase):
         self.assertIn(f"共感ポストのストックを{len(POSTS)}本作り足しました", self.lines[0])
         queue = x_queue.load()
         self.assertEqual([q["time"] for q in queue], slots(22))
-        # どの投稿も最後に #株 #株クラ が付く
-        self.assertTrue(all(q["post"].endswith("\n\n#株 #株クラ") for q in queue))
+        # どの投稿にもハッシュタグを付けない（2026/12/6）
+        self.assertTrue(all("#" not in q["post"] for q in queue))
         types = {k.with_tags(i["post"]): i["type"] for i in stock}
         self.assertNotEqual(types[queue[0]["post"]], types[queue[1]["post"]])
         self.assertNotEqual(types[queue[1]["post"]], types[queue[2]["post"]])
