@@ -204,7 +204,7 @@
   "post": "配当金10万円。\n\nふつうの口座だと\n税金で約2万円引かれて\n手取りは約8万円。\n\nNISAなら10万円そのまま。\n\n年2万円の差は\n20年で40万円。\n\n高配当株こそ\nNISAで持つ意味が大きいと思う。",
   "source": "chat",
   "created": "2026-11-22",
-  "status": "queued",
+  "status": "posted",
   "date": "2026-12-06",
   "time": "18:39"
  },
@@ -462,5 +462,159 @@
   "date": "2026-12-05",
   "time": "18:47",
   "exp": "E001"
+ },
+ {
+  "id": "20261206-bot-043",
+  "type": "flip",
+  "theme": "NISA",
+  "post": "NISAで買っておけば安心\nみたいな空気あるけど\n\n税金がかからないことと\n値下がりしないことって\n全く別の話だよね",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-044",
+  "type": "flip",
+  "theme": "人気銘柄",
+  "post": "株クラでよく見る銘柄ほど\n間違いないみたいな空気あるけど\n\nみんなが持ってることと\n自分に合ってるかって\n全く別の話だよね",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-045",
+  "type": "flip",
+  "theme": "記念配当",
+  "post": "記念配当が出ると\n太っ腹な会社みたいな空気になるけど\n\n記念配当がもらえることと\n毎年の配当が増えていくかって\n全く別の話だよね",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-046",
+  "type": "aruaru",
+  "theme": "権利日カレンダー",
+  "post": "株クラあるある\n\n友だちの誕生日はうろ覚えなのに\n権利確定日は\nなぜか全部言える",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-047",
+  "type": "aruaru",
+  "theme": "カタログ選び",
+  "post": "【優待カタログの選び方のコツ】\n\n・何日も悩まない\n\n（悩んだ末に\nいつもと同じのを選ぶ）",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-048",
+  "type": "aruaru",
+  "theme": "決算発表の夜",
+  "post": "決算発表の夜の株クラ\n\n急にみんな\n会社の中の人みたいに詳しくなる\n\n（自分も含む）",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-049",
+  "type": "join",
+  "theme": "入金のタイミング",
+  "post": "配当金の入金\n\n①毎月ちょっとずつ入ってほしい派\n②年に何回かドカンと入ってほしい派\n\nどっち？",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-050",
+  "type": "join",
+  "theme": "銘柄を見る順番",
+  "post": "高配当株を探すとき\n\n①まず利回りを見ちゃう派\n②まず業績から見る派\n\nあなたはどっち？",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-051",
+  "type": "join",
+  "theme": "投資の話",
+  "post": "株をやってること\n\n①まわりにも普通に話す派\n②あんまり人には言わない派\n\nどっち？",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-052",
+  "type": "question",
+  "theme": "株主アンケート",
+  "post": "ちょっと気になるんですが\n\n優待や通知に入ってる\n株主アンケートって\nみんな毎回答えてるんですか？\n\n答えると何か変わるのかも\nちょっと気になる",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-053",
+  "type": "question",
+  "theme": "単元未満株",
+  "post": "ちょっと気になるんですが\n\n単元未満株でコツコツ買ってる人って\n最初から優待がもらえるところまで\nそろえるつもりなんですか？\n\nそれとも配当だけで満足派？",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-054",
+  "type": "honne",
+  "theme": "減配の判断",
+  "post": "正直に言うと\n\n減配のニュースそのものより\n手放すか待つか決めきれずに\nもやもやしてる時間のほうがしんどい",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-055",
+  "type": "honne",
+  "theme": "下落の日",
+  "post": "ぶっちゃけ\n\n株価が下がってる日\n不安よりも先に\n「ちょっと安く見えるな」って\n思っちゃうときがある",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
+ },
+ {
+  "id": "20261206-bot-056",
+  "type": "honne",
+  "theme": "渋い趣味",
+  "post": "正直に言うと\n\n優待や配当の話をしてて\n「若いのに渋いね」って言われるの\nちょっとうれしい",
+  "source": "bot",
+  "created": "2026-12-06",
+  "status": "pending",
+  "date": "",
+  "time": ""
  }
 ]
