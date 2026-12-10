@@ -1,160 +1,4 @@
 {
- "2026-10-10": [
-  {
-   "code": "5246",
-   "name": "ELEMENTS",
-   "category": "好材料",
-   "price": 1065.0,
-   "buy": false,
-   "headline": "ストップ高、金融庁が不正アクセス増加に注意喚起",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4260",
-   "name": "HBテクノ",
-   "category": "好材料",
-   "price": 289.0,
-   "buy": false,
-   "headline": "+38.28%の大幅上昇、グロース市場で買気配",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4498",
-   "name": "サイバートラスト",
-   "category": "好材料",
-   "price": 1572.0,
-   "buy": false,
-   "headline": "Matter対応デバイス向け認証局構築、+23.58%上昇",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3909",
-   "name": "ショーケース",
-   "category": "好材料",
-   "price": 389.0,
-   "buy": false,
-   "headline": "+25.89%急伸、グロース市場で注目集める",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4918",
-   "name": "アイビー化粧品",
-   "category": "好材料",
-   "price": 325.0,
-   "buy": false,
-   "headline": "上半期中心に業績予想上方修正、+9.43%上昇",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4507",
-   "name": "塩野義製薬",
-   "category": "好材料",
-   "price": 2744.5,
-   "buy": false,
-   "headline": "米バイオベンチャーを3160億円で買収、M&A",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3186",
-   "name": "ネクステージ",
-   "category": "好材料",
-   "price": 2630.0,
-   "buy": false,
-   "headline": "26年11月期3Q増益、経常利益62.7%増",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4361",
-   "name": "川口化学工業",
-   "category": "好材料",
-   "price": 1770.0,
-   "buy": false,
-   "headline": "26年11月期3Q増益、経常利益135.2%増",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3042",
-   "name": "セキュアヴェイル",
-   "category": "好材料",
-   "price": 581.0,
-   "buy": false,
-   "headline": "東証スタンダードS高、サイバー対策関連で注目",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3994",
-   "name": "マネーフォワード",
-   "category": "好材料",
-   "price": 6827.0,
-   "buy": true,
-   "headline": "米系大手証券が強気レーティング、目標株価7700円",
-   "yutai": "マネーフォワード ME等のプレミアムサービスクーポン及びお金のEXPO特典",
-   "kenri_months": [
-    5,
-    11
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "3097",
-   "name": "物語コーポレーション",
-   "category": "好材料",
-   "price": 5520.0,
-   "buy": true,
-   "headline": "前場で注目、外食企業として出来高増加",
-   "yutai": "食事割引券3,500円分",
-   "kenri_months": [
-    6,
-    12
-   ],
-   "kenri_day": 28
-  },
-  {
-   "code": "8766",
-   "name": "東京海上ホールディングス",
-   "category": "優待",
-   "price": 525.7000122070312,
-   "buy": false,
-   "headline": "10月権利確定、買い物券優待、最低投資5.25万円",
-   "yutai": "買い物券・プリペイドカード",
-   "kenri_months": [
-    3
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "4417",
-   "name": "スパート(株) 4417 東証GRT 6,650 +40 ( +0.61 % )",
-   "category": "買い場候補",
-   "price": 6650.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "デジタルギフト又はセキュリティ教育サービス",
-   "kenri_months": [
-    3,
-    9
-   ],
-   "kenri_day": 31
-  }
- ],
  "2026-10-11": [
   {
    "code": "4498",
@@ -9832,6 +9676,186 @@
    "name": "フクビ化学工業",
    "category": "買い場候補",
    "price": 968.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  }
+ ],
+ "2026-12-10": [
+  {
+   "code": "5032",
+   "name": "ANYCOLOR",
+   "category": "好材料",
+   "price": 2900.0,
+   "buy": true,
+   "headline": "今期経常を230億円に上方修正、配当も18円増額で急伸",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "7936",
+   "name": "アシックス",
+   "category": "好材料",
+   "price": 4158.0,
+   "buy": true,
+   "headline": "12月期期末配当の増配修正と自己株式消却を発表",
+   "yutai": "自社オンラインストアで使える20%割引券（200株・3年以上で30%、5,000株以上で40%）",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4238",
+   "name": "ミライアル",
+   "category": "好材料",
+   "price": 1822.0,
+   "buy": false,
+   "headline": "3Qは大幅増収増益、プラスチック成形事業が好調で買い先行",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4498",
+   "name": "サイバートラスト",
+   "category": "好材料",
+   "price": 2346.0,
+   "buy": false,
+   "headline": "OSSを導入からEOL後まで一貫支援する新サービスを開始",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "7717",
+   "name": "ブイ・テクノロジー",
+   "category": "好材料",
+   "price": 5860.0,
+   "buy": false,
+   "headline": "みずほが投資判断引き上げ、DIの成長と割安感を評価",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4587",
+   "name": "ペプチドリーム",
+   "category": "懸念材料",
+   "price": 847.0,
+   "buy": false,
+   "headline": "提携先ノバルティスが放射性医薬品の開発を中止し続落",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4182",
+   "name": "三菱ガス化学",
+   "category": "懸念材料",
+   "price": 3074.0,
+   "buy": false,
+   "headline": "SMBC日興が投資判断を格下げ、反落",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "2751",
+   "name": "テンポスホールディングス",
+   "category": "懸念材料",
+   "price": 3575.0,
+   "buy": false,
+   "headline": "中間期は17.6%増収も先行投資で営業利益38.4%減",
+   "yutai": "1年以上継続保有で食事券3,000円分（2027年4月以降は3年以上で8,000円分）",
+   "kenri_months": [
+    4,
+    10
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "8103",
+   "name": "明和産業",
+   "category": "懸念材料",
+   "price": 974.0,
+   "buy": false,
+   "headline": "株式の売り出しを発表、同時に自己株取得・消却も公表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "1928",
+   "name": "積水ハウス",
+   "category": "決算",
+   "price": 3348.0,
+   "buy": true,
+   "headline": "本日第3四半期決算を発表予定、住宅大手の業績動向に注目",
+   "yutai": "1,000株以上で魚沼産コシヒカリ（新米）5kg",
+   "kenri_months": [
+    1
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "2695",
+   "name": "くら寿司",
+   "category": "決算",
+   "price": 1681.0,
+   "buy": false,
+   "headline": "本日本決算を発表予定、新年度計画に注目",
+   "yutai": "食事優待1,000円分（保有株数に応じ最大20,000円分）",
+   "kenri_months": [
+    4
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "215A",
+   "name": "タイミー",
+   "category": "決算",
+   "price": 1298.0,
+   "buy": false,
+   "headline": "本日中間決算を発表予定、スキマバイト需要の伸びに注目",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "6966",
+   "name": "三井ハイテック",
+   "category": "決算",
+   "price": 740.0,
+   "buy": false,
+   "headline": "本日第3四半期決算を発表予定、半導体関連の地合い好転下で注目",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3197",
+   "name": "すかいらーくホールディングス",
+   "category": "優待",
+   "price": 3591.0,
+   "buy": false,
+   "headline": "12月末権利の食事優待が人気、食事券カテゴリー人気1位",
+   "yutai": "半年以上継続保有でグループ店舗の食事優待2,000円分＋ポイント付与率加算",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7064",
+   "name": "3 ハウテレビ -8.89 %",
+   "category": "買い場候補",
+   "price": 1001.0,
    "buy": true,
    "headline": "",
    "yutai": "なし",
