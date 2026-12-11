@@ -471,6 +471,21 @@ class NoteTopicsTest(unittest.TestCase):
         self.assertIsNone(app.schedule_gate("topics", at(16, 10, 3), True, "")[0])
         self.assertEqual(app.schedule_gate("topics", at(17, 0, 40), True, "")[0], datetime.date(2026, 11, 16))
 
+    def test_relay_when_too_early_and_not_sent(self):
+        # 改善案 #16：8:37に起動した回（12/11）は、前の日の分は送信済みで、16:00までは7時間以上ある
+        # → 16:00の4時間50分前（11:10）まで待ってから次の回に引き継ぐ
+        self.assertEqual(app.topics_relay_wait(at(16, 8, 37), "2026-11-15"), (7 * 60 + 23 - 290) * 60)
+        # とても早い回（4:03）は待てるだけ（320分）待って、もう一度引き継ぐ
+        self.assertEqual(app.topics_relay_wait(at(16, 4, 3), "2026-11-15"), app.TOPICS_RELAY_MAX_MIN * 60)
+        # 引き継いだ先の回は、5時間前より後に始まるので、ふつうに16:00まで待って送る
+        self.assertEqual(app.schedule_gate("topics", at(16, 11, 10), True, "2026-11-15", sleep=[].append)[0], datetime.date(2026, 11, 16))
+
+    def test_no_relay_when_sent_or_at_night_or_in_time(self):
+        self.assertEqual(app.topics_relay_wait(at(16, 8, 37), "2026-11-16"), 0)  # 今日の分は送信済み
+        self.assertEqual(app.topics_relay_wait(at(16, 2, 0), "2026-11-15"), 0)  # 夜中は引き継がない
+        self.assertEqual(app.topics_relay_wait(at(16, 12, 0), "2026-11-15"), 0)  # 5時間前より後は、その回が待って送る
+        self.assertEqual(app.topics_relay_wait(at(16, 18, 40), "2026-11-15"), 0)  # 16:00を過ぎた回は、その回が送る
+
     def test_parse_topics(self):
         text = '結果です。\n{"topics": [{"title": "日銀が利上げ", "summary": "銀行株に追い風", "related": "銀行"}, {"title": "", "summary": "x", "related": ""}]}'
         self.assertEqual(note_topics.parse_topics(text), [{"title": "日銀が利上げ", "summary": "銀行株に追い風", "related": "銀行", "outline": []}])
