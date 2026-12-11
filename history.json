@@ -1,156 +1,4 @@
 {
- "2026-10-11": [
-  {
-   "code": "4498",
-   "name": "サイバートラスト",
-   "category": "好材料",
-   "price": 1572.0,
-   "buy": false,
-   "headline": "スマートホーム分野のセキュリティ認証サービス対応に期待",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "5246",
-   "name": "ELEMENTS",
-   "category": "好材料",
-   "price": 1065.0,
-   "buy": false,
-   "headline": "金融庁サイバー攻撃対策強化でセキュリティ関連株が活況",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4260",
-   "name": "ハイブリッドテクノロジーズ",
-   "category": "好材料",
-   "price": 289.0,
-   "buy": false,
-   "headline": "大幅上昇、テクノロジー関連への期待が高まる",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3909",
-   "name": "ショーケース",
-   "category": "好材料",
-   "price": 389.0,
-   "buy": false,
-   "headline": "25%超の大幅上昇で市場の注目を集める",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "2735",
-   "name": "ワッツ",
-   "category": "好材料",
-   "price": 712.0,
-   "buy": true,
-   "headline": "自社株買いと増配を発表、株主還元強化",
-   "yutai": "ワッツ防災グッズ詰め合わせ（1,500円相当）",
-   "kenri_months": [
-    8
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "6264",
-   "name": "マルマエ",
-   "category": "好材料",
-   "price": 2243.0,
-   "buy": false,
-   "headline": "増配発表で好感、配当利回り上昇見込み",
-   "yutai": "2,000円分（継続保有半年以上）",
-   "kenri_months": [
-    2,
-    8
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "6814",
-   "name": "古野電気",
-   "category": "好材料",
-   "price": 7930.0,
-   "buy": true,
-   "headline": "業績上方修正と増配を発表",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "8200",
-   "name": "リンガーハット",
-   "category": "好材料",
-   "price": 2314.0,
-   "buy": true,
-   "headline": "中間決算で好業績、増配を発表",
-   "yutai": "1,650ポイント（100株以上）",
-   "kenri_months": [
-    2,
-    8
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "3048",
-   "name": "ビックカメラ",
-   "category": "好材料",
-   "price": 1653.0,
-   "buy": true,
-   "headline": "増配発表で投資家からの評価が上昇",
-   "yutai": "2月末日：2,000円、8月末日：1,000円（100株以上）",
-   "kenri_months": [
-    2,
-    8
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "7069",
-   "name": "Ｇ－サイバー・バズ",
-   "category": "好材料",
-   "price": 490.0,
-   "buy": true,
-   "headline": "業績上方修正で期待度が高まる",
-   "yutai": "1,000円分（デジタルギフト含む選択制）",
-   "kenri_months": [
-    9
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "3289",
-   "name": "東急不動産ホールディングス",
-   "category": "優待",
-   "price": 1185.0,
-   "buy": false,
-   "headline": "11月権利確定で買い物券など複数優待が魅力的",
-   "yutai": "100株以上：宿泊優待券、飲食優待券等、500株以上3年以上継続保有：最大12万円分/年の株主優待ポイント",
-   "kenri_months": [
-    3,
-    9
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "3003",
-   "name": "ヒューリック",
-   "category": "優待",
-   "price": 1670.0,
-   "buy": false,
-   "headline": "11月権利確定で高利回り優待が人気",
-   "yutai": "保有期間2年以上：6,000円相当（300株以上）",
-   "kenri_months": [
-    12
-   ],
-   "kenri_day": 31
-  }
- ],
  "2026-10-12": [
   {
    "code": "2735",
@@ -9856,6 +9704,202 @@
    "name": "3 ハウテレビ -8.89 %",
    "category": "買い場候補",
    "price": 1001.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  }
+ ],
+ "2026-12-11": [
+  {
+   "code": "4088",
+   "name": "エア・ウォーター",
+   "category": "懸念材料",
+   "price": 3240.0,
+   "buy": true,
+   "headline": "伊藤忠と資本業務提携、約525億円の第三者割当増資で売り気配",
+   "yutai": "1,500円相当の自社製品（100株以上）",
+   "kenri_months": [
+    3
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4587",
+   "name": "ペプチドリーム",
+   "category": "懸念材料",
+   "price": 860.0,
+   "buy": false,
+   "headline": "提携先ノバルティスが放射性医薬品の開発を中止し大幅続落",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4165",
+   "name": "プレイド",
+   "category": "懸念材料",
+   "price": 221.0,
+   "buy": false,
+   "headline": "KARTEへの不正アクセスで楽天証券の顧客情報が漏えい",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "5031",
+   "name": "モイ",
+   "category": "懸念材料",
+   "price": 288.0,
+   "buy": true,
+   "headline": "不正アクセスで特損計上、今期経常を一転減益に下方修正",
+   "yutai": "買物券・プリペイドカード等1,000円分（200株以上、500株以上で5,000円分）",
+   "kenri_months": [
+    1
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "9632",
+   "name": "スバル興業",
+   "category": "懸念材料",
+   "price": 5950.0,
+   "buy": true,
+   "headline": "期末配当を無配に修正し株主優待制度も廃止",
+   "yutai": "娯楽・芸術関連の優待2,000円分（500株以上、3年以上保有で3,000円分）",
+   "kenri_months": [
+    1
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7279",
+   "name": "ハイレックスコーポレーション",
+   "category": "懸念材料",
+   "price": 2036.0,
+   "buy": false,
+   "headline": "本決算は営業41%減益、関係会社株式評価損・減損の特損計上",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4598",
+   "name": "Delta-Fly Pharma",
+   "category": "好材料",
+   "price": 100.0,
+   "buy": false,
+   "headline": "DFP-10917がTP53変異・欠損AML細胞に抗腫瘍効果、急騰",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "7552",
+   "name": "ハピネット",
+   "category": "好材料",
+   "price": 6960.0,
+   "buy": false,
+   "headline": "ドリームズの子会社化を買い材料視、注目度上昇",
+   "yutai": "優待カタログから自社オリジナル商品1品（500株以上でこども商品券追加）",
+   "kenri_months": [
+    3
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4293",
+   "name": "セプテーニHD",
+   "category": "好材料",
+   "price": 483.0,
+   "buy": false,
+   "headline": "26年12月期の通期業績予想と配当予想を修正し増配",
+   "yutai": "電子マネーに交換可能な優待ポイント5,500円相当（1,000株以上）",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7823",
+   "name": "アートネイチャー",
+   "category": "好材料",
+   "price": 781.0,
+   "buy": true,
+   "headline": "ToSTNeT-3による自己株式の取得を新たに発表",
+   "yutai": "プレミアム優待倶楽部ポイント3,000ポイント（700株以上）",
+   "kenri_months": [
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7777",
+   "name": "スリー・ディー・マトリックス",
+   "category": "好材料",
+   "price": 312.0,
+   "buy": false,
+   "headline": "中間期売上40%増・営業利益241%増で値上がり率上位",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3491",
+   "name": "GA technologies",
+   "category": "好材料",
+   "price": 1372.0,
+   "buy": false,
+   "headline": "26年10月期は増益、経常利益41.5%増で上昇",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9603",
+   "name": "エイチ・アイ・エス",
+   "category": "決算",
+   "price": 1019.0,
+   "buy": false,
+   "headline": "本日本決算発表予定、旅行需要と今期見通しに注目",
+   "yutai": "旅行商品等の優待1,000円分（100株以上、購入額1万円以上で利用可）",
+   "kenri_months": [
+    4,
+    10
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "186A",
+   "name": "アストロスケールHD",
+   "category": "決算",
+   "price": 861.0,
+   "buy": false,
+   "headline": "本日中間決算発表予定、宇宙関連の注目銘柄",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3903",
+   "name": "gumi",
+   "category": "決算",
+   "price": 118.0,
+   "buy": false,
+   "headline": "本日第2四半期決算発表予定、注目ランキングにも登場",
+   "yutai": "10月末QUOカード500円分（100株以上）、4月末は500株以上で暗号資産抽選",
+   "kenri_months": [
+    4,
+    10
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4264",
+   "name": "Ｇ－セキュア",
+   "category": "買い場候補",
+   "price": 1030.0,
    "buy": true,
    "headline": "",
    "yutai": "なし",
