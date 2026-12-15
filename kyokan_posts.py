@@ -1,7 +1,7 @@
-"""共感ポスト：読んだ人が「わかる」「自分はこう思う」と言いたくなる短い投稿を、毎日 12:34ごろ にXへ1本出す。18:39ごろ は「仮の数字」の型だけを1本出す
-（時刻は日ごとに数分ずらす。x_queue.slot_time。7:21ごろの枠は、感想系を1日1本に減らすためにやめた。2026/12/15）
+"""共感ポスト：読んだ人が「わかる」「自分はこう思う」と言いたくなる短い投稿と「仮の数字」の投稿のストック。いまは、毎日 18:39ごろ に「仮の数字」の型だけを1本出す
+（時刻は日ごとに数分ずらす。x_queue.slot_time。7:21ごろ・12:34ごろの共感の枠は、感想だけの投稿を無くすためにやめた。2026/12/15）
 
-- 投稿は kyokan_stock.json にストックしておき、x_queue.py の回（1時間おき）が、その日の2本を予約に並べる
+- 投稿は kyokan_stock.json にストックしておき、x_queue.py の回（1時間おき）が、その日の分を予約に並べる
   （GitHub Actionsの起動は数時間遅れることがあるので、その場で作らずに前もって作っておく）
 - ストックが少なくなったら、AI（ai.py の Opus）がまとめて作り足し、LINEに一覧を送る
 - 型は6種類（TYPES）。続けて同じ型が出ないように並べる
@@ -27,7 +27,7 @@ import quick_posts
 import x_queue
 
 STOCK_FILE = "kyokan_stock.json"
-SLOTS = (("12:34", "14:30"), ("18:39", "21:30"))  # （出す時刻のもと, これより遅れたら見送る）。実際の時刻は日ごとに数分ずらす
+SLOTS = (("18:39", "21:30"),)  # （出す時刻のもと, これより遅れたら見送る）。実際の時刻は日ごとに数分ずらす
 MIN_STOCK = 9  # これより少なくなったら作り足す（仮の数字も数に入れる）
 BATCH = 15  # 1回に作り足す本数
 NUMBER_TYPES = ("kazu",)  # 仮の数字を使ってよい型
@@ -233,6 +233,8 @@ def generate(client, items, n=BATCH):
 
 def refill(items, today, client_fn, notify):
     """ストックが少なければ作り足す。足した本数を返す"""
+    if all(base in ONLY_AT for base, _ in SLOTS):  # 共感ポストを出す枠が無いあいだは、AIで作り足さない（費用のむだを防ぐ）
+        return 0
     pending = [i for i in items if i.get("status") in ("pending", "queued")]  # まだ出していないもの
     if len(pending) >= MIN_STOCK:
         return 0
@@ -244,7 +246,7 @@ def refill(items, today, client_fn, notify):
             break
     if added:
         body = "\n\n―――\n\n".join(f"【{TYPES[a['type']]['name']}】\n{a['post']}" for a in added)
-        notify(f"🗣 共感ポストのストックを{len(added)}本作り足しました（毎日12:34ごろに1本ずつ出ます）\n\n{body}")
+        notify(f"🗣 共感ポストのストックを{len(added)}本作り足しました（共感ポストの枠に順番に出ます）\n\n{body}")
     return len(added)
 
 
@@ -288,7 +290,7 @@ def last_type(items):
 
 
 def prepare(now, client_fn, notify):
-    """x_queue.py の回の最初に呼ぶ。ストックを整えて、今日の2本を予約に並べる"""
+    """x_queue.py の回の最初に呼ぶ。ストックを整えて、今日の分を予約に並べる"""
     today = now.date()
     x_queue.sync()
     items = load()

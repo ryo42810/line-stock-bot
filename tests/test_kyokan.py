@@ -56,13 +56,14 @@ def slots(day):
 class KyokanTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.old = (k.STOCK_FILE, x_queue.QUEUE_FILE)
+        self.old = (k.STOCK_FILE, x_queue.QUEUE_FILE, k.SLOTS)
+        k.SLOTS = (("12:34", "14:30"), ("18:39", "21:30"))  # 共感の枠を戻したときの動きも確かめておく
         k.STOCK_FILE = os.path.join(self.tmp.name, "kyokan_stock.json")
         x_queue.QUEUE_FILE = os.path.join(self.tmp.name, "x_queue.json")
         self.lines = []
 
     def tearDown(self):
-        k.STOCK_FILE, x_queue.QUEUE_FILE = self.old
+        k.STOCK_FILE, x_queue.QUEUE_FILE, k.SLOTS = self.old
         self.tmp.cleanup()
 
     def test_rejects_numbers_hashtags_and_duplicates(self):
@@ -95,6 +96,21 @@ class KyokanTest(unittest.TestCase):
         self.assertEqual(k.add(items, [{"type": "kazu", "theme": "y", "post": "仮に、NTTを1000株持っているとする"}], "chat", today), [])
         # botに渡す依頼には、この型を入れない
         self.assertNotIn("kazu", k.BOT_TYPES)
+
+    def test_no_feeling_posts_and_no_refill_in_current_slots(self):
+        """いまの設定：感想だけの投稿は0本。仮の数字だけを夜に1本出し、AIの作り足しもしない（2026/12/15）"""
+        k.SLOTS = self.old[2]
+        items = []
+        k.add(items, POSTS, "bot", datetime.date(2026, 11, 22))
+        k.add(items, [KAZU], "chat", datetime.date(2026, 11, 22))
+        k.save(items)
+        client = FakeClient([POSTS])
+        k.prepare(at(22, 6, 0), lambda: client, self.lines.append)
+        self.assertEqual([q["time"] for q in x_queue.load()], [x_queue.slot_time(datetime.date(2026, 11, 22), "18:39")])
+        self.assertIn("仮に", x_queue.load()[0]["post"])
+        k.save([])  # ストックが空でも作り足さない
+        k.prepare(at(23, 6, 0), lambda: client, self.lines.append)
+        self.assertEqual(client.calls, 0)
 
     def test_evening_slot_is_only_for_kazu(self):
         today = datetime.date(2026, 11, 22)
