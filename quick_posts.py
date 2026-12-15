@@ -1,9 +1,11 @@
-"""AIを使わない投稿：「〇万円あったら」（毎日2本）と、大型株の値動き（平日の引け後に1本）
+"""AIを使わない投稿：「〇万円あったら」（毎日2本）、大型株の値動き（平日の引け後に1本）、少額×還元（1日1本）
 
 2026/11/22に追加。伸びている株アカウントで読まれていた「予算から考える投稿」と
 「持っている人が多い会社の値動き」を、株価と配当のデータだけで作る（文章の枠は決まった型。AIは使わない）。
 - 「〇万円あったら」：毎日 8:26ごろ・21:13ごろ（時刻は日ごとに数分ずらす。x_queue.slot_time）
 - 大型株の値動き　：平日の引け後 16時すぎ。今日いちばん動いた会社が ±2% 以上のときだけ
+- 少額×還元　　　：9:33ごろ。20万円以下で100株買える大型株を1社（2026/12/15に追加。この形を1日2本以上出すため）。
+  火・木は「今日の1銘柄」（kujira_posts）が同じ形で出るので休む。その予約が朝に入っていない日（祝日・失敗）は代わりに出す
 - x_queue.py の回（1時間おき）が、待ちから戻るたびに prepare を呼び、その日の分を予約に並べる
 
 数字のあつかい
@@ -17,6 +19,7 @@ import datetime
 import json
 import math
 import random
+import re
 
 import kujira_posts
 import x_queue
@@ -26,6 +29,8 @@ YOSAN_SLOTS = (("08:26", "10:30"), ("21:13", "23:30"))  # （出す時刻のも�
 UGOKI_BASE, UGOKI_UNTIL = "15:58", "18:30"  # 15:30の引けから、終値のデータが入るまで少し待つ
 UGOKI_MIN_CHANGE = 2.0  # 今日の騰落率がこれ以上（±）の会社があるときだけ出す
 UGOKI_RETRY_MIN = 20  # 今日の終値がまだ取れないとき、次に試すまでの間隔
+SHOGAKU_SLOT = ("09:33", "13:00")  # 少額×還元を出す時刻のもとと、これより遅れたら見送る時刻
+SHOGAKU_DECIDE = "08:20"  # 火・木は、この時刻を過ぎても「今日の1銘柄」の予約が無ければ、代わりに出す
 HASHTAGS = ""  # 付けるなら "#株 #株クラ"
 HELD_NOTE = "※保有中の銘柄です"
 BUDGETS = (50_000, 100_000, 300_000, 500_000, 1_000_000)
@@ -56,6 +61,31 @@ SINGLE_TAILS = (
     "同じ{budget}、みんなならどこに置くんだろう🤔",
     "配当だけで見るか、値動きも見るか。迷うところ🤔",
 )
+
+# 少額×還元（正本は team/guideline.md の7）。会社がどんな会社かの短い説明。無い会社は、説明を使わない書き出しだけにする
+ABOUT = {
+    "9432": "日本の通信インフラを支える会社", "9434": "スマホでおなじみの通信大手", "8766": "損害保険の最大手グループ",
+    "5401": "国内最大手の鉄鋼メーカー", "5020": "ガソリンスタンドでおなじみの石油元売り大手", "8267": "全国に店がある流通大手",
+    "8053": "5大商社の一角", "8001": "5大商社の一角", "8750": "生命保険の大手グループ", "7267": "世界で車とバイクを売る会社", "8729": "ソニーの名前がつく金融グループ",
+}
+SHOGAKU_HOOKS = (
+    "{name}って、約{cost}で100株買えるの、冷静にすごくない？🤔",
+    "気づいてしまった…。{name}、100株で約{cost}だった👀",
+    "{about}の株が、約{cost}で100株買えるって意外じゃない？🤔",
+    "{name}の100株が約{cost}って、思ってたより手が届く金額なのでは？👀",
+    "大型株は高いイメージだったけど、{name}は約{cost}で100株なの？🤔",
+    "約{cost}で{about}の株主になれるって、よく考えたらおもしろくない？👀",
+    "正直、{name}が約{cost}から100株持てるの、知ってた？🤔",
+)
+SHOGAKU_TAILS = (
+    "配当目線だと、この数字は高い？ふつう？",
+    "買える金額と利回り、どっちを先に見るかで印象が変わるかも？",
+    "金額の軽さだけじゃなくて、配当が続くかまで見たいところかも？",
+    "同じ金額を預金に置くのと比べると、どう見えるんだろう？",
+    "派手さはないけど、じわっと効いてくる数字なのでは？",
+)
+# 手で出した同じ形の投稿（12/7〜12/14）。始めてすぐに同じ会社が続かないように、出した日を入れておく
+SHOGAKU_START = {"9432": "2026-12-09", "8766": "2026-12-12", "8593": "2026-12-14"}
 UP_TAILS = ("上がった日は、利回りが下がる日でもある🤔", "持ってる人はうれしい日、狙ってた人はくやしい日。")
 DOWN_TAILS = ("ここで拾うか、もう一段待つか。悩ましい水準🤔", "下がった理由を確かめてから、が先かな🤔")
 
@@ -94,11 +124,14 @@ def everyday_label(annual):
 # ---------------------------------------------------------------
 # データ
 # ---------------------------------------------------------------
-def facts(tools, code, name, today, need_today=False):
-    """株価と配当。使えないデータなら None。need_today: 今日の終値が入っているときだけ返す（値動き用）"""
+def facts(tools, code, name, today, need_today=False, before_today=False):
+    """株価と配当。使えないデータなら None。need_today: 今日の終値が入っているときだけ返す（値動き用）
+    before_today: 今日の途中の株価を使わず、前の営業日までの終値にする（「〇/〇終値」と書く投稿用）"""
     try:
         hist = tools.get_history(code)
         closes = hist["Close"].dropna()
+        if before_today:
+            closes = closes[closes.index.date < today]
         if len(closes) < 2:
             return None
         last_day = closes.index[-1].date()
@@ -109,7 +142,7 @@ def facts(tools, code, name, today, need_today=False):
         price, prev = float(closes.iloc[-1]), float(closes.iloc[-2])
         if price <= 0 or prev <= 0:
             return None
-        data = {"code": code, "name": name, "price": price, "change": (price - prev) / prev * 100, "div": None, "yield": None}
+        data = {"code": code, "name": name, "price": price, "day": last_day, "change": (price - prev) / prev * 100, "div": None, "yield": None}
         info = tools.yf.Ticker(f"{code}.T").info or {}
         rate, trail = info.get("dividendRate"), info.get("trailingAnnualDividendRate")
         if rate and trail and rate > 0 and trail > 0 and abs(rate - trail) / rate <= DIV_GAP_MAX:
@@ -243,6 +276,56 @@ def build_yosan(tools, today, slot, held=()):
 
 
 # ---------------------------------------------------------------
+# 少額×還元
+# ---------------------------------------------------------------
+QUOTE_URL = "https://finance.yahoo.co.jp/quote/{code}.T"
+FORECAST_PATTERN = re.compile(r"1株配当\s*（会社予想）\s*(?:用語\s*)?([\d,]+(?:\.\d+)?)\s*円\s*\(\s*(\d{4})/(\d{2})\s*\)")
+
+
+def forecast_div(tools, code):
+    """Yahoo!ファイナンスの「1株配当（会社予想）」。戻り値は (円, "2027年3月期")。読めなければ None
+    yfinance の配当は会社予想と少しずれることがある（2026/12/15に東京海上・イオンで確認）ので、配当を大きく見せるこの投稿では使わない"""
+    text = tools.fetch_page_text(QUOTE_URL.format(code=code), max_chars=60000, keep_links=False)
+    found = FORECAST_PATTERN.search(text or "")
+    return (float(found[1].replace(",", "")), f"{found[2]}年{int(found[3])}月期") if found else None
+
+
+def shogaku_post(f, no):
+    """買える金額と配当で見せる投稿。no は通し番号（書き出しと締めを順番に回す）"""
+    cost = yen(f["price"] * 100).removeprefix("約")
+    hooks = [h for h in SHOGAKU_HOOKS if f["code"] in ABOUT or "{about}" not in h]
+    lines = [
+        hooks[no % len(hooks)].format(name=f["name"], cost=cost, about=ABOUT.get(f["code"], "")),
+        "", f["name"], f"株価{price_text(f['price'])}（{f['day'].month}/{f['day'].day}終値）", f"100株で約{cost}", "",
+        f"■配当予想 年{f['div']:g}円（{f['term']}）", f"■予想利回り 約{f['yield']:.1f}%", f"■100株の年間配当 {yen(f['div'] * 100)}（税引き前）",
+    ]
+    if f["price"] < 500:  # 株価が安い会社は、株数を増やしたときの配当も見せる
+        lines.append(f"■1,000株なら年 {yen(f['div'] * 1000)}")
+    return "\n".join(lines + ["", SHOGAKU_TAILS[no % len(SHOGAKU_TAILS)]])
+
+
+def build_shogaku(tools, today, shown, no=0, held=()):
+    """20万円以下で100株買える会社から、いちばん長く出していない1社。shown: {コード: 最後に出した日}。戻り値は (文章, コード)"""
+    avoid = {s["code"] for s in dividend_stocks(tools, today, PER_DAY)}  # 今日の「〇万円あったら」で使う会社は重ねない
+    order = {code: i for i, (code, _) in enumerate(WIDE)}
+    for code, name in sorted((w for w in WIDE if w[0] not in avoid), key=lambda w: (shown.get(w[0], ""), order[w[0]])):
+        f = facts(tools, code, name, today, before_today=True)
+        if not f or f["price"] * 100 > kujira_posts.CHEAP_YEN:
+            continue
+        forecast = forecast_div(tools, code)
+        if not forecast:
+            print(f"少額×還元: 会社予想の配当を読めないので、{name}は使いません")
+            continue
+        div, term = forecast
+        if f["div"] and abs(div - f["div"]) / div > DIV_GAP_MAX:
+            continue  # 株式分割の前後など、株価と配当の基準がずれているおそれがある
+        f.update({"div": div, "term": term, "yield": div / f["price"] * 100})
+        if YIELD_RANGE[0] <= f["yield"] <= YIELD_RANGE[1]:
+            return with_note(shogaku_post(f, no), [code], held), code
+    return "", ""
+
+
+# ---------------------------------------------------------------
 # 大型株の値動き
 # ---------------------------------------------------------------
 def build_ugoki(tools, today, held=()):
@@ -276,7 +359,7 @@ def load_state(today):
     except Exception:
         state = {}
     if state.get("date") != today.isoformat():
-        state = {"date": today.isoformat(), "done": [], "ugoki_tried": ""}
+        state = {"date": today.isoformat(), "done": [], "ugoki_tried": "", **{k: state[k] for k in ("shogaku", "shogaku_count") if k in state}}
     return state
 
 
@@ -284,6 +367,21 @@ def save_state(state):
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(state, f, ensure_ascii=False, indent=1)
         f.write("\n")
+
+
+def shogaku_open(tools, today, now, done):
+    """いま少額×還元を作るか。戻り値は (作るか, 今日はもう決まったか)"""
+    if "shogaku" in done:
+        return False, True
+    if now > x_queue._at(today, SHOGAKU_SLOT[1], now.tzinfo):
+        return False, True
+    if kujira_posts.PLAN.get(today.weekday(), "").startswith("one_") and not tools.is_market_holiday(today):
+        midday = x_queue.midday_time(today)
+        if any(i.get("date") == today.isoformat() and i.get("time") == midday for i in x_queue.load()):
+            return False, True  # 「今日の1銘柄」が同じ形で出る
+        if now < x_queue._at(today, SHOGAKU_DECIDE, now.tzinfo):
+            return False, False  # 朝の回がこれから並べるかもしれないので、あとで決める
+    return True, True
 
 
 def prepare(tools, now):
@@ -299,7 +397,8 @@ def prepare(tools, now):
     if ugoki_open and state.get("ugoki_tried"):
         last = datetime.datetime.fromisoformat(state["ugoki_tried"])
         ugoki_open = (now - last).total_seconds() >= UGOKI_RETRY_MIN * 60
-    if not todo and not ugoki_open:
+    shogaku, decided = shogaku_open(tools, today, now, done)
+    if not todo and not ugoki_open and not shogaku:
         return
     try:
         held = tools.load_held()
@@ -318,6 +417,16 @@ def prepare(tools, now):
             entries.append((x_queue.slot_time(today, base), until, post))
         else:
             print(f"「〇万円あったら」を作れませんでした（{base}の分）")
+    if decided and "shogaku" not in done:
+        done.append("shogaku")
+    if shogaku:
+        shown, count = state.get("shogaku") or dict(SHOGAKU_START), state.get("shogaku_count", 0)
+        post, code = build_shogaku(tools, today, shown, count, held)
+        if post:
+            entries.append((x_queue.slot_time(today, SHOGAKU_SLOT[0]), SHOGAKU_SLOT[1], post))
+            state["shogaku"], state["shogaku_count"] = {**shown, code: today.isoformat()}, count + 1
+        else:
+            print("少額×還元: 条件に合う会社が無いので、今日は出しません")
     if ugoki_open:
         post, ready = build_ugoki(tools, today, held)
         state["ugoki_tried"] = now.isoformat()
@@ -330,4 +439,4 @@ def prepare(tools, now):
     save_state(state)
     for hhmm, until, post in entries:
         x_queue.enqueue(today, [(hhmm, post, None)], until)
-    x_queue.push("「〇万円あったら」・大型株の値動きの記録を更新", files=(STATE_FILE,))
+    x_queue.push("「〇万円あったら」・少額×還元・大型株の値動きの記録を更新", files=(STATE_FILE,))
