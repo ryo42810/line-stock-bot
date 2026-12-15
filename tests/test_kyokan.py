@@ -96,7 +96,7 @@ class KyokanTest(unittest.TestCase):
         # botに渡す依頼には、この型を入れない
         self.assertNotIn("kazu", k.BOT_TYPES)
 
-    def test_evening_slot_prefers_kazu_when_in_stock(self):
+    def test_evening_slot_is_only_for_kazu(self):
         today = datetime.date(2026, 11, 22)
         items = []
         k.add(items, POSTS, "bot", today)
@@ -104,32 +104,52 @@ class KyokanTest(unittest.TestCase):
         k.save(items)
         k.prepare(at(22, 6, 0), lambda: FakeClient([]), self.lines.append)
         queue = x_queue.load()
-        self.assertEqual(len(queue), 3)
-        # 18:39ごろの枠に、仮の数字の型が入る（朝と昼の枠には入らない）
-        self.assertIn("仮に、年10万円の配当", queue[2]["post"])
-        self.assertNotIn("仮に", queue[0]["post"] + queue[1]["post"])
+        self.assertEqual([q["time"] for q in queue], slots(22))
+        # 18:39ごろの枠に、仮の数字の型が入る（昼の枠には入らない）
+        self.assertIn("仮に、年10万円の配当", queue[1]["post"])
+        self.assertNotIn("仮に", queue[0]["post"])
 
-    def test_refill_and_book_three_slots_without_same_type_in_a_row(self):
+    def test_evening_slot_is_skipped_when_kazu_is_out_of_stock(self):
+        items = []
+        k.add(items, POSTS, "bot", datetime.date(2026, 11, 22))
+        k.save(items)
+        k.prepare(at(22, 6, 0), lambda: FakeClient([]), self.lines.append)
+        # 仮の数字が無い日は、昼の共感1本だけ（夜に感想系を出さない）
+        self.assertEqual([q["time"] for q in x_queue.load()], slots(22)[:1])
+
+    def test_refill_and_book_noon_slot_without_same_type_in_a_row(self):
         client = FakeClient([POSTS])
+        items = []
+        k.add(items, [KAZU], "chat", datetime.date(2026, 11, 22))
+        k.save(items)
         k.prepare(at(22, 6, 0), lambda: client, self.lines.append)
         stock = k.load()
         self.assertEqual(client.calls, 1)
-        self.assertEqual(len(stock), len(POSTS))
+        self.assertEqual(len(stock), len(POSTS) + 1)
         self.assertIn(f"共感ポストのストックを{len(POSTS)}本作り足しました", self.lines[0])
         queue = x_queue.load()
         self.assertEqual([q["time"] for q in queue], slots(22))
         # どの投稿も最後に #株 #株クラ が付く
         self.assertTrue(all(q["post"].endswith("\n\n#株 #株クラ") for q in queue))
         types = {k.with_tags(i["post"]): i["type"] for i in stock}
-        self.assertNotEqual(types[queue[0]["post"]], types[queue[1]["post"]])
-        self.assertNotEqual(types[queue[1]["post"]], types[queue[2]["post"]])
         # 同じ日にもう一度起動しても、二重には並べない（ストックは十分なので作り足さない）
         k.prepare(at(22, 7, 0), lambda: client, self.lines.append)
-        self.assertEqual(len(x_queue.load()), 3)
+        self.assertEqual(len(x_queue.load()), 2)
         self.assertEqual(client.calls, 1)
+        # 間に仮の数字がはさまっても、次の日の昼は前の日の昼と違う型にする
+        done = x_queue.load()
+        for q in done:
+            q["status"] = "posted"
+        x_queue.save(done, datetime.date(2026, 11, 22))
+        k.prepare(at(23, 6, 0), lambda: client, self.lines.append)
+        noon = next(q for q in x_queue.load() if q["date"] == "2026-11-23")
+        self.assertNotEqual(types[noon["post"]], types[queue[0]["post"]])
 
     def test_skipped_post_goes_back_to_stock(self):
         client = FakeClient([POSTS])
+        items = []
+        k.add(items, [KAZU], "chat", datetime.date(2026, 11, 22))
+        k.save(items)
         k.prepare(at(22, 6, 0), lambda: client, self.lines.append)
         queue = x_queue.load()
         queue[0]["status"], queue[1]["status"] = "posted", "skipped"
@@ -153,7 +173,10 @@ class KyokanTest(unittest.TestCase):
 
     def test_late_start_skips_slots_already_past(self):
         client = FakeClient([POSTS])
-        k.prepare(at(22, 10, 0), lambda: client, self.lines.append)
+        items = []
+        k.add(items, [KAZU], "chat", datetime.date(2026, 11, 22))
+        k.save(items)
+        k.prepare(at(22, 15, 0), lambda: client, self.lines.append)
         self.assertEqual([q["time"] for q in x_queue.load()], slots(22)[1:])
 
     def test_chat_posts_go_first(self):
@@ -173,10 +196,10 @@ class KyokanTest(unittest.TestCase):
                     "post": "仮に、優待の条件が3年保有だとする\n\n今日買っても\n受け取れるのは3年後"}
         k.add(items, [exp_post], "chat", later)
         self.assertEqual(items[-1]["exp"], "E001")
-        self.assertEqual(k.pick(items, "", prefer="kazu")["exp"], "E001")
+        self.assertEqual(k.pick(items, "", only="kazu")["exp"], "E001")
         # 実験の印が無ければ、今までどおり古い順
         items[-1].pop("exp")
-        self.assertEqual(k.pick(items, "", prefer="kazu")["theme"], "手取り")
+        self.assertEqual(k.pick(items, "", only="kazu")["theme"], "手取り")
 
     def test_experiment_mark_only_for_chat_and_valid_id(self):
         today = datetime.date(2026, 11, 22)
@@ -190,7 +213,7 @@ class KyokanTest(unittest.TestCase):
 
     def test_queue_runs_prepare_and_posts_at_its_time(self):
         client = FakeClient([POSTS])
-        now = [at(22, 7, 0)]
+        now = [at(22, 8, 0)]
         posted = []
 
         def sleep(sec):

@@ -1,13 +1,13 @@
-"""共感ポスト：読んだ人が「わかる」「自分はこう思う」と言いたくなる短い投稿を、毎日 7:21ごろ・12:34ごろ・18:39ごろ にXへ出す
-（時刻は日ごとに数分ずらす。x_queue.slot_time）
+"""共感ポスト：読んだ人が「わかる」「自分はこう思う」と言いたくなる短い投稿を、毎日 12:34ごろ にXへ1本出す。18:39ごろ は「仮の数字」の型だけを1本出す
+（時刻は日ごとに数分ずらす。x_queue.slot_time。7:21ごろの枠は、感想系を1日1本に減らすためにやめた。2026/12/15）
 
-- 投稿は kyokan_stock.json にストックしておき、x_queue.py の回（1時間おき）が、その日の3本を予約に並べる
+- 投稿は kyokan_stock.json にストックしておき、x_queue.py の回（1時間おき）が、その日の2本を予約に並べる
   （GitHub Actionsの起動は数時間遅れることがあるので、その場で作らずに前もって作っておく）
 - ストックが少なくなったら、AI（ai.py の Opus）がまとめて作り足し、LINEに一覧を送る
 - 型は6種類（TYPES）。続けて同じ型が出ないように並べる
 - 6つ目の「仮の数字で見方を変える」の型（kazu）だけ、仮の数字（「仮に」「〜とする」などの、実在の銘柄を指さない数字）を使ってよい
   - この型は、チャットで作って検算したもの（source="chat"）だけをストックに入れる。botの自動作り足し（refill）では作らない
-  - 18:39ごろの枠は、ストックにこの型があれば先に出す（2026/11/22の投稿で、この型の反応が良かったため）
+  - 18:39ごろの枠は、この型だけを出す。ストックにこの型が無い日は出さない（2026/12/15）
 - 実験の対象の投稿（exp に実験の番号。例："E001"）は、同じ型の出番待ちの中でいちばん先に出す（PDCAボードの実験を早く判定するため。2026/11/30）
 - 過去に作った投稿（出したもの・ストック中のもの）と似ている投稿は、作り足すときにはじく
 - 投稿の最後には、かならず HASHTAGS（#株 #株クラ）を付ける。ストックには本文だけを持つ
@@ -27,12 +27,12 @@ import quick_posts
 import x_queue
 
 STOCK_FILE = "kyokan_stock.json"
-SLOTS = (("07:21", "09:30"), ("12:34", "14:30"), ("18:39", "21:30"))  # （出す時刻のもと, これより遅れたら見送る）。実際の時刻は日ごとに数分ずらす
-MIN_STOCK = 9  # これより少なくなったら作り足す（3日分）
+SLOTS = (("12:34", "14:30"), ("18:39", "21:30"))  # （出す時刻のもと, これより遅れたら見送る）。実際の時刻は日ごとに数分ずらす
+MIN_STOCK = 9  # これより少なくなったら作り足す（仮の数字も数に入れる）
 BATCH = 15  # 1回に作り足す本数
 NUMBER_TYPES = ("kazu",)  # 仮の数字を使ってよい型
 CHAT_ONLY_TYPES = ("kazu",)  # チャットで作って検算したもの（source="chat"）だけ入れる型。botの作り足しでは作らない
-PREFER_AT = {"18:39": "kazu"}  # この枠（もとの時刻）は、ストックにこの型があれば先に出す
+ONLY_AT = {"18:39": "kazu"}  # この枠（もとの時刻）は、この型だけを出す。ストックに無い日は出さない
 EXP_ID = re.compile(r"^E\d{3}$")  # 実験の番号（PDCAボードの data/pdca/experiments の id）
 ASK_WORDS = kujira_rules.ASK_WORDS  # 反応を頼む言い方（Xの収益化のルールで禁止）。正本は kujira_rules.py
 SIMILAR = 0.6  # これ以上似ていたら同じ内容とみなす（0〜1）
@@ -244,24 +244,21 @@ def refill(items, today, client_fn, notify):
             break
     if added:
         body = "\n\n―――\n\n".join(f"【{TYPES[a['type']]['name']}】\n{a['post']}" for a in added)
-        notify(f"🗣 共感ポストのストックを{len(added)}本作り足しました（毎日7:21ごろ・12:34ごろ・18:39ごろに順番に出ます）\n\n{body}")
+        notify(f"🗣 共感ポストのストックを{len(added)}本作り足しました（毎日12:34ごろに1本ずつ出ます）\n\n{body}")
     return len(added)
 
 
-def pick(items, last_type, prefer=""):
-    """出番待ちから1本選ぶ。実験の対象を先に、次にチャットで作ったものを先に、前と同じ型は避ける。prefer の型があれば、それをいちばん先にする"""
+def pick(items, last_type, only=""):
+    """出番待ちから1本選ぶ。実験の対象を先に、次にチャットで作ったものを先に、前と同じ型は避ける。only があれば、その型だけから選ぶ（無ければ None）"""
     pending = [i for i in items if i.get("status") == "pending"]
     if not pending:
         return None
     pending.sort(key=lambda i: (not i.get("exp"), i.get("source") != "chat", i.get("created", ""), i.get("id", "")))
-    if prefer:
-        first = next((i for i in pending if i.get("type") == prefer), None)
-        if first:
-            return first
-    else:
-        # ほかの枠で先に出すと決めている型は、その枠のために取っておく（ほかに出すものが無いときだけ使う）
-        others = [i for i in pending if i.get("type") not in PREFER_AT.values()]
-        pending = others or pending
+    if only:
+        return next((i for i in pending if i.get("type") == only), None)
+    # ほかの枠だけで出すと決めている型は、その枠のために取っておく（ほかに出すものが無いときだけ使う）
+    others = [i for i in pending if i.get("type") not in ONLY_AT.values()]
+    pending = others or pending
     for item in pending:
         if item.get("type") != last_type:
             return item
@@ -285,12 +282,13 @@ def reconcile(items, queue, today):
 
 
 def last_type(items):
-    done = [i for i in items if i.get("status") in ("posted", "queued") and i.get("date")]
+    """いちばん最近出した共感ポストの型（決まった枠だけで出す仮の数字は数えない。毎晩はさまって、昼の型が2日続くのを見落とすため）"""
+    done = [i for i in items if i.get("status") in ("posted", "queued") and i.get("date") and i.get("type") not in ONLY_AT.values()]
     return max(done, key=lambda i: (i["date"], i["time"]))["type"] if done else ""
 
 
 def prepare(now, client_fn, notify):
-    """x_queue.py の回の最初に呼ぶ。ストックを整えて、今日の3本を予約に並べる"""
+    """x_queue.py の回の最初に呼ぶ。ストックを整えて、今日の2本を予約に並べる"""
     today = now.date()
     x_queue.sync()
     items = load()
@@ -306,10 +304,10 @@ def prepare(now, client_fn, notify):
         hhmm = x_queue.slot_time(today, base)
         if (today.isoformat(), hhmm) in booked or now > x_queue._at(today, until, now.tzinfo):
             continue
-        item = pick(items, last_type(items), PREFER_AT.get(base, ""))
+        item = pick(items, last_type(items), ONLY_AT.get(base, ""))
         if not item:
-            print("共感ポストのストックがありません")
-            break
+            print(f"共感ポストのストックがありません（{base}ごろの枠）")
+            continue
         item.update(status="queued", date=today.isoformat(), time=hhmm)
         entries.append((hhmm, until, with_tags(item["post"])))
     save(items)
