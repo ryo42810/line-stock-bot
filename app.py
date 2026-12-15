@@ -2120,7 +2120,7 @@ def main():
             return
         if mode == "xqueue":
             # Xの予約投稿（昼のくじら枠、夕方の2本目以降、共感ポスト、「〇万円あったら」、大型株の値動き）。記録は x_queue.json に分けて持つ
-            # 共感ポスト（毎日3本）は、この回の最初にストックから今日の分を並べる
+            # 共感ポスト（毎日、共感1本＋仮の数字1本）は、この回の最初にストックから今日の分を並べる
             # 「〇万円あったら」（毎日2本）と大型株の値動き（平日の引け後）は、AIを使わずに作って並べる（quick_posts.py）
             prepare = lambda now: kyokan_posts.prepare(now, lambda: ai.Client("kyokan", now.date()), send_line_text)  # noqa: E731
             refresh = lambda now: quick_posts.prepare(sys.modules[__name__], now)  # noqa: E731
