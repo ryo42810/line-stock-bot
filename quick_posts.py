@@ -3,7 +3,8 @@
 2026/11/22に追加。伸びている株アカウントで読まれていた「予算から考える投稿」と
 「持っている人が多い会社の値動き」を、株価と配当のデータだけで作る（文章の枠は決まった型。AIは使わない）。
 - 「〇万円あったら」：毎日 8:26ごろ・21:13ごろ（時刻は日ごとに数分ずらす。x_queue.slot_time）
-- 大型株の値動き　：平日の引け後 16時すぎ。今日いちばん動いた会社が ±2% 以上のときだけ
+- 大型株の値動き　：平日の引け後 16時すぎ。今日いちばん動いた会社が ±2% 以上のときだけ。
+  「株価がいくらなら利回り何%か」の早見表をつける（2026/12/15。配当は少額×還元と同じ会社予想）
 - 少額×還元　　　：9:33ごろ。20万円以下で100株買える大型株を1社（2026/12/15に追加。この形を1日2本以上出すため）。
   火・木は「今日の1銘柄」（kujira_posts）が同じ形で出るので休む。その予約が朝に入っていない日（祝日・失敗）は代わりに出す
 - x_queue.py の回（1時間おき）が、待ちから戻るたびに prepare を呼び、その日の分を予約に並べる
@@ -86,8 +87,17 @@ SHOGAKU_TAILS = (
 )
 # 手で出した同じ形の投稿（12/7〜12/14）。始めてすぐに同じ会社が続かないように、出した日を入れておく
 SHOGAKU_START = {"9432": "2026-12-09", "8766": "2026-12-12", "8593": "2026-12-14"}
-UP_TAILS = ("上がった日は、利回りが下がる日でもある🤔", "持ってる人はうれしい日、狙ってた人はくやしい日。")
-DOWN_TAILS = ("ここで拾うか、もう一段待つか。悩ましい水準🤔", "下がった理由を確かめてから、が先かな🤔")
+HAYAMI_ROWS = 3  # 大型株の値動きの早見表で、「今ここ」の下に並べる行の数
+UP_TAILS = (
+    "同じ配当でも、株価が上がるほど利回りは下がる。上がった日こそ、今が何%かを見ておきたい🐳",
+    "「上がったから気になる」の前に、利回り何%なら納得できるかを決めておくと迷いにくい🐳",
+    "株価だけ見ると勢いに目がいくけど、利回りに直すと落ち着いて比べやすい🐳",
+)
+DOWN_TAILS = (
+    "下げた日は「何%下がったか」より「利回り何%になったか」で見ると、買い時を決めやすい🐳",
+    "利回り何%なら納得できるかを先に決めておくと、急に下げた日も迷いにくい🐳",
+    "利回りが上がって見えるのは、予想どおり配当が出ればの話。下げた日は配当予想が変わっていないかも見ておきたい🐳",
+)
 
 
 # ---------------------------------------------------------------
@@ -290,6 +300,19 @@ def forecast_div(tools, code):
     return (float(found[1].replace(",", "")), f"{found[2]}年{int(found[3])}月期") if found else None
 
 
+def add_forecast(tools, f):
+    """f の配当と利回りを、会社予想の数字に入れ替える。使えない数字なら False（少額×還元と大型株の値動きで使う）"""
+    forecast = forecast_div(tools, f["code"])
+    if not forecast:
+        print(f"会社予想の配当を読めないので、{f['name']}は使いません")
+        return False
+    div, term = forecast
+    if div <= 0 or (f["div"] and abs(div - f["div"]) / div > DIV_GAP_MAX):
+        return False  # 無配か、株式分割の前後などで株価と配当の基準がずれているおそれがある
+    f.update({"div": div, "term": term, "yield": div / f["price"] * 100})
+    return YIELD_RANGE[0] <= f["yield"] <= YIELD_RANGE[1]
+
+
 def shogaku_post(f, no):
     """買える金額と配当で見せる投稿。no は通し番号（書き出しと締めを順番に回す）"""
     cost = yen(f["price"] * 100).removeprefix("約")
@@ -312,15 +335,7 @@ def build_shogaku(tools, today, shown, no=0, held=()):
         f = facts(tools, code, name, today, before_today=True)
         if not f or f["price"] * 100 > kujira_posts.CHEAP_YEN:
             continue
-        forecast = forecast_div(tools, code)
-        if not forecast:
-            print(f"少額×還元: 会社予想の配当を読めないので、{name}は使いません")
-            continue
-        div, term = forecast
-        if f["div"] and abs(div - f["div"]) / div > DIV_GAP_MAX:
-            continue  # 株式分割の前後など、株価と配当の基準がずれているおそれがある
-        f.update({"div": div, "term": term, "yield": div / f["price"] * 100})
-        if YIELD_RANGE[0] <= f["yield"] <= YIELD_RANGE[1]:
+        if add_forecast(tools, f):
             return with_note(shogaku_post(f, no), [code], held), code
     return "", ""
 
@@ -328,25 +343,45 @@ def build_shogaku(tools, today, shown, no=0, held=()):
 # ---------------------------------------------------------------
 # 大型株の値動き
 # ---------------------------------------------------------------
+def price_for_yield(div, target):
+    """利回りが target% に届く株価。キリよく切り捨てる（切り捨てるので、書いた利回りを下回らない）"""
+    unit = 10 if div / target * 100 >= 1000 else 1
+    return math.floor(div / target * 100 / unit + 1e-9) * unit
+
+
+def ugoki_post(f, no):
+    """値動きと「株価がいくらなら利回り何%か」の早見表。no は通し番号（締めを順番に回す）"""
+    up = f["change"] > 0
+    first = math.ceil(round((f["yield"] + 0.1) * 2, 6)) / 2  # 今の利回りより0.1以上高い、0.5%きざみの最初の数字
+    targets = [first + 0.5 * i for i in range(HAYAMI_ROWS)]
+    prices = [price_for_yield(f["div"], t) for t in targets]
+    drop = (1 - prices[-1] / f["price"]) * 100
+    tails = UP_TAILS if up else DOWN_TAILS
+    return "\n".join([
+        f"{f['name']}が今日{f['change']:+.1f}%、終値{price_text(f['price'])}{'📈' if up else '📉'}",
+        "",
+        f"年間配当は1株{f['div']:g}円の予想（{f['term']}）。",
+        "株価がいくらなら利回り何%か、並べてみた👇",
+        "",
+        f"■{price_text(f['price'])} → 約{f['yield']:.1f}%（今ここ）",
+        *(f"■{p:,}円 → 約{t:.1f}%" for p, t in zip(prices, targets)),
+        "",
+        f"{targets[-1]:.1f}%になるのは、今より約{drop:.0f}%下。",
+        tails[no % len(tails)],
+    ])
+
+
 def build_ugoki(tools, today, held=()):
-    """今日いちばん動いた大型株の短い投稿。戻り値は (文章, 今日の終値が取れたか)"""
+    """今日大きく動いた大型株の、利回りの早見表つきの投稿。戻り値は (文章, 今日の終値が取れたか)
+    会社予想の配当を読めない会社は早見表を作れないので、次に大きく動いた会社にする"""
     rows = [f for f in (facts(tools, code, name, today, need_today=True) for code, name in WIDE) if f]
     if len(rows) < len(WIDE) // 2:
         return "", False  # 今日の終値がまだそろっていない
-    top = max(rows, key=lambda f: abs(f["change"]))
-    if abs(top["change"]) < UGOKI_MIN_CHANGE:
-        return "", True
-    up = top["change"] > 0
-    tails = UP_TAILS if up else DOWN_TAILS
-    lines = [
-        f"{top['name']}が今日{top['change']:+.1f}%、終値{price_text(top['price'])}{'📈' if up else '📉'}",
-        "",
-        f"100株だと{yen(top['price'] * 100)}。",
-    ]
-    if top["div"]:
-        lines.append(f"年間配当を1株{div_text(top['div'])}として計算すると、利回りは約{top['yield']:.1f}%。")
-    lines += ["", tails[today.toordinal() % len(tails)]]
-    return with_note("\n".join(lines), [top["code"]], held), True
+    movers = [f for f in rows if abs(f["change"]) >= UGOKI_MIN_CHANGE]
+    for f in sorted(movers, key=lambda f: -abs(f["change"])):
+        if add_forecast(tools, f):
+            return with_note(ugoki_post(f, today.toordinal()), [f["code"]], held), True
+    return "", True
 
 
 # ---------------------------------------------------------------
@@ -435,7 +470,7 @@ def prepare(tools, now):
         if post:
             entries.append((x_queue.slot_time(today, UGOKI_BASE), UGOKI_UNTIL, post))
         elif ready:
-            print(f"大型株の値動き: ±{UGOKI_MIN_CHANGE}%以上の会社が無いので、今日は出しません")
+            print(f"大型株の値動き: ±{UGOKI_MIN_CHANGE}%以上で、配当の会社予想を使える会社が無いので、今日は出しません")
     save_state(state)
     for hhmm, until, post in entries:
         x_queue.enqueue(today, [(hhmm, post, None)], until)

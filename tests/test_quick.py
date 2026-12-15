@@ -111,15 +111,39 @@ class QuickPostsTest(unittest.TestCase):
         post, ready = q.build_ugoki(tools, TODAY)
         self.assertTrue(ready)
         self.assertTrue(post.startswith("JTが今日-10.1%、終値5,265円📉"))
-        self.assertIn("100株だと約52.6万円", post)
-        self.assertIn("利回りは約3.9%", post)
+        self.assertIn("■5,265円 → 約3.9%（今ここ）", post)
         # ±2%以上の会社が無い日は出さない
         self.assertEqual(q.build_ugoki(FakeTools(prices={"9432": (166, 167.7)}), TODAY), ("", True))
         # 今日の終値がまだ入っていないときは、あとでやり直す
         self.assertEqual(q.build_ugoki(FakeTools(last_day=TODAY - datetime.timedelta(days=1)), TODAY), ("", False))
 
+    def test_ugoki_shows_yield_table(self):
+        f = {"code": "8411", "name": "みずほFG", "price": 7026.0, "change": -2.835, "div": 200.0, "yield": 200 / 7026 * 100, "term": "2027年3月期"}
+        post = q.ugoki_post(f, 0)
+        for line in ("■7,026円 → 約2.8%（今ここ）", "■6,660円 → 約3.0%", "■5,710円 → 約3.5%", "■5,000円 → 約4.0%", "4.0%になるのは、今より約29%下。"):
+            self.assertIn(line, post.splitlines())
+        # どの株価・配当でも、書いた株価での利回りは書いた数字以上で、今の株価より下に並ぶ
+        for price in (167.7, 560.0, 999.0, 1850.0, 8906.0, 23000.0):
+            for y in (0.8, 1.45, 2.4, 2.9, 2.96, 3.5, 6.5):
+                g = {**f, "price": price, "div": price * y / 100, "yield": y}
+                rows = re.findall(r"■([\d,.]+)円 → 約([\d.]+)%", q.ugoki_post(g, 1))
+                prices, yields = [float(p.replace(",", "")) for p, _ in rows], [float(t) for _, t in rows]
+                self.assertEqual(len(rows), 4)
+                self.assertEqual(prices, sorted(set(prices), reverse=True))
+                self.assertEqual(yields, sorted(set(yields)))
+                for p, t in zip(prices[1:], yields[1:]):
+                    self.assertGreaterEqual(g["div"] / p * 100, t - 1e-6)
+
+    def test_ugoki_uses_next_mover_when_forecast_is_missing(self):
+        tools = FakeTools(prices={"2914": (5857, 5265), "8411": (7231, 7026)}, divs={"2914": (204.0, 230.0), "8411": (200.0, 200.0)})
+        page = tools.fetch_page_text
+        with mock.patch.object(tools, "fetch_page_text", lambda url, **k: "" if "2914" in url else page(url)):
+            self.assertTrue(q.build_ugoki(tools, TODAY)[0].startswith("みずほFGが今日-2.8%"))
+        with mock.patch.object(tools, "fetch_page_text", lambda url, **k: ""):
+            self.assertEqual(q.build_ugoki(tools, TODAY), ("", True))
+
     def test_prepare_books_each_post_once_at_shifted_times(self):
-        tools = FakeTools(prices={"2914": (5857, 5265)})
+        tools = FakeTools(prices={"2914": (5857, 5265)}, divs={"2914": (204.0, 230.0)})
         q.prepare(tools, at(6, 30))
         queue = x_queue.load()
         self.assertEqual([i["time"] for i in queue], [x_queue.slot_time(TODAY, base) for base, _ in q.YOSAN_SLOTS])
