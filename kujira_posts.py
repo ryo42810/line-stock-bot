@@ -33,15 +33,19 @@ HAITO_PAYOUT_RANGE = (0.1, 0.7)  # 配当性向10〜70%（無理のない配当�
 HAITO_MAX_TRIES = 12
 X_GO = "じゃ、見ていこう🐳"  # 合図（app.X_GO と同じ。AIが使えない日の決まった型の文章でも使う）
 
-# 「今日の1銘柄」（優待・高配当）の書き方。サトウ/投資家さんの流れを標準語にした型（2026/11/16に決定）
-ONE_STOCK_STYLE = """### 「今日の1銘柄」の書き方（共通の書き方より優先する）
-- 流れ：①意外な事実で始める → ②「今の株価なら100株で約〇〇万円」 → ③年間の配当を身近なものに置きかえる → ④「買い場」か「まだ早い」かの二択で問いかける → ⑤「じゃ、見ていこう🐳」 → ⑥中身（決まった順番）
-- ①は「〇〇なのに△△」のように、材料の中のちょっとしたズレや意外さを1行で書く（例:「利回り4%台なのに、配当性向は3割台の〇〇(XXXX)」）。材料に無い出来事は作らない
-- ②は「今の株価なら100株で約〇〇万円」の言い方で書く。「月〇万円ずつ貯めれば」のような積み立ての話は書かない
-- ③は材料の「身近なものに置きかえると」をそのまま使う（例:「年間の配当で、2人でちょっといいディナー1回分くらい」）。置きかえる物は材料から変えず、「くらい」も外さない
-- ④⑤は続けて書く（例:「今が『買い場』か『まだ早い』か。じゃ、見ていこう🐳」）。合図は必ず「じゃ、見ていこう🐳」で、言い回しを変えない
-- 口調はくだけた話し言葉（「〜だけど」「〜かも」「どっちだろう？」）。関西弁は使わない。くじら・海のたとえは使わない
-- 「買い場」「まだ早い」は問いかけとしてだけ使い、どちらかに決めつけない
+CHEAP_YEN = 200_000  # 最低株数をこの金額までで買えるときだけ、1行目を「買える金額」で見せる
+
+# 「今日の1銘柄」（優待・高配当）の書き方。「少額×還元」の形（正本は team/guideline.md の7。2026/12/15に決定）
+ONE_STOCK_STYLE = """### 「今日の1銘柄」の書き方（「少額×還元」の形。共通の書き方・見た目の決まりより優先する）
+- 流れ：①驚き・気づき・ツッコミの1行 → 空行 → ②会社名、株価と日付、買える金額を1行ずつ → 空行 → ③「■」の行を3〜5行 → 空行 → ④気になる点を1行 → ⑤問いかけの1行で締める
+- ①は材料の「1行目で見せるもの」を使い、問いか気づきの形にする（例:「〇〇って、約〇万円で100株買えるの、冷静にすごくない？🤔」「〇〇の優待、条件をよく見たらけっこう違う…🤔」）。例の文をそのまま使わない。「1行目で見せるもの」が買える金額でないときは、「安い」「少額」とは書かない
+- ②の株価には、材料の日付を「（〇/〇終値）」の形で必ず添える。会社名に銘柄コードは付けない
+- ③は「■予想利回り 4.81%」のように、項目と数字だけを並べる。説明の文にしない。利回りと配当は「予想」と書く
+- ⑤は、読む人が自分で考えたくなる問いにする（「〜なのでは？」「〜かも？」）。買うことはすすめない
+- 合図「じゃ、見ていこう🐳」は入れない。「買い場」か「まだ早い」かの二択も使わない。①②③の番号は付けない
+- 強い言葉（「ヤバい」「すごい」など）は、問いの形で包むときだけ使う。言い切らない。持っていない人を下に見る言い方はしない
+- 絵文字は行の終わりに、全部で1〜2個まで
+- 口調はくだけた話し言葉。関西弁は使わない。くじら・海のたとえは使わない
 - 長さは260字程度まで"""
 
 # 配当を置きかえる身近なもの（100株の年間配当の金額で決める。2026/11/17に決定）
@@ -268,6 +272,23 @@ def enrich(tools, client, picks, today):
     return picks
 
 
+def price_text(p):
+    """株価と、いつの終値か（例: 1,260円（12/11終値））"""
+    price = f"{p['price']:,.1f}".removesuffix(".0")
+    day = p.get("price_date")
+    return f"{price}円（{day.month}/{day.day}終値）" if day else f"{price}円"
+
+
+def man_text(yen):
+    """金額を万円で（例: 126000 → 12.6万円）"""
+    return f"{yen / 10000:,.1f}万円"
+
+
+def hook_fact(cost, shares, other):
+    """材料の「1行目で見せるもの」。少額で買えるときは買える金額、そうでないときは other"""
+    return f"1行目で見せるもの: {f'買える金額（{shares}株で約{man_text(cost)}）' if cost <= CHEAP_YEN else other}"
+
+
 def has_yutai(p):
     return p.get("yutai") not in ("なし", "不明", "", None)
 
@@ -323,6 +344,8 @@ def build_one_yutai(tools, client, today, exclude):
         if not picks:
             continue
         p = picks[0]
+        shares = p.get("min_shares") or 100
+        p["min_yen"] = p["price"] * shares  # 買える金額は、投稿に書く株価（日付つき）から計算してそろえる
         cautions = []
         if p.get("min_shares", 100) > 100:
             cautions.append(f"優待は{p['min_shares']}株から。100株ではもらえない")
@@ -333,18 +356,21 @@ def build_one_yutai(tools, client, today, exclude):
             cautions.append(f"株価は{gap}")
         p["headline"] = p["yutai"]
         facts = yutai_facts(tools, p, year, month, today)
+        facts += f"\n株価: {price_text(p)}\n{hook_fact(p['min_yen'], shares, '優待の中身')}"
         if p.get("min_yen") and p.get("page_yield"):
             annual = p["min_yen"] * p["page_yield"] / 100
             facts += f"\n{p.get('min_shares', 100)}株の年間配当の目安（会社予想・税引き前）: 約{annual:,.0f}円"
             compare = everyday_compare(annual, today)
             facts += f"\n{compare}（配当だけで。優待は別）" if compare else ""
         facts += "\n気になる点: " + (" / ".join(cautions) if cautions else "優待は会社の判断で変更・廃止されることがある")
-        lines = [f"今日の1銘柄は{p['name']}({p['code']})🎁", ""]
-        if p.get("min_yen"):
-            lines.append(f"今の株価なら{p.get('min_shares', 100)}株で約{p['min_yen'] / 10000:.1f}万円")
-        lines += ["じゃ、見ていこう🐳", "", f"優待：{p['yutai'][:50]}", f"権利確定：{month}月"]
-        if cautions:
-            lines += ["", f"気になる点は、{cautions[0]}⚠️"]
+        if p["min_yen"] <= CHEAP_YEN:
+            hook = f"{p['name']}、約{man_text(p['min_yen'])}で優待がもらえるの、冷静にすごくない？🤔"
+        else:
+            hook = f"{p['name']}の優待って、中身をちゃんと見たことある？🤔"
+        lines = [hook, "", p["name"], f"株価{price_text(p)}", f"{shares}株で約{man_text(p['min_yen'])}", "", f"■優待 {p['yutai'][:50]}", f"■権利確定 {month}月"]
+        if p.get("page_yield"):
+            lines.append(f"■予想利回り {p["page_yield"]:.1f}%（配当だけ）")
+        lines += ["", f"ただ、{cautions[0] if cautions else '優待は会社の判断で変更・廃止されることがある'}", "自分が使い切れる優待かどうかで、見え方が変わるかも？"]
         total = p["yield_fmt"].split("＝")[-1].replace("配当", "").replace("%", "") if "%" in p.get("yield_fmt", "") else ""
         stats = [
             ("株価（前営業日終値）", f"{p['price']:,.0f}", "円"),
@@ -364,7 +390,7 @@ def build_one_yutai(tools, client, today, exclude):
         return {
             "kind": "one_yutai", "stocks": [p], "facts": facts, "fallback": "\n".join(lines), "stats": stats, "table": table, "table_title": "優待を見るときのチェック表",
             "title": "今日の1銘柄", "subtitle": f"{month}月権利の株主優待",
-            "rule": "1銘柄だけを紹介する。「今日の1銘柄」の書き方の⑥の中身は、優待の中身→権利確定の時期→気になる点、の順。気になる点は必ず1行入れる。②の「100株で」は、材料の最低株数が100株でなければその株数で書く。配当の置きかえが材料に無ければ③は省き、優待の中身で身近さを出す",
+            "rule": "1銘柄だけを紹介する。「今日の1銘柄」の書き方の③の「■」は、優待の中身→権利確定の時期→予想利回り、の順。気になる点は必ず1行入れる。②の買える金額は、材料の最低株数で書く（100株とは限らない）",
             "style": ONE_STOCK_STYLE,
         }
     return {}
@@ -407,8 +433,11 @@ def build_one_haito(tools, client, today, exclude):
         if not cautions:
             cautions.append("配当は会社予想で、業績しだいで変わる")
         p["headline"] = f"1株配当{r['dividend']:g}円（会社予想）・配当性向{payout * 100:.0f}%"
+        cost, annual = p["price"] * 100, r["dividend"] * 100
         facts_lines = [
             f"銘柄: {p['name']}({p['code']})",
+            f"株価: {price_text(p)}",
+            hook_fact(cost, 100, "予想利回り"),
             f"配当利回り（会社予想）: {p['page_yield']:.2f}%",
             f"1株配当（会社予想・{r['fiscal']}期）: {r['dividend']:g}円",
             f"配当性向: {payout * 100:.0f}%",
@@ -421,10 +450,12 @@ def build_one_haito(tools, client, today, exclude):
             "気になる点: " + " / ".join(cautions),
         ]
         lines = [
-            f"今日の1銘柄は{p['name']}({p['code']})💰", "",
-            f"今の株価なら100株で約{p['price'] * 100 / 10000:.1f}万円", "じゃ、見ていこう🐳", "",
-            f"配当利回り{p['page_yield']:.2f}%（会社予想）", f"1株配当は{r['dividend']:g}円", f"配当性向{payout * 100:.0f}%",
-            "", f"気になる点は、{cautions[0]}⚠️",
+            f"{p['name']}、約{man_text(cost)}で100株買えて予想利回り{p['page_yield']:.2f}%って、冷静にすごくない？🤔" if cost <= CHEAP_YEN
+            else f"{p['name']}、予想利回り{p['page_yield']:.2f}%の中身って見たことある？🤔", "",
+            p["name"], f"株価{price_text(p)}", f"100株で約{man_text(cost)}", "",
+            f"■配当予想 年{r['dividend']:g}円（{r['fiscal']}期）", f"■予想利回り {p['page_yield']:.2f}%",
+            f"■100株の年間配当 {annual:,.0f}円（税引き前）", f"■配当性向 {payout * 100:.0f}%",
+            "", f"ただ、{cautions[0]}", "配当を長くもらう目線だと、見え方が変わるかも？",
         ]
         stats = [
             ("株価（前営業日終値）", f"{p['price']:,.0f}", "円"),
@@ -449,7 +480,7 @@ def build_one_haito(tools, client, today, exclude):
         return {
             "kind": "one_haito", "stocks": [p], "facts": "\n".join(l for l in facts_lines if l), "fallback": "\n".join(lines), "stats": stats, "table": table, "table_title": "配当を見るときのチェック表",
             "title": "今日の1銘柄", "subtitle": "高配当株",
-            "rule": "1銘柄だけを紹介する。「今日の1銘柄」の書き方の⑥の中身は、配当利回り→1株配当→配当性向→気になる点、の順。気になる点は必ず1行入れる。優待があれば一言足す",
+            "rule": "1銘柄だけを紹介する。「今日の1銘柄」の書き方の③の「■」は、配当予想→予想利回り→100株の年間配当→配当性向、の順。優待があれば1行足す。気になる点は必ず1行入れる",
             "style": ONE_STOCK_STYLE,
         }
     return {}
@@ -529,6 +560,11 @@ def write_post(tools, client, model, item, today):
     return post
 
 
+def strip_go(post):
+    """合図だけの行を消す（「今日の1銘柄」は合図を使わない形なので、AIが書いてしまったときの保険）"""
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(l for l in post.splitlines() if l.strip() != X_GO)).strip()
+
+
 def build(tools, client, model, today, state, exclude=(), held=()):
     """今日のくじら枠の投稿を作る。戻り値は {kind, post, stocks, title, subtitle}。作らない日・作れなかった日は {}
     exclude: 今朝ほかの投稿で使う銘柄（重ねない） / held: 自分が保有している銘柄（投稿に「保有中」と書く）"""
@@ -555,8 +591,10 @@ def build(tools, client, model, today, state, exclude=(), held=()):
     # 保有している銘柄を紹介するときは、必ず「保有中」と書く（ポジショントークと受け取られないように）
     if any(s["code"] in held for s in item["stocks"]):
         post = post.rstrip() + "\n\n※この中に保有中の銘柄があります" if len(item["stocks"]) > 1 else post.rstrip() + "\n\n※保有中の銘柄です"
-    item["post"] = tools.add_hashtags(post, HASHTAGS)
-    if kind.startswith("one_"):
+    # 「今日の1銘柄」（少額×還元の形）は、合図もハッシュタグも付けない（2026/12/15に決定）
+    one = kind.startswith("one_")
+    item["post"] = tools.add_hashtags(strip_go(post), "").rstrip() if one else tools.add_hashtags(post, HASHTAGS)
+    if one:
         remember_featured(state, [s["code"] for s in item["stocks"]], today)
     print(f"くじら枠（{kind}）: {[s['code'] for s in item['stocks']] or item['facts'].splitlines()[0]}")
     return item

@@ -920,6 +920,7 @@ def add_price_info(picks, today=None):
                 continue
             valid.append(p)
             p["price"] = price
+            p["price_date"] = hist.index[-1].date()  # この株価がいつの終値か（投稿に日付を添えるため）
             try:
                 p["signals"] = technical_signals(hist, today)
             except Exception as e:

@@ -7,6 +7,7 @@ import os
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -288,7 +289,65 @@ class RankingParseTest(unittest.TestCase):
             self.assertEqual(kujira_posts.everyday_compare(yen, day), f"身近なものに置きかえると: {label}くらい")
         self.assertEqual(kujira_posts.everyday_compare(0, day), "")
         self.assertEqual(kujira_posts.everyday_compare(300, day), "")
-        self.assertIn("じゃ、見ていこう🐳", kujira_posts.ONE_STOCK_STYLE)
+
+    def one_haito(self, price, ai_post=None):
+        """「今日の1銘柄」（高配当）を、通信なしで1本作る"""
+        row = {"code": "8130", "name": "サンゲツ", "dividend": 155.0, "page_yield": 4.81, "fiscal": "2027/03"}
+        day = datetime.date(2026, 12, 17)
+
+        def enrich(tools, client, picks, today):
+            for p in picks:
+                p.update({"price": price, "price_date": datetime.date(2026, 12, 16), "signals": [], "yield_fmt": "配当4.8%"})
+            return picks
+
+        info = {"marketCap": 2e11, "payoutRatio": 0.5, "fiveYearAvgDividendYield": 4.7}
+        writer = mock.patch.object(kujira_posts, "write_post", side_effect=lambda t, c, m, item, d: ai_post or item["fallback"])
+        with mock.patch.object(app, "fetch_page_text", return_value=""), \
+                mock.patch.object(kujira_posts, "parse_haito_ranking", return_value=[row]), \
+                mock.patch.object(kujira_posts, "enrich", side_effect=enrich), \
+                mock.patch.object(kujira_posts.yf, "Ticker", return_value=mock.Mock(info=info)), writer:
+            return kujira_posts.build(app, None, "x", day, {"featured": {}})
+
+    def test_one_stock_is_shogaku_kangen(self):
+        # 少額×還元の形：合図・ハッシュタグ・銘柄コードなし、株価に日付、数字は材料にあるものだけ
+        for price, cheap in ((1260.0, True), (3225.0, False)):
+            item = self.one_haito(price)
+            post, first = item["post"], item["post"].splitlines()[0]
+            self.assertNotIn(kujira_posts.X_GO, post)
+            self.assertNotIn("#", post)
+            self.assertNotIn("8130", post)
+            self.assertIn("円（12/16終値）", post)
+            self.assertIn("■予想利回り 4.81%", post)
+            self.assertIn("ただ、", post)
+            self.assertTrue(kujira_posts.numbers_ok(post, item["facts"]), post)
+            self.assertEqual("万円" in first, cheap)  # 高い銘柄では、1行目に金額を使わない
+            self.assertEqual("買える金額" in item["facts"], cheap)
+
+    def test_one_stock_removes_go_and_tags_from_ai(self):
+        post = self.one_haito(1260.0, "すごくない？🤔\nじゃ、見ていこう🐳\n\nサンゲツ\n\n#株 #株クラ")["post"]
+        self.assertEqual(post, "すごくない？🤔\n\nサンゲツ")
+
+    def one_yutai(self, price, shares):
+        row = {"code": "3003", "name": "ヒューリック", "min_shares": shares, "page_yield": 3.52, "min_yen": 1.0}
+
+        def enrich(tools, client, picks, today):
+            for p in picks:
+                p.update({"price": price, "price_date": datetime.date(2026, 12, 14), "signals": [], "yield_fmt": "配当3.5%", "yutai": "カタログギフト3,000円相当", "min_shares": shares})
+            return picks
+
+        with mock.patch.object(app, "fetch_page_text", return_value=""), \
+                mock.patch.object(kujira_posts, "parse_yutai_ranking", return_value=[row]), \
+                mock.patch.object(kujira_posts, "enrich", side_effect=enrich):
+            return kujira_posts.build(app, None, "x", datetime.date(2026, 12, 15), {"featured": {}})
+
+    def test_one_yutai_uses_min_shares(self):
+        item = self.one_yutai(1987.5, 300)
+        self.assertIn("300株で約59.6万円", item["post"])
+        self.assertIn("株価1,987.5円（12/14終値）", item["post"])
+        self.assertNotIn("万円", item["post"].splitlines()[0])
+        self.assertTrue(kujira_posts.numbers_ok(item["post"], item["facts"]), item["post"])
+        self.assertNotIn("#", item["post"])
+        self.assertIn("約9.0万円で優待", self.one_yutai(900.0, 100)["post"].splitlines()[0])
 
     def test_post_entry_and_go(self):
         # 合図はどこでも同じ言い回し。投稿の種類ごとに入り方を指定している
