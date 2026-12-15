@@ -6,6 +6,7 @@ import sys
 import tempfile
 import unittest
 from types import SimpleNamespace
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
@@ -41,6 +42,10 @@ class FakeTools:
 
     def is_market_holiday(self, day):
         return day.weekday() >= 5
+
+    def fetch_page_text(self, url, **kwargs):
+        rate = self.divs.get(re.search(r"/quote/(\w+)\.T", url)[1], (4.0, 4.0))[0]
+        return f"2.99\n%\n1株配当 （会社予想）\n用語\n{rate:.2f}\n円\n(\n2027/03\n)\nPER （会社予想）"
 
     def load_held(self):
         return self.held
@@ -118,14 +123,15 @@ class QuickPostsTest(unittest.TestCase):
         q.prepare(tools, at(6, 30))
         queue = x_queue.load()
         self.assertEqual([i["time"] for i in queue], [x_queue.slot_time(TODAY, base) for base, _ in q.YOSAN_SLOTS])
+        x_queue.enqueue(TODAY, [(x_queue.midday_time(TODAY), "今日の1銘柄", None)], x_queue.MIDDAY_UNTIL)  # 火曜の朝の回の分
         q.prepare(tools, at(9, 0))  # もう一度呼んでも二重には並べない。値動きは引け後まで作らない
-        self.assertEqual(len(x_queue.load()), 2)
+        self.assertEqual(len(x_queue.load()), 3)
         q.prepare(tools, at(16, 25))  # 引け後の回で、値動きを1本並べる
         queue = x_queue.load()
-        self.assertEqual(len(queue), 3)
+        self.assertEqual(len(queue), 4)
         self.assertTrue(queue[-1]["post"].startswith("JTが今日"))
         q.prepare(tools, at(17, 25))
-        self.assertEqual(len(x_queue.load()), 3)
+        self.assertEqual(len(x_queue.load()), 4)
 
     def test_prepare_skips_ugoki_on_weekends_and_late_slots(self):
         tools = FakeTools(prices={"2914": (5857, 5265)}, last_day=datetime.date(2026, 11, 20))
@@ -133,6 +139,67 @@ class QuickPostsTest(unittest.TestCase):
         queue = x_queue.load()
         self.assertEqual(len(queue), 1)
         self.assertEqual(queue[0]["time"], x_queue.slot_time(datetime.date(2026, 11, 22), q.YOSAN_SLOTS[1][0]))
+
+    def shogaku(self, day):
+        slot = x_queue.slot_time(day, q.SHOGAKU_SLOT[0])
+        return [i["post"] for i in x_queue.load() if i["date"] == day.isoformat() and i["time"] == slot]
+
+    def test_shogaku_uses_previous_close_and_cheap_stocks_only(self):
+        # 今日の途中の株価（999円）は使わず、前の日の終値と日付を書く
+        tools = FakeTools(prices={c: (1500.0, 999.0) for c, _ in q.WIDE}, divs={c: (40.0, 40.0) for c, _ in q.WIDE})
+        history = tools.get_history
+        tools.get_history = lambda code: pd.concat([history(code).iloc[:1].set_axis([pd.Timestamp("2026-11-20", tz=JST)]), history(code)])
+        post, code = q.build_shogaku(tools, TODAY, {})
+        self.assertIn("株価1,500円（11/23終値）", post)
+        self.assertIn("100株で約15万円", post)
+        self.assertIn("■予想利回り 約2.7%", post)
+        self.assertIn("■100株の年間配当 約4,000円（税引き前）", post)
+        for ng in ("#", "じゃ、見ていこう", code, "999"):
+            self.assertNotIn(ng, post)
+        self.assertNotIn(code, {s["code"] for s in q.dividend_stocks(tools, TODAY, q.PER_DAY)})
+        # 100株で20万円を超える会社しか無ければ出さない
+        dear = FakeTools(prices={c: (2500.0, 2500.0) for c, _ in q.WIDE}, divs={c: (50.0, 50.0) for c, _ in q.WIDE}, last_day=TODAY - datetime.timedelta(days=1))
+        q._div_cache.clear()
+        self.assertEqual(q.build_shogaku(dear, TODAY, {}), ("", ""))
+
+    def test_shogaku_rotates_companies_and_hooks(self):
+        names = {n for _, n in q.WIDE}
+        firsts, posts = [], []
+        for i in range(7):
+            day = datetime.date(2026, 11, 25) + datetime.timedelta(days=i)
+            q.prepare(FakeTools(last_day=day - datetime.timedelta(days=1)), datetime.datetime.combine(day, datetime.time(8, 30), tzinfo=JST))
+            posts += self.shogaku(day)
+        self.assertEqual(len(posts), 7)  # 木曜は「今日の1銘柄」の予約が無いので、代わりに出る
+        firsts = [p.splitlines()[0] for p in posts]
+        companies = [p.splitlines()[2] for p in posts]
+        self.assertEqual((len(set(firsts)), len(set(companies))), (7, 7))
+        self.assertTrue(set(companies) <= names)
+
+    def test_shogaku_rests_when_one_stock_is_booked(self):
+        tools = FakeTools(last_day=TODAY - datetime.timedelta(days=1))
+        q.prepare(tools, at(6, 0))
+        self.assertEqual(self.shogaku(TODAY), [])  # 火曜の早朝は、まだ決めない
+        x_queue.enqueue(TODAY, [(x_queue.midday_time(TODAY), "今日の1銘柄", None)], x_queue.MIDDAY_UNTIL)
+        q.prepare(tools, at(8, 30))
+        self.assertEqual(self.shogaku(TODAY), [])
+
+    def test_shogaku_uses_company_forecast_not_yfinance(self):
+        day = TODAY - datetime.timedelta(days=1)
+        tools = FakeTools(prices={"8766": (560.0, 560.0)}, last_day=day)
+        shown = {c: "2026-11-01" for c, _ in q.WIDE if c != "8766"}
+        page = "1株配当 （会社予想）\n用語\n16.34\n円\n(\n2027/03\n)"
+        with mock.patch.object(q, "dividend_stocks", return_value=[]), mock.patch.object(tools, "fetch_page_text", lambda url, **k: page), \
+                mock.patch.object(tools, "divs", {"8766": (15.67, 15.67)}):
+            post, code = q.build_shogaku(tools, TODAY, shown)
+            self.assertEqual(code, "8766")
+            self.assertIn("■配当予想 年16.34円（2027年3月期）", post)
+        # 会社予想を読めないときは、yfinance の数字で埋めずに出さない
+        with mock.patch.object(tools, "fetch_page_text", lambda url, **k: ""):
+            self.assertEqual(q.build_shogaku(tools, TODAY, {}), ("", ""))
+
+    def test_every_shogaku_hook_shows_the_amount(self):
+        self.assertTrue(set(q.ABOUT) <= {c for c, _ in q.WIDE})
+        self.assertTrue(all("{cost}" in h for h in q.SHOGAKU_HOOKS))
 
 
 if __name__ == "__main__":
