@@ -1,162 +1,4 @@
 {
- "2026-10-15": [
-  {
-   "code": "4176",
-   "name": "ココナラ",
-   "category": "好材料",
-   "price": 352.0,
-   "buy": false,
-   "headline": "26年8月期は経常利益が前期比121%増と大幅増益を達成",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3608",
-   "name": "TSIホールディングス",
-   "category": "好材料",
-   "price": 1208.0,
-   "buy": false,
-   "headline": "ワールドとの経営統合で来年3月に共同持ち株会社設立へ",
-   "yutai": "割引券またはクーポンブック。100株以上で1冊（3年未満）～4冊（3年以上1000株以上）",
-   "kenri_months": [
-    2,
-    8
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "3678",
-   "name": "メディアドゥ",
-   "category": "好材料",
-   "price": 1192.0,
-   "buy": true,
-   "headline": "2027年3月期業績予想と配当予想を上方修正",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4429",
-   "name": "G-リックソフト",
-   "category": "好材料",
-   "price": 736.0,
-   "buy": false,
-   "headline": "2027年2月期業績予想を上方修正",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3560",
-   "name": "ほぼ日",
-   "category": "好材料",
-   "price": 5100.0,
-   "buy": false,
-   "headline": "剰余金の配当で増配を決定",
-   "yutai": "学校クーポン6ヶ月無料またはほぼ日商品から1つ選択",
-   "kenri_months": [
-    8
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "3922",
-   "name": "PRTIMES",
-   "category": "好材料",
-   "price": 2131.0,
-   "buy": false,
-   "headline": "配当予想を修正し増配を実施",
-   "yutai": "全国サービス利用券・食事券・クーポン・食品日用品など。継続保有により優待品数増加",
-   "kenri_months": [
-    2
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "3374",
-   "name": "内外テック",
-   "category": "好材料",
-   "price": 5370.0,
-   "buy": false,
-   "headline": "株式分割と配当予想修正で利益成長を加速",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "138A",
-   "name": "光フードサービス",
-   "category": "好材料",
-   "price": 3120.0,
-   "buy": true,
-   "headline": "株式分割と優待制度拡充で株主還元を強化",
-   "yutai": "食事券。100株以上で5,000円相当（5枚）、300株以上で15,000円相当（15枚）、500株以上で25,000円相当（25枚）",
-   "kenri_months": [
-    5,
-    11
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "6668",
-   "name": "アドテックプラズマテクノロジー",
-   "category": "好材料",
-   "price": 5600.0,
-   "buy": false,
-   "headline": "想定以上の業績拡大と増配見通しでストップ高買い気配",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "7733",
-   "name": "オリンパス",
-   "category": "懸念材料",
-   "price": 1759.0,
-   "buy": false,
-   "headline": "FDA警告書受け品質管理体制の強化が急務",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3280",
-   "name": "エストラスト",
-   "category": "買い場候補",
-   "price": 910.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "5885",
-   "name": "5 ジーデップ +6.88 %",
-   "category": "買い場候補",
-   "price": 2980.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4577",
-   "name": "ダイト",
-   "category": "買い場候補",
-   "price": 1344.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "健康食品。100株以上で1個、500株以上で5個。継続保有半年以上が条件",
-   "kenri_months": [
-    5,
-    11
-   ],
-   "kenri_day": 0
-  }
- ],
  "2026-10-16": [
   {
    "code": "6532",
@@ -10024,6 +9866,215 @@
    "kenri_months": [
     3
    ],
+   "kenri_day": 0
+  }
+ ],
+ "2026-12-15": [
+  {
+   "code": "7604",
+   "name": "梅の花グループ",
+   "category": "好材料",
+   "price": 895.0,
+   "buy": true,
+   "headline": "中間実績が予想を上回り、通期連結業績予想を上方修正",
+   "yutai": "自社系列飲食店・通販等で使える割引券類（100株で②1枚、新規株主は①1枚。券種の詳細は不明）",
+   "kenri_months": [
+    4,
+    10
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "6037",
+   "name": "楽待",
+   "category": "好材料",
+   "price": 950.0,
+   "buy": false,
+   "headline": "増配と配当方針の変更を発表。前日は15.79%高と急伸",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "7793",
+   "name": "イメージ・マジック",
+   "category": "好材料",
+   "price": 1650.0,
+   "buy": false,
+   "headline": "記念配当を含む増配を発表。前日は14.97%高",
+   "yutai": "100株で①3,000円相当（1年以上継続保有で6,000円相当）。①の内容は不明",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "2349",
+   "name": "エヌアイデイ",
+   "category": "好材料",
+   "price": 2738.0,
+   "buy": false,
+   "headline": "株式分割と60周年記念配当による配当予想修正を発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9419",
+   "name": "ワイヤレスゲート",
+   "category": "好材料",
+   "price": 298.0,
+   "buy": true,
+   "headline": "2026年12月期の期末配当予想を修正し、復配を発表",
+   "yutai": "半年以上継続保有の1,000株以上でPayPay等に交換可能なギフト5,000円相当",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "3788",
+   "name": "GMOグローバルサイン・HD",
+   "category": "好材料",
+   "price": 2355.0,
+   "buy": false,
+   "headline": "グループ商材の利用でポイントを付与する株主優待拡充。前日は6.84%高",
+   "yutai": "半年以上継続保有で自社株買付代金×0.03%相当のビットコイン付与（上限1万円）",
+   "kenri_months": [
+    6
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "6535",
+   "name": "アイモバイル",
+   "category": "懸念材料",
+   "price": 501.0,
+   "buy": false,
+   "headline": "ふるさと納税の仲介手数料引き下げ報道で16%急落",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3962",
+   "name": "チェンジホールディングス",
+   "category": "懸念材料",
+   "price": 780.0,
+   "buy": false,
+   "headline": "ふるさと納税の仲介手数料引き下げ報道で13%急落",
+   "yutai": "300株でAmazonギフト等に交換可能なデジタルギフト7,500円分（継続保有で最大1万円）",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "2978",
+   "name": "ツクルバ",
+   "category": "懸念材料",
+   "price": 213.0,
+   "buy": false,
+   "headline": "8-10月期が営業赤字に転落し、希望退職も募集。上場来安値",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "7095",
+   "name": "Macbee Planet",
+   "category": "懸念材料",
+   "price": 927.0,
+   "buy": false,
+   "headline": "減損損失の計上と通期業績予想の修正を発表。前日は12%安",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3306",
+   "name": "SEIMA HD",
+   "category": "懸念材料",
+   "price": 313.0,
+   "buy": false,
+   "headline": "調査委員会の調査報告書を受領し、特別損失を計上",
+   "yutai": "300株で3,000円相当の優待（1,000株で10,000円相当）",
+   "kenri_months": [
+    3
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7073",
+   "name": "ジェイック",
+   "category": "懸念材料",
+   "price": 2218.0,
+   "buy": true,
+   "headline": "特別損失の計上に伴い、業績予想と配当予想を修正",
+   "yutai": "100株で買い物券・プリペイドカード2,000円分",
+   "kenri_months": [
+    1,
+    7
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4666",
+   "name": "パーク24",
+   "category": "決算",
+   "price": 1821.5,
+   "buy": false,
+   "headline": "本日、本決算を発表予定。今期見通しに注目",
+   "yutai": "100株で①入会後3カ月の月額基本料金無料券、継続保有で②を追加",
+   "kenri_months": [
+    10
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "278A",
+   "name": "テラドローン",
+   "category": "決算",
+   "price": 5600.0,
+   "buy": false,
+   "headline": "本日、第3四半期決算を発表予定。注目の決算発表予定銘柄",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4592",
+   "name": "サンバイオ",
+   "category": "決算",
+   "price": 794.0,
+   "buy": false,
+   "headline": "本日、第3四半期決算を発表予定。注目の決算発表予定銘柄",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "1787",
+   "name": "ナカボーテック",
+   "category": "買い場候補",
+   "price": 5430.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4552",
+   "name": "ＪＣＲファーマ(株) 4552 東証PRM 555 -8 ( -1.42 % )",
+   "category": "買い場候補",
+   "price": 563.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "なし",
+   "kenri_months": [],
    "kenri_day": 0
   }
  ]
