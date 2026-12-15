@@ -369,7 +369,7 @@ def build_one_yutai(tools, client, today, exclude):
             hook = f"{p['name']}の優待って、中身をちゃんと見たことある？🤔"
         lines = [hook, "", p["name"], f"株価{price_text(p)}", f"{shares}株で約{man_text(p['min_yen'])}", "", f"■優待 {p['yutai'][:50]}", f"■権利確定 {month}月"]
         if p.get("page_yield"):
-            lines.append(f"■予想利回り {p["page_yield"]:.1f}%（配当だけ）")
+            lines.append(f"■予想利回り {p['page_yield']:.1f}%（配当だけ）")
         lines += ["", f"ただ、{cautions[0] if cautions else '優待は会社の判断で変更・廃止されることがある'}", "自分が使い切れる優待かどうかで、見え方が変わるかも？"]
         total = p["yield_fmt"].split("＝")[-1].replace("配当", "").replace("%", "") if "%" in p.get("yield_fmt", "") else ""
         stats = [
