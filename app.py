@@ -284,6 +284,27 @@ def schedule_gate(mode, now, scheduled, done_day="", sleep=time.sleep):
     return day, True
 
 
+TOPICS_RELAY_FLAG = "topics_relay.flag"  # ネタ候補の回が次の回に引き継ぐ目印（topics.yml がこれを見て次の回を起動する）
+TOPICS_RELAY_MAX_MIN = 320  # 引き継ぐ前に待てる長さ（1回の起動は6時間まで。予約投稿の引き継ぎ（改善案 #4）と同じ）
+TOPICS_RELAY_FROM_HOUR = 4  # この時刻より前に起動した回は引き継がない（夜どおし回り続けないように）
+
+
+def topics_relay_wait(now, done_day, early_limit_min=EARLY_LIMIT_MIN):
+    """ネタ候補の回が16:00より早すぎて何もしないとき、何秒待ってから次の回に引き継ぐかを返す（0なら引き継がない）。
+    GitHubの定時実行は1日3〜4回しか起動しないことがあり、16:00の5時間前〜16:00に1回も起動しない日は、
+    配信が夕方以降に遅れていた（12/1・12/3・12/4・12/10・12/11。改善案 #16）。
+    待ったあと次の回を起動すれば、その回は16:00の5時間前より後に始まり、16:00まで待って送る"""
+    today = now.date()
+    if done_day == today.isoformat() or now.hour < TOPICS_RELAY_FROM_HOUR:
+        return 0
+    target = datetime.datetime.combine(today, TARGET_TIME["topics"], tzinfo=JST)
+    wait_sec = (target - now).total_seconds()
+    if wait_sec <= early_limit_min * 60:
+        return 0
+    # 次の回が「16:00の5時間前」より10分あとに始まるように待つ。長すぎるときは待てるだけ待って、もう一度引き継ぐ
+    return min(wait_sec - (early_limit_min - 10) * 60, TOPICS_RELAY_MAX_MIN * 60)
+
+
 def wait_for_first_post_time(mode, now, sleep=time.sleep):
     """その回の1本目を決まった時刻（朝6:50ごろ・夕方17:05ごろ。日ごとに数分ずらす）に出すため、少し早く作り終えたらその時刻まで待つ。待った秒数を返す"""
     hour, minute = map(int, x_queue.slot_time(now.date(), FIRST_POST_BASE[mode]).split(":"))
@@ -2111,8 +2132,19 @@ def main():
             return
         if mode == "topics":
             # 徹底解説のネタ候補（毎日16:00）。記録は topics_state.json に分けて持つ
+            # 引き継ぎで起動した回（topics.yml の relay=1）は、定時実行と同じに扱う（16:00まで待つ・送ったら「済み」にする）
+            scheduled = scheduled or os.environ.get("TOPICS_RELAY") == "1"
             day, _ = schedule_gate(mode, now_jst(), scheduled, note_topics.load_state()["done"])
             if day is None:
+                # 16:00より早すぎた回は、GitHub上なら待ってから次の回に引き継ぐ（改善案 #16。止めたいときは topics.yml の引き継ぎの手順を消す）
+                if scheduled and os.environ.get("GITHUB_ACTIONS"):
+                    wait_sec = topics_relay_wait(now_jst(), latest_done(mode))
+                    if wait_sec > 0:
+                        print(f"16:00の配信に間に合う回が来ないことがあるので、{wait_sec / 60:.0f}分待ってから次の回に引き継ぎます")
+                        time.sleep(wait_sec)
+                        if latest_done(mode) != now_jst().date().isoformat():
+                            with open(TOPICS_RELAY_FLAG, "w", encoding="utf-8") as f:
+                                f.write(now_jst().isoformat())
                 return
             if scheduled and latest_done(mode) == day.isoformat():
                 print(f"{day:%m/%d} のネタ候補は、待っているあいだに別の回が送信済みでした。この回は何もしません")
