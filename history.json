@@ -1,162 +1,4 @@
 {
- "2026-10-16": [
-  {
-   "code": "6532",
-   "name": "ベイカレント",
-   "category": "好材料",
-   "price": 8695.0,
-   "buy": false,
-   "headline": "ストップ高、好決算と新中期経営計画を評価",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3915",
-   "name": "テラスカイ",
-   "category": "好材料",
-   "price": 2147.0,
-   "buy": false,
-   "headline": "決算速報：27年2月期2Q増益、経常利益104.1%増",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4439",
-   "name": "東名",
-   "category": "好材料",
-   "price": 1014.0,
-   "buy": true,
-   "headline": "決算速報：26年8月期増益、経常利益6.6%増",
-   "yutai": "自社サービス（オフィス光119またはオフィスでんき119）の利用者は追加1,000円分。100株以上1,000円、300株以上1,250円、1,000株以上2,500円相当",
-   "kenri_months": [
-    11,
-    2
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "4616",
-   "name": "川上塗料",
-   "category": "好材料",
-   "price": 3120.0,
-   "buy": true,
-   "headline": "営業益上方修正と増配を発表、買い気配で寄る",
-   "yutai": "QUOカードPay 3,000円分（継続保有1年以上の100株以上）",
-   "kenri_months": [
-    11
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "5527",
-   "name": "プロパティテクノロジーズ",
-   "category": "好材料",
-   "price": 807.0,
-   "buy": true,
-   "headline": "決算速報：26年11月期3Q増益、経常利益9.5%増",
-   "yutai": "プレミアム優待倶楽部で利用可能なポイント、300株以上で6,000円分",
-   "kenri_months": [
-    11
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "5932",
-   "name": "三協立山",
-   "category": "好材料",
-   "price": 745.0,
-   "buy": false,
-   "headline": "決算速報：27年5月期1Q黒字転換、経常利益24.3億円",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "6217",
-   "name": "津田駒工業",
-   "category": "好材料",
-   "price": 699.0,
-   "buy": false,
-   "headline": "決算速報：26年11月期3Q黒字転換、経常利益8百万円",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4381",
-   "name": "ビープラッツ",
-   "category": "好材料",
-   "price": 201.0,
-   "buy": false,
-   "headline": "AI導入支援コンソーシアム正会員企業15社に拡大",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "1814",
-   "name": "大末建設",
-   "category": "好材料",
-   "price": 3355.0,
-   "buy": false,
-   "headline": "自己株式の取得および買付けに関するお知らせ",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "5018",
-   "name": "MORESCO",
-   "category": "好材料",
-   "price": 2483.0,
-   "buy": false,
-   "headline": "2027年2月期通期業績予想と配当予想を修正（増配）",
-   "yutai": "QUOカード、300株以上で3年未満3,000円分、3年以上4,000円分",
-   "kenri_months": [
-    2,
-    8
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "6136",
-   "name": "OSG",
-   "category": "好材料",
-   "price": 3755.0,
-   "buy": false,
-   "headline": "150万株50億円上限の自社株買いを発表",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "7514",
-   "name": "ヒマラヤ",
-   "category": "買い場候補",
-   "price": 852.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "ヒマラヤポイント、100株以上1,000ポイント相当（商品値引券1枚1,000円）、8月末のみ創業50周年追加ポイント",
-   "kenri_months": [
-    2,
-    8
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "362A",
-   "name": "Ｐ－エクシオＨＤ",
-   "category": "買い場候補",
-   "price": 4950.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  }
- ],
  "2026-10-17": [
   {
    "code": "1814",
@@ -10074,6 +9916,162 @@
    "buy": true,
    "headline": "",
    "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  }
+ ],
+ "2026-12-16": [
+  {
+   "code": "8541",
+   "name": "愛媛銀行",
+   "category": "懸念材料",
+   "price": 2728.0,
+   "buy": false,
+   "headline": "いよぎんHDと来年4月統合で最終合意、株価は7%超の大幅安",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4431",
+   "name": "スマレジ",
+   "category": "懸念材料",
+   "price": 3175.0,
+   "buy": false,
+   "headline": "上期営業益57%増も通期予想据え置きで売り気配、1割超下落",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4911",
+   "name": "資生堂",
+   "category": "好材料",
+   "price": 4184.0,
+   "buy": true,
+   "headline": "旧大阪工場の土地を譲渡し売却益126億円計上へ、株価は続落中",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "7261",
+   "name": "マツダ",
+   "category": "懸念材料",
+   "price": 1036.0,
+   "buy": false,
+   "headline": "SMBC日興証券が投資判断を引き下げ、株価は続落",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9279",
+   "name": "ギフトホールディングス",
+   "category": "好材料",
+   "price": 2297.0,
+   "buy": false,
+   "headline": "26年10月期は増益、経常利益45%増で着地",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4919",
+   "name": "ミルボン",
+   "category": "好材料",
+   "price": 3785.0,
+   "buy": false,
+   "headline": "証券会社がレーティングを格上げ、株価は上昇",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "1433",
+   "name": "ベステラ",
+   "category": "好材料",
+   "price": 1307.0,
+   "buy": false,
+   "headline": "27年1月期3Qは増益、経常利益37.7%増で閲覧急増",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4572",
+   "name": "カルナバイオサイエンス",
+   "category": "好材料",
+   "price": 328.0,
+   "buy": false,
+   "headline": "米MDアンダーソンでAML治験の初回投与開始、株価急騰",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4666",
+   "name": "パーク24",
+   "category": "好材料",
+   "price": 1790.0,
+   "buy": false,
+   "headline": "本決算で営業益10.9%増、海外駐車場事業が黒字転換",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "2424",
+   "name": "ブラス",
+   "category": "好材料",
+   "price": 627.0,
+   "buy": true,
+   "headline": "売上31.7%増、営業・経常・純利益とも黒字転換",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "7050",
+   "name": "フロンティアインターナショナル",
+   "category": "懸念材料",
+   "price": 1329.0,
+   "buy": false,
+   "headline": "万博案件剥落で中間期減収減益、株価8%超下落",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9425",
+   "name": "ReYuu Japan",
+   "category": "懸念材料",
+   "price": 163.0,
+   "buy": false,
+   "headline": "のれん減損4.4億円計上、最終赤字5.5億円に",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "8956",
+   "name": "NTT都市開発リート投資法人",
+   "category": "決算",
+   "price": 122300.0,
+   "buy": false,
+   "headline": "本日12月16日に決算発表予定",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "8975",
+   "name": "いちごオフィスリート投資法人",
+   "category": "決算",
+   "price": 93600.0,
+   "buy": false,
+   "headline": "本日12月16日に決算発表予定",
+   "yutai": "不明",
    "kenri_months": [],
    "kenri_day": 0
   }
