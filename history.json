@@ -1,151 +1,4 @@
 {
- "2026-10-17": [
-  {
-   "code": "1814",
-   "name": "大末建設",
-   "category": "好材料",
-   "price": 4055.0,
-   "buy": false,
-   "headline": "業績・配当予想を上方修正、ストップ高買い気配",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4417",
-   "name": "グローバルセキュリティエキスパート",
-   "category": "好材料",
-   "price": 7380.0,
-   "buy": false,
-   "headline": "セキュリティ需要の高まりで急騰、東証グロースS高",
-   "yutai": "継続保有半年以上で200株以上の場合、デジタルギフト2,000円またはセキュリティ教育サービスから選択",
-   "kenri_months": [
-    3,
-    9
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "6721",
-   "name": "ウインテスト",
-   "category": "好材料",
-   "price": 151.0,
-   "buy": true,
-   "headline": "値上がり率上位、49.50%高でストップ高",
-   "yutai": "2,000株以上でIoTヘルスケア便座マット「Body Beat」を定価の半額にて提供",
-   "kenri_months": [
-    12
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "4498",
-   "name": "サイバートラスト",
-   "category": "好材料",
-   "price": 1922.0,
-   "buy": false,
-   "headline": "セキュリティ関連銘柄として買い気配、26.28%高",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "5246",
-   "name": "ELEMENTS",
-   "category": "好材料",
-   "price": 1281.0,
-   "buy": false,
-   "headline": "26年11月期3Q黒字転換、経常利益は4億1300万円",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4493",
-   "name": "サイバーセキュリティクラウド",
-   "category": "好材料",
-   "price": 3810.0,
-   "buy": false,
-   "headline": "セキュリティソリューション需要で21.14%高",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "6645",
-   "name": "オムロン",
-   "category": "好材料",
-   "price": 5856.0,
-   "buy": true,
-   "headline": "米産業PCメーカー買収1000億円、フィジカルAI開発促進",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3297",
-   "name": "東武住販",
-   "category": "懸念材料",
-   "price": 1994.0,
-   "buy": true,
-   "headline": "カチタスがTOB発表1株2000円、買収話題",
-   "yutai": "継続保有3年未満で100株以上1,000円相当、1,000株以上2,000円相当。3年以上で100株以上2,000円相当、1,000株以上3,000円相当",
-   "kenri_months": [
-    5,
-    11
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "7360",
-   "name": "オンデック",
-   "category": "優待",
-   "price": 711.0,
-   "buy": true,
-   "headline": "ストップ高買い気配、新規株主優待制度を導入",
-   "yutai": "電子ギフト。300株以上10,000円相当、500株以上20,000円相当、1,000株以上50,000円相当",
-   "kenri_months": [
-    11
-   ],
-   "kenri_day": 30
-  },
-  {
-   "code": "4840",
-   "name": "トライアイズ",
-   "category": "好材料",
-   "price": 1009.0,
-   "buy": false,
-   "headline": "中長期成長戦略改定とPBR目標再設定発表",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "6668",
-   "name": "アドテック プラズマ テクノロジー",
-   "category": "好材料",
-   "price": 4940.0,
-   "buy": false,
-   "headline": "今期経常利益66%増で5期ぶり最高益、20円増配",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3760",
-   "name": "ケイブ",
-   "category": "好材料",
-   "price": 902.0,
-   "buy": true,
-   "headline": "第1四半期営業黒字転換でストップ高買い気配",
-   "yutai": "継続保有1年以上で100株以上500円分。3年以上で1,000円分。5年以上で2,000円分のQUOカード。または抽選で自社キャラクターエコバッグ、スカジャン、ステンレスボトルなど",
-   "kenri_months": [
-    5,
-    11
-   ],
-   "kenri_day": 31
-  }
- ],
  "2026-10-18": [
   {
    "code": "7360",
@@ -10073,6 +9926,186 @@
    "headline": "本日12月16日に決算発表予定",
    "yutai": "不明",
    "kenri_months": [],
+   "kenri_day": 0
+  }
+ ],
+ "2026-12-17": [
+  {
+   "code": "6594",
+   "name": "ニデック",
+   "category": "好材料",
+   "price": 1880.0,
+   "buy": false,
+   "headline": "中間期は営業益74%増、AI・DC需要で増収。減損等の計上も開示",
+   "yutai": "オルゴール記念館無料入館、関連ショップ・オンライン・ホテル10%割引等（長期保有で抽選特典）",
+   "kenri_months": [
+    3
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "9163",
+   "name": "ナレルグループ",
+   "category": "好材料",
+   "price": 2396.0,
+   "buy": false,
+   "headline": "1株3220円でMBO発表、ストップ高でもTOB価格に届かず",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "6753",
+   "name": "シャープ",
+   "category": "好材料",
+   "price": 450.0,
+   "buy": false,
+   "headline": "亀山第2工場をルネサスに850億円で売却、財務改善期待",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9413",
+   "name": "テレ東ＨＤ",
+   "category": "好材料",
+   "price": 3805.0,
+   "buy": true,
+   "headline": "自己株式の取得とToSTNeT-3による買付けを発表",
+   "yutai": "3月末:オリジナルQUOカード500円、9月末:公開歌番組に抽選招待",
+   "kenri_months": [
+    3,
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "3853",
+   "name": "アステリア",
+   "category": "好材料",
+   "price": 763.0,
+   "buy": true,
+   "headline": "引け後に自己株式の取得を決議、需給改善期待",
+   "yutai": "500株以上・1年以上継続保有でQUOカード等1,000円分（3年以上2,000円分）",
+   "kenri_months": [
+    3
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "3153",
+   "name": "八洲電機",
+   "category": "好材料",
+   "price": 2706.0,
+   "buy": true,
+   "headline": "自己株式の取得とToSTNeT-3による買付けを発表",
+   "yutai": "100株以上で1,000円分（継続1年以上1,500円分、3年以上2,000円分）",
+   "kenri_months": [
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7776",
+   "name": "セルシード",
+   "category": "好材料",
+   "price": 208.0,
+   "buy": false,
+   "headline": "同種軟骨細胞シートの生産能力を3倍に拡大、ストップ高",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3415",
+   "name": "ＴＯＫＹＯ ＢＡＳＥ",
+   "category": "好材料",
+   "price": 340.0,
+   "buy": true,
+   "headline": "27年1月期3Qは増益、経常利益25.7%増",
+   "yutai": "自社オンラインストア・実店舗で使える買物優待2,000円（2年以上保有で4,000円）",
+   "kenri_months": [
+    1
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "8237",
+   "name": "松屋",
+   "category": "懸念材料",
+   "price": 2981.0,
+   "buy": true,
+   "headline": "百貨店株安、逆資産効果や免税売上の減少に警戒",
+   "yutai": "買物10%割引カード、銀座店文化催事無料入場、グループ飲食店割引（長期保有でポイント）",
+   "kenri_months": [
+    2,
+    8
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "2678",
+   "name": "アスクル",
+   "category": "決算",
+   "price": 1175.0,
+   "buy": false,
+   "headline": "本日第2四半期決算を発表予定、前日は4%安と注目集まる",
+   "yutai": "LOHACO割引クーポン2,000円分（500円×4枚）",
+   "kenri_months": [
+    5,
+    11
+   ],
+   "kenri_day": 20
+  },
+  {
+   "code": "8972",
+   "name": "KDX不動産投資法人",
+   "category": "決算",
+   "price": 136700.0,
+   "buy": false,
+   "headline": "本日決算発表予定の大型REIT、金利警戒下での内容に注目",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3197",
+   "name": "すかいらーくホールディングス",
+   "category": "優待",
+   "price": 3635.0,
+   "buy": false,
+   "headline": "12月末権利の食事券優待、食事券カテゴリーで人気1位",
+   "yutai": "半年以上継続保有でグループ店舗の食事割引2,000円分、ポイント付与率加算",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "3003",
+   "name": "ヒューリック",
+   "category": "優待",
+   "price": 1918.5,
+   "buy": false,
+   "headline": "12月末権利、飲食料品優待と配当利回り3.65%が魅力",
+   "yutai": "300株以上・2年以上保有でカタログギフト6,000円相当（3,000円相当2点）",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7272",
+   "name": "ヤマハ発動機",
+   "category": "優待",
+   "price": 1690.0,
+   "buy": false,
+   "headline": "12月末権利で多彩な優待、配当利回りは3.55%",
+   "yutai": "1年以上保有で名産品・観戦チケット等と交換できる1,000ポイント（3年以上3,000）",
+   "kenri_months": [
+    12
+   ],
    "kenri_day": 0
   }
  ]
