@@ -145,8 +145,8 @@ class KyokanTest(unittest.TestCase):
         self.assertIn(f"共感ポストのストックを{len(POSTS)}本作り足しました", self.lines[0])
         queue = x_queue.load()
         self.assertEqual([q["time"] for q in queue], slots(22))
-        # どの投稿も最後に #株 #株クラ が付く
-        self.assertTrue(all(q["post"].endswith("\n\n#株 #株クラ") for q in queue))
+        # どの投稿にもハッシュタグを付けない（2026/12/16）
+        self.assertTrue(all("#" not in q["post"] for q in queue))
         types = {k.with_tags(i["post"]): i["type"] for i in stock}
         # 同じ日にもう一度起動しても、二重には並べない（ストックは十分なので作り足さない）
         k.prepare(at(22, 7, 0), lambda: client, self.lines.append)
