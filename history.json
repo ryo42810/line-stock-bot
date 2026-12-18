@@ -1,124 +1,4 @@
 {
- "2026-10-19": [
-  {
-   "code": "9984",
-   "name": "ソフトバンクグループ",
-   "category": "好材料",
-   "price": 4944.0,
-   "buy": false,
-   "headline": "日経平均の上げ主導銘柄として急騰モード継続",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "5016",
-   "name": "ＪＸ金属",
-   "category": "好材料",
-   "price": 3114.0,
-   "buy": false,
-   "headline": "資源シフト加速で需要期待、中国PPI好調が追い風",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "5803",
-   "name": "フジクラ",
-   "category": "好材料",
-   "price": 4503.0,
-   "buy": false,
-   "headline": "半導体関連需要の回復トレンドに乗る",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "285A",
-   "name": "キオクシア",
-   "category": "懸念材料",
-   "price": 13375.0,
-   "buy": false,
-   "headline": "掲示板で注目度急上昇も、半導体需要の不確実性",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "9432",
-   "name": "ＮＴＴ",
-   "category": "好材料",
-   "price": 174.5,
-   "buy": false,
-   "headline": "防衛関連へのシフト益を享受できるポジション",
-   "yutai": "dポイント（保有期間に応じて年間1,500～3,000ポイント以上）",
-   "kenri_months": [
-    3
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "5246",
-   "name": "ＥＬＥＭＥＮＴＳ",
-   "category": "決算",
-   "price": 1281.0,
-   "buy": false,
-   "headline": "26年11月期3Q黒字転換で経常利益4.13億円達成",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "7733",
-   "name": "オリンパス",
-   "category": "懸念材料",
-   "price": 1690.0,
-   "buy": false,
-   "headline": "FDA警告書で品質管理問題が懸念材料に",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4395",
-   "name": "アクリート",
-   "category": "好材料",
-   "price": 885.0,
-   "buy": false,
-   "headline": "注目度急上昇で売買増加、ファンダメンタル改善期待",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3297",
-   "name": "東武住販",
-   "category": "懸念材料",
-   "price": 1994.0,
-   "buy": true,
-   "headline": "カチタスがTOB発表で1株2000円、買収リスク注視",
-   "yutai": "飲食料品（継続保有3年未満1,000円相当、3年以上2,000円相当）",
-   "kenri_months": [
-    5,
-    11
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "6574",
-   "name": "Ｇ－コンヴァノ",
-   "category": "買い場候補",
-   "price": 126.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "①クオカード相当+②商品相当（1,000株以上で合計7,500円相当）",
-   "kenri_months": [
-    3,
-    9
-   ],
-   "kenri_day": 31
-  }
- ],
  "2026-10-20": [
   {
    "code": "9602",
@@ -10135,6 +10015,168 @@
    "kenri_months": [
     6,
     12
+   ],
+   "kenri_day": 0
+  }
+ ],
+ "2026-12-19": [
+  {
+   "code": "5035",
+   "name": "ＨＯＵＳＥＩ",
+   "category": "好材料",
+   "price": 271.0,
+   "buy": false,
+   "headline": "企業向けAIエージェント基盤「ezAgent」の提供開始で27%高",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "5830",
+   "name": "いよぎんホールディングス",
+   "category": "好材料",
+   "price": 2898.0,
+   "buy": false,
+   "headline": "愛媛銀行との経営統合で最終合意、4月に株式交換へ",
+   "yutai": "1年以上継続保有で優待品。1,000株以上は愛媛県特産品・定期預金優遇等から選択",
+   "kenri_months": [
+    3
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4572",
+   "name": "カルナバイオサイエンス",
+   "category": "好材料",
+   "price": 312.0,
+   "buy": false,
+   "headline": "米MDアンダーソンがんセンターでAML治験の初回投与を開始",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "7776",
+   "name": "セルシード",
+   "category": "好材料",
+   "price": 171.0,
+   "buy": false,
+   "headline": "同種軟骨細胞シートの生産能力を3倍に拡大すると発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9621",
+   "name": "建設技術研究所",
+   "category": "好材料",
+   "price": 3205.0,
+   "buy": false,
+   "headline": "売出株の市場還流が進み、需給改善への期待から大幅続伸",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4576",
+   "name": "デ・ウエスタン・セラピテクス研究所",
+   "category": "好材料",
+   "price": 51.0,
+   "buy": false,
+   "headline": "東証スタンダードへの市場変更が承認され、12月21日付で移行",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9204",
+   "name": "スカイマーク",
+   "category": "懸念材料",
+   "price": 508.0,
+   "buy": true,
+   "headline": "新中計で28年3月期の減益を示唆し、15%急落",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3179",
+   "name": "シュッピン",
+   "category": "懸念材料",
+   "price": 857.0,
+   "buy": false,
+   "headline": "11月売上高が36.4%減、EC販売休止やリファンド方式が響く",
+   "yutai": "Map Camera等で使える5,000円割引券(売却時5%上乗せも可)1枚",
+   "kenri_months": [
+    3
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4755",
+   "name": "楽天グループ",
+   "category": "優待",
+   "price": 578.2999877929688,
+   "buy": false,
+   "headline": "12月末が権利確定、最低投資金額約5.8万円で優待人気上位",
+   "yutai": "6ヵ月間無料の優待(継続保有条件で追加6ヵ月無料)",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "1605",
+   "name": "ＩＮＰＥＸ",
+   "category": "優待",
+   "price": 3252.0,
+   "buy": false,
+   "headline": "12月末が権利確定、配当利回り3.44%で優待も人気",
+   "yutai": "1年以上継続保有でオリジナルQUOカード1,000円分(保有株数・期間で増額)",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "2702",
+   "name": "日本マクドナルドホールディングス",
+   "category": "優待",
+   "price": 9570.0,
+   "buy": false,
+   "headline": "12月末が権利確定、食事券優待が人気の定番銘柄",
+   "yutai": "1年以上継続保有で商品引換券(バーガー・サイド・ドリンク各6枚)1冊",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7532",
+   "name": "パン・パシフィック・インターナショナルHD",
+   "category": "優待",
+   "price": 728.2999877929688,
+   "buy": false,
+   "headline": "12月末が権利確定、最低投資金額約7.3万円で手頃",
+   "yutai": "国内グループ店舗で利用可能な300円分の優待",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "8173",
+   "name": "Ｊｏｓｈｉｎ 8173 東証PRM 4,230 -130 ( -2.98 % )",
+   "category": "買い場候補",
+   "price": 4230.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "買物優待券 3月末2,200円分・9月末10,000円分",
+   "kenri_months": [
+    3,
+    9
    ],
    "kenri_day": 0
   }
