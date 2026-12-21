@@ -1,175 +1,4 @@
 {
- "2026-10-22": [
-  {
-   "code": "3697",
-   "name": "SHIFT",
-   "category": "決算",
-   "price": 1056.5,
-   "buy": false,
-   "headline": "26年8月期決算は減益も株価反発、出来高増加",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4684",
-   "name": "オービック",
-   "category": "好材料",
-   "price": 5774.0,
-   "buy": false,
-   "headline": "27年3月期第2四半期は営業最高益を達成",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "5576",
-   "name": "オービーシステム",
-   "category": "好材料",
-   "price": 3435.0,
-   "buy": false,
-   "headline": "27年3月期中間期、AI・DX需要で売上高20%超増収増益",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4929",
-   "name": "アジュバンホールディングス",
-   "category": "好材料",
-   "price": 760.0,
-   "buy": true,
-   "headline": "27年3月期中間期、利益面が大幅改善で営業黒字転換",
-   "yutai": "日用品・家電",
-   "kenri_months": [
-    3
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "296A",
-   "name": "令和アカウンティング・ホールディングス",
-   "category": "好材料",
-   "price": 1086.0,
-   "buy": true,
-   "headline": "27年3月期中間期、AI活用でコンサル利益30%超増加",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3680",
-   "name": "ホットリンク",
-   "category": "好材料",
-   "price": 232.0,
-   "buy": false,
-   "headline": "注目度急上昇、前日比5.6%上昇で注目銘柄入り",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "7356",
-   "name": "Retty",
-   "category": "懸念材料",
-   "price": 140.0,
-   "buy": false,
-   "headline": "高市首相「GoToイート」支援策検討報道でストップ高",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "2531",
-   "name": "宝ホールディングス",
-   "category": "好材料",
-   "price": 2875.0,
-   "buy": false,
-   "headline": "26年ぶり高値、オアシスの大量保有材料視で堅調推移",
-   "yutai": "飲食料品・その他",
-   "kenri_months": [
-    3
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "3922",
-   "name": "PR TIMES",
-   "category": "懸念材料",
-   "price": 2515.0,
-   "buy": false,
-   "headline": "27年2月期2Q決算は減益、経常利益5.7%減",
-   "yutai": "飲食料品・日用品・家電・食事割引券・宿泊・その他",
-   "kenri_months": [
-    2
-   ],
-   "kenri_day": 28
-  },
-  {
-   "code": "2901",
-   "name": "ウェルディッシュ",
-   "category": "懸念材料",
-   "price": 87.0,
-   "buy": true,
-   "headline": "無配転落と優待廃止で急落、20年ぶり100円割れ",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "212A",
-   "name": "フィットイージー",
-   "category": "優待",
-   "price": 2827.0,
-   "buy": false,
-   "headline": "10月末権利確定の優待銘柄、買い物券・スポーツ関連",
-   "yutai": "買い物券・プリペイドカード・スポーツ・オリジナル限定",
-   "kenri_months": [
-    10
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "3038",
-   "name": "神戸物産",
-   "category": "優待",
-   "price": 2992.5,
-   "buy": false,
-   "headline": "10月末権利確定、飲食料品・その他優待が人気",
-   "yutai": "飲食料品・その他",
-   "kenri_months": [
-    10
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "3091",
-   "name": "(株)ブロンコビリー",
-   "category": "買い場候補",
-   "price": 2940.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "飲食料品・食事割引券",
-   "kenri_months": [
-    12,
-    6
-   ],
-   "kenri_day": 31
-  },
-  {
-   "code": "3997",
-   "name": "株)トレードワークス 3997 東証STD 400 +5 ( +1.27 % )",
-   "category": "買い場候補",
-   "price": 395.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "飲食料品・日用品・家電・その他",
-   "kenri_months": [
-    12
-   ],
-   "kenri_day": 31
-  }
- ],
  "2026-10-23": [
   {
    "code": "6146",
@@ -10124,6 +9953,195 @@
     11
    ],
    "kenri_day": 0
+  }
+ ],
+ "2026-12-22": [
+  {
+   "code": "4784",
+   "name": "GMOインターネット",
+   "category": "懸念材料",
+   "price": 344.0,
+   "buy": false,
+   "headline": "特別損失計上で通期業績予想と期末配当予想を修正",
+   "yutai": "自社株買付代金×0.03%相当のビットコイン(上限1万円、半年以上保有)＋GMO商材利用時のポイント",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "410A",
+   "name": "GMOコマース",
+   "category": "好材料",
+   "price": 1448.0,
+   "buy": true,
+   "headline": "業績予想の上方修正と増配を同時に発表",
+   "yutai": "自社株買付代金×0.03%相当のビットコイン(上限1万円、半年以上保有)＋GMO商材利用時のポイント",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "3796",
+   "name": "いい生活",
+   "category": "好材料",
+   "price": 275.0,
+   "buy": true,
+   "headline": "配当予想を修正し増配を発表",
+   "yutai": "買い物券・プリペイドカード等500円分(100株以上)",
+   "kenri_months": [
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7685",
+   "name": "BUYSELL",
+   "category": "好材料",
+   "price": 1979.0,
+   "buy": true,
+   "headline": "自己株式取得の実施を新たに決定",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "2376",
+   "name": "サイネックス",
+   "category": "好材料",
+   "price": 745.0,
+   "buy": false,
+   "headline": "ToSTNeT-3による自己株式の取得を発表",
+   "yutai": "買い物券・プリペイドカード2,000円相当(500株以上・1年以上継続保有)",
+   "kenri_months": [
+    3
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "2929",
+   "name": "ファーマフーズ",
+   "category": "好材料",
+   "price": 500.0,
+   "buy": false,
+   "headline": "ToSTNeT-3による自己株式の取得を発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "2413",
+   "name": "エムスリー",
+   "category": "懸念材料",
+   "price": 1616.0,
+   "buy": false,
+   "headline": "子会社で不正アクセス・個人情報漏えい、大幅続落",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3143",
+   "name": "オーウイル",
+   "category": "懸念材料",
+   "price": 615.0,
+   "buy": false,
+   "headline": "連結子会社の株式譲渡で特別損失を計上、前日も大幅安",
+   "yutai": "飲食料品・買い物券等1,000円分(300株以上、WEBで商品選択)",
+   "kenri_months": [
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "3160",
+   "name": "大光",
+   "category": "懸念材料",
+   "price": 546.0,
+   "buy": false,
+   "headline": "中間期は増収も経常・最終赤字に転落",
+   "yutai": "QUOカード1,000円分(アミカ商品券2,000円分に交換可)(500株以上)",
+   "kenri_months": [
+    5,
+    11
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "1435",
+   "name": "robot home",
+   "category": "好材料",
+   "price": 180.0,
+   "buy": false,
+   "headline": "26年12月期配当予想を上方修正、株主優待制度も新設",
+   "yutai": "2025年12月末のみの上場10周年記念優待(1,000株以上で10,000円分デジタルギフト)。現行優待は不明",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "6030",
+   "name": "アドベンチャー",
+   "category": "好材料",
+   "price": 1271.0,
+   "buy": false,
+   "headline": "設立20周年記念配当を含め年間50円に増配で急騰",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4716",
+   "name": "日本オラクル",
+   "category": "決算",
+   "price": 11150.0,
+   "buy": false,
+   "headline": "本日第2四半期決算発表予定、注目度上昇中",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9253",
+   "name": "スローガン",
+   "category": "決算",
+   "price": 800.0,
+   "buy": false,
+   "headline": "本日第3四半期決算の発表を予定",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9713",
+   "name": "ロイヤルホテル",
+   "category": "買い場候補",
+   "price": 909.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "宿泊15%割引券10枚・飲食20%割引券6枚・婚礼8%割引券2枚(100株以上)",
+   "kenri_months": [
+    3,
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "9976",
+   "name": "(株)セキチュー",
+   "category": "買い場候補",
+   "price": 1087.0,
+   "buy": true,
+   "headline": "",
+   "yutai": "セキチュー商品券3,000円分、洗剤セットまたは自社商品3,000円相当から選択(500株以上)",
+   "kenri_months": [
+    2
+   ],
+   "kenri_day": 20
   }
  ]
 }
