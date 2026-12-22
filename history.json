@@ -1,164 +1,4 @@
 {
- "2026-10-23": [
-  {
-   "code": "6146",
-   "name": "ディスコ",
-   "category": "好材料",
-   "price": 51230.0,
-   "buy": false,
-   "headline": "生成AI需要で中間期営業利益47.9%増、高性能半導体向け製品好調",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3091",
-   "name": "ブロンコビリー",
-   "category": "好材料",
-   "price": 2943.0,
-   "buy": true,
-   "headline": "第3四半期営業利益48.4%増、既存店好調とサラダバーリニューアル効果",
-   "yutai": "飲食料品、食事（割引）券。100株以上2,000円、200株以上3,000円、400株以上5,000円、1,000株以上8,000円、2,000株以上16,000円",
-   "kenri_months": [
-    6,
-    12
-   ],
-   "kenri_day": 28
-  },
-  {
-   "code": "9478",
-   "name": "ＳＥホールディングス・アンド・インキュベーションズ",
-   "category": "好材料",
-   "price": 510.0,
-   "buy": false,
-   "headline": "中間期最終利益154.8%増、投資運用事業の大幅伸長で通期増益見込み",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "8617",
-   "name": "光世証券",
-   "category": "好材料",
-   "price": 586.0,
-   "buy": false,
-   "headline": "中間期中間純利益536.2%増、活況な株式市場で大幅改善",
-   "yutai": "保護預り口座管理料無料（自社株を自社口座に寄託した場合に限る）",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "2961",
-   "name": "日本調理機",
-   "category": "好材料",
-   "price": 1419.0,
-   "buy": true,
-   "headline": "2026年9月期通期業績及び配当予想を修正、増配発表",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "7177",
-   "name": "ＧＭＯＦＨＤ",
-   "category": "好材料",
-   "price": 1122.0,
-   "buy": true,
-   "headline": "第3四半期決算発表と配当予想を修正、増配決定",
-   "yutai": "GMOクリック証券における自社株式の買付代金に0.03％を掛けた金額相当をGMOコインの暗号資産取引口座に付与（上限1万円）",
-   "kenri_months": [
-    6,
-    12
-   ],
-   "kenri_day": 28
-  },
-  {
-   "code": "6532",
-   "name": "ベイカレント",
-   "category": "好材料",
-   "price": 11440.0,
-   "buy": false,
-   "headline": "キャッシュ水準を売上収益の25%に変更、余剰を成長投資・自社株買いへ",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "1814",
-   "name": "大末建設",
-   "category": "好材料",
-   "price": 4140.0,
-   "buy": false,
-   "headline": "通期営業利益を上方修正、増配と自己株式取得も発表",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "6492",
-   "name": "岡野バルブ製造",
-   "category": "好材料",
-   "price": 12000.0,
-   "buy": false,
-   "headline": "業績・配当予想上方修正だが既出で反落、需要期待の確認",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3927",
-   "name": "フーバーブレイン",
-   "category": "懸念材料",
-   "price": 1114.0,
-   "buy": false,
-   "headline": "PHPの深刻な脆弱性発覚でサイバーセキュリティ関連株に思惑買い",
-   "yutai": "買い物券・プリペイドカード。100株以上1,000円分",
-   "kenri_months": [
-    3
-   ],
-   "kenri_day": 29
-  },
-  {
-   "code": "4258",
-   "name": "網屋",
-   "category": "懸念材料",
-   "price": 6340.0,
-   "buy": true,
-   "headline": "PHPの深刻な脆弱性発覚で防御系セキュリティ関連銘柄に注目",
-   "yutai": "買い物券・プリペイドカード。200株以上継続保有1年未満2,000円、1年以上4,000円、2年以上6,000円。500株以上継続保有1年未満5,000円、1年以上10,000円、2年以上15,000円",
-   "kenri_months": [
-    12
-   ],
-   "kenri_day": 28
-  },
-  {
-   "code": "7856",
-   "name": "萩原工業",
-   "category": "優待",
-   "price": 2028.0,
-   "buy": false,
-   "headline": "10月末権利確定、飲食料品など充実の優待が魅力",
-   "yutai": "飲食料品、日用品・家電、買い物券・プリペイドカード、オリジナル・限定。100株以上継続保有3年未満1,000円相当、3年以上2,000円相当。1,000株以上継続保有3年未満3,000円相当、3年以上6,000円相当",
-   "kenri_months": [
-    10
-   ],
-   "kenri_day": 28
-  },
-  {
-   "code": "3962",
-   "name": "ジホールディングス 3962 東証PRM 924 +14 ( +1.54 % )",
-   "category": "買い場候補",
-   "price": 910.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "デジタルギフト。300株以上継続保有1年未満7,500円、1年以上8,500円、2年以上10,000円",
-   "kenri_months": [
-    6,
-    12
-   ],
-   "kenri_day": 28
-  }
- ],
  "2026-10-24": [
   {
    "code": "4385",
@@ -10138,6 +9978,177 @@
    "buy": true,
    "headline": "",
    "yutai": "セキチュー商品券3,000円分、洗剤セットまたは自社商品3,000円相当から選択(500株以上)",
+   "kenri_months": [
+    2
+   ],
+   "kenri_day": 20
+  }
+ ],
+ "2026-12-23": [
+  {
+   "code": "3776",
+   "name": "ブロードバンドタワー",
+   "category": "好材料",
+   "price": 245.0,
+   "buy": false,
+   "headline": "通期業績を上方修正、特別配当実施で増配。前日は10%超高",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4716",
+   "name": "日本オラクル",
+   "category": "好材料",
+   "price": 11095.0,
+   "buy": false,
+   "headline": "中間期は売上高・各利益とも過去最高、営業益18.6%増",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3106",
+   "name": "クラボウ",
+   "category": "好材料",
+   "price": 2166.0,
+   "buy": true,
+   "headline": "自己株式の取得とToSTNeT-3による買付けを発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "5945",
+   "name": "天龍製鋸",
+   "category": "好材料",
+   "price": 2213.0,
+   "buy": true,
+   "headline": "自己株式の取得とToSTNeT-3による買付けを発表",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "1518",
+   "name": "三井松島ホールディングス",
+   "category": "好材料",
+   "price": 2353.0,
+   "buy": true,
+   "headline": "自己株式の取得枠設定を発表、需給改善期待",
+   "yutai": "9月:1株以上でオーダー製品20%OFF券。3月:500株以上でレストラン券・スーツ券等",
+   "kenri_months": [
+    3,
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7352",
+   "name": "TWOSTONE&Sons",
+   "category": "好材料",
+   "price": 348.0,
+   "buy": false,
+   "headline": "伊藤忠系企業とクラウド分野で戦略提携、前日5%高",
+   "yutai": "Midworks参画で20,000円、tech boost入学特典（初回利用者のみ）",
+   "kenri_months": [
+    8
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "1663",
+   "name": "K&Oエナジーグループ",
+   "category": "好材料",
+   "price": 1960.0,
+   "buy": false,
+   "headline": "政府「パワーGX戦略」で27年をペロブスカイト普及元年に",
+   "yutai": "継続保有1年以上でデジタルギフト500円分（保有株数・期間で増額）",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "8309",
+   "name": "三井住友トラストグループ",
+   "category": "懸念材料",
+   "price": 1620.0,
+   "buy": false,
+   "headline": "不正アクセスでキャッシュカード暗証番号850件流出か",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9366",
+   "name": "サンリツ",
+   "category": "懸念材料",
+   "price": 1245.0,
+   "buy": false,
+   "headline": "27年3月期の期末配当予想を無配に修正",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "2653",
+   "name": "イオン九州",
+   "category": "懸念材料",
+   "price": 2757.0,
+   "buy": true,
+   "headline": "「令和8年熊本地震」に伴う特別損失の計上を発表",
+   "yutai": "イオン等で使える株主優待券100円券50枚（5,000円相当）、イオンラウンジ会員証",
+   "kenri_months": [
+    2,
+    8
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7090",
+   "name": "リグア",
+   "category": "懸念材料",
+   "price": 910.0,
+   "buy": false,
+   "headline": "支払解決金を特別損失として計上と発表",
+   "yutai": "300株以上1年以上継続保有でデジタルギフト10,000円分",
+   "kenri_months": [
+    3,
+    9
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "3299",
+   "name": "ムゲンエステート",
+   "category": "懸念材料",
+   "price": 1215.0,
+   "buy": false,
+   "headline": "取引時間中に業績修正を発表、前日は14.9%安",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "2354",
+   "name": "YE DIGITAL",
+   "category": "決算",
+   "price": 827.0,
+   "buy": false,
+   "headline": "本日第3四半期決算を発表予定",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9976",
+   "name": "セキチュー",
+   "category": "決算",
+   "price": 1101.0,
+   "buy": true,
+   "headline": "本日第3四半期決算を発表予定",
+   "yutai": "セキチュー商品券3,000円分・洗剤セット・自社商品から選択",
    "kenri_months": [
     2
    ],
