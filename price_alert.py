@@ -15,7 +15,9 @@
 - 通知の形：短い文章（何が何件か・日経平均・急落した銘柄のその日の適時開示のタイトル）＋表の画像（alert_image.py）
   表の列は、銘柄／区分（Diego・成長・両方）／株価／前日比／52週高値から／買い時まで／配当利回り。条件に当たった項目は黄色
   「買い時まで」は、スプシの「買いたい価格」まで、あと何％か（もう安ければ「買い時」と書く）。
-  買いたい価格は、Diego式が「1株配当÷実績4期の最高利回り」と「52週安値×115%」の低いほう、成長株が52週安値×110%（buy_target）。画像を作れないときは、文章だけで送る
+  買いたい価格は、Diego式が「1株配当÷実績4期の最高利回り（下限3%）」（buy_target）。52週安値は使わない（2026/12/23にスプシの決め方が変わったので合わせた）。
+  もう安くても、スプシの「決算の注意」が要確認の銘柄は「要確認」と書く。利回りのデータが無い銘柄は「—」。
+  成長株は価格では見ず、スプシの判定（業績OK・注意あり・減益予想）をそのまま書く。画像を作れないときは、文章だけで送る
 
 数字のあつかい
 - 株価は yfinance（Yahoo!ファイナンス。約20分遅れ）。配当で調整していない値を使う（証券アプリの前日比・52週高値と合わせるため）
@@ -60,9 +62,11 @@ DD_RESET = 3.0  # 段階よりこれだけ戻ったら、その段階の「通�
 YIELD_RESET = 0.2
 MARKET_WEAK_PCT = 1.5  # 日経平均がこれ以上下げていたら「相場全体も下げ」と書く
 RANKING_COUNT = 10
-# 買いたい価格（スプシの決め方に合わせる。2026/11/25にスプシが変わったので合わせた）
-BUY_LOW_RATIO = 1.10  # 成長株と、利回りのデータが無い銘柄：52週安値×これ
-BUY_LOW_RATIO_DIEGO = 1.15  # Diego式：「1株配当÷実績4期の最高利回り」と「52週安値×これ」の低いほう
+# 買いたい価格（スプシの決め方に合わせる。2026/12/23にスプシが「配当の安全→業績→価格」の3段の判定に変わったので合わせた）
+BUY_YIELD_FLOOR = 3.0  # Diego式：1株配当÷「実績4期の最高利回り」。その利回りの下限（％）。52週安値は使わない
+CAUTION_WORD = "要確認"  # Diego式タブの「決算の注意」にこの言葉がある銘柄は、価格が圏内でも「買い時」と書かない
+# 成長株スクリーニングタブの「買い時の判定」→ 表に書く短い言葉（上から順に、含まれる言葉で決める）
+GROWTH_JUDGES = (("減益予想", "減益予想"), ("注意の印", "注意あり"), ("業績OK", "業績OK"))
 YIELD_SHEET = (os.environ.get("ALERT_YIELD_SHEET") or "実績利回り").strip()  # 実績4期の最高利回りが入っているタブ
 SEED_TOP = 5  # 初回の「いまの位置」に名前を出す銘柄の数
 
@@ -131,10 +135,19 @@ def _col(header, *names, prefix=""):
     return None
 
 
+def growth_judge(text):
+    """スプシの「買い時の判定」（例：🔵 業績OK(分割で検討)）を、表に書く短い言葉にする。読めなければ空"""
+    text = str(text or "")
+    for word, label in GROWTH_JUDGES:
+        if word in text:
+            return label
+    return ""
+
+
 def parse_workbook(wb):
-    """スプシ（Excel形式）から、{コード: {name, groups, div, verdict}} を作る。タブが無ければ WatchlistError"""
+    """スプシ（Excel形式）から、{コード: {name, groups, div, max_yield, verdict, caution, judge}} を作る。タブが無ければ WatchlistError"""
     stocks = {}
-    low_only = set()  # スプシが「52週安値×110%」で買いたい価格を出している、Diego式の銘柄
+    no_target = set()  # スプシが買いたい価格を出していない（空欄の）、Diego式の銘柄
     for sheet, group in ((DIEGO_SHEET, DIEGO), (GROWTH_SHEET, GROWTH)):
         if sheet not in wb.sheetnames:
             raise WatchlistError(f"スプシに「{sheet}」タブがありません（タブ名を変えたときは Variables の ALERT_DIEGO_SHEET / ALERT_GROWTH_SHEET で指定）")
@@ -142,7 +155,8 @@ def parse_workbook(wb):
         i_code, i_name = _col(header, "コード"), _col(header, "銘柄名", "企業名")
         i_verdict = _col(header, "判定") if group == DIEGO else None
         i_div = _col(header, prefix="1株配当") if group == DIEGO else None
-        i_low, i_target = (_col(header, "52週安値"), _col(header, prefix="買いたい価格(")) if group == DIEGO else (None, None)
+        i_target, i_caution = (_col(header, prefix="買いたい価格("), _col(header, "決算の注意")) if group == DIEGO else (None, None)
+        i_judge = _col(header, prefix="買い時の判定") if group == GROWTH else None
         count = 0
         for row in rows:
             code = clean_code(row[i_code]) if len(row) > i_code else ""
@@ -151,7 +165,7 @@ def parse_workbook(wb):
             verdict = str(row[i_verdict] or "").strip() if i_verdict is not None and len(row) > i_verdict else ""
             if group == DIEGO and verdict.startswith(DIEGO_EXCLUDE_PREFIX):
                 continue
-            stock = stocks.setdefault(code, {"name": "", "groups": [], "div": None, "max_yield": None, "verdict": ""})
+            stock = stocks.setdefault(code, {"name": "", "groups": [], "div": None, "max_yield": None, "verdict": "", "caution": False, "judge": ""})
             name = row[i_name] if i_name is not None and len(row) > i_name else ""
             stock["name"] = stock["name"] or short_name(name) or code
             if group not in stock["groups"]:
@@ -160,21 +174,22 @@ def parse_workbook(wb):
                 stock["verdict"] = verdict
                 div = _number(row[i_div]) if i_div is not None and len(row) > i_div else None
                 stock["div"] = div if div and div > 0 else None
-                # スプシがこの銘柄の買いたい価格を「52週安値×110%」で出しているとき（利回りのデータを使えていない銘柄）は、botも同じにする
-                low = _number(row[i_low]) if i_low is not None and len(row) > i_low else None
-                target = _number(row[i_target]) if i_target is not None and len(row) > i_target else None
-                if low and target and abs(target - low * BUY_LOW_RATIO) <= max(0.06, target * 0.0005):
-                    low_only.add(code)
+                # スプシがこの銘柄の買いたい価格を出していないとき（利回りのデータを使えていない銘柄）は、botも出さない
+                if i_target is not None and not (len(row) > i_target and _number(row[i_target])):
+                    no_target.add(code)
+                stock["caution"] = bool(i_caution is not None and len(row) > i_caution and CAUTION_WORD in str(row[i_caution] or ""))
+            elif i_judge is not None and len(row) > i_judge:
+                stock["judge"] = growth_judge(row[i_judge])
             count += 1
         print(f"値下がりアラートの対象（{sheet}）: {count}件")
-    # 実績4期の最高利回り（Diego式の買いたい価格に使う。タブが無ければ、52週安値×110%で代用する）
+    # 実績4期の最高利回り（Diego式の買いたい価格に使う。タブが無ければ、買いたい価格は出さない）
     if YIELD_SHEET in wb.sheetnames:
         header, rows = _table(wb[YIELD_SHEET])
         i_code, i_max = _col(header, "コード"), _col(header, prefix="実績4期の最高利回り")
         for row in rows:
             code = clean_code(row[i_code]) if len(row) > i_code else ""
             value = _number(row[i_max]) if i_max is not None and len(row) > i_max else None
-            if code in stocks and code not in low_only and value and value > 0:
+            if code in stocks and code not in no_target and value and value > 0:
                 stocks[code]["max_yield"] = round(value * 100 if value < 1 else value, 4)  # スプシは 0.0426 の形。％にそろえる
     return stocks
 
@@ -207,7 +222,7 @@ def load_watchlist():
             code = clean_code(row.get("code"))
             if code:
                 div = _number(row.get("div"))
-                stocks[code] = {"name": short_name(row.get("name")) or code, "groups": list(row.get("groups") or [GROWTH]), "div": div, "max_yield": _number(row.get("max_yield")), "verdict": ""}
+                stocks[code] = {"name": short_name(row.get("name")) or code, "groups": list(row.get("groups") or [GROWTH]), "div": div, "max_yield": _number(row.get("max_yield")), "verdict": "", "caution": bool(row.get("caution")), "judge": str(row.get("judge") or "")}
         if stocks:
             print(f"{FALLBACK_FILE} の銘柄一覧を使います: {len(stocks)}件")
             return stocks
@@ -327,19 +342,19 @@ def yield_of(stock, q):
     return stock["div"] / q["price"] * 100 if stock.get("div") and DIEGO in stock["groups"] else None
 
 
-def buy_target(stock, q):
-    """買いたい価格（スプシと同じ決め方）。
-    Diego式：「1株配当÷実績4期の最高利回り」と「52週安値×115%」の低いほう。利回りのデータが無ければ52週安値×110%
-    成長株：52週安値×110%"""
+def buy_target(stock, q=None):
+    """買いたい価格（スプシと同じ決め方。2026/12/23に変更）。出せないときは None
+    Diego式：1株配当÷「実績4期の最高利回り（下限3%）」。52週安値は使わない。利回りのデータが無ければ出さない
+    成長株：出さない（スプシでは、価格ではなく注意の印で判定する）"""
     if DIEGO in stock["groups"] and stock.get("div") and stock.get("max_yield"):
-        return min(stock["div"] / (stock["max_yield"] / 100), q["low"] * BUY_LOW_RATIO_DIEGO)
-    return q["low"] * BUY_LOW_RATIO
+        return stock["div"] / (max(stock["max_yield"], BUY_YIELD_FLOOR) / 100)
+    return None
 
 
 def buy_gap(stock, q):
-    """買いたい価格までの残り（％）。0以下なら、もう買いたい価格より安い（買い時）"""
+    """買いたい価格までの残り（％）。0以下なら、もう買いたい価格より安い。買いたい価格を出せない銘柄は None"""
     target = buy_target(stock, q)
-    return (q["price"] - target) / target * 100 if target > 0 else None
+    return (q["price"] - target) / target * 100 if target else None
 
 
 def evaluate(stocks, quotes, state, day, nikkei):
@@ -389,7 +404,7 @@ def has_hits(hits):
 
 def table_row(code, stock, q, hot=()):
     """表の1行（alert_image.render に渡す形）"""
-    return {"code": code, "name": stock["name"], "groups": stock["groups"], "price": q["price"], "change": q["change"], "dd": q["dd"], "gap": buy_gap(stock, q), "yield": yield_of(stock, q), "hot": set(hot)}
+    return {"code": code, "name": stock["name"], "groups": stock["groups"], "price": q["price"], "change": q["change"], "dd": q["dd"], "gap": buy_gap(stock, q), "caution": bool(stock.get("caution")), "judge": stock.get("judge") or "", "yield": yield_of(stock, q), "hot": set(hot)}
 
 
 def build_sections(stocks, quotes, hits, nikkei):
