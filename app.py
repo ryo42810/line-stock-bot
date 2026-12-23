@@ -23,6 +23,7 @@ import week_ahead
 import kujira_posts
 import kujira_rules
 import news_posts
+import chumoku_posts
 import x_queue
 import kyokan_posts
 import quick_posts
@@ -1294,6 +1295,9 @@ def run(today, allow_x=True):
     # くじら枠はXには昼11:50ごろに出す（x_queue.yml の回。朝の回が遅れた日も、昼に間に合えば出す）
     if today == now_jst().date():
         x_queue.enqueue(today, [(x_queue.midday_time(today), kujira.get("post", ""), images.get("kujira"))], x_queue.MIDDAY_UNTIL)
+        # 朝の注目株（好材料の銘柄だけ）は、Xには 7:15ごろに一覧で出す（2026/12/23。休場日は出さない。chumoku_posts.py）
+        if not market_closed:
+            x_queue.enqueue(today, [(x_queue.slot_time(today, chumoku_posts.MORNING_BASE), chumoku_posts.morning_post(today, picks), None)], chumoku_posts.MORNING_UNTIL)
     if not allow_x:
         notice = x_skipped_notice(now_jst(), posts)
         if notice:
@@ -1962,15 +1966,13 @@ def evening_with_claude(client, today):
 - note には「第2四半期」「本決算」のように、一覧に書いてある決算の種類だけを書く。業績の予想や見通しは書かない
 - 一覧が空なら空の配列
 
-## 3. earnings_post（明日の決算予告・X下書き）
-- earnings の中から3銘柄。「明日決算」であることが1行目でわかるフックにする
-- earnings が空なら空文字
+## 3. earnings_post
+- 必ず空文字にする（Xの決算予告は、earnings の一覧から決まった型で作るようにした。2026/12/23）
 
 {X_POST_STYLE}
 
 ### この投稿の入り方
 - movers_post: {X_ENTRY["movers"]}
-- earnings_post: {X_ENTRY["earnings"]}
 
 ### お手本（形・雰囲気の参考。内容は使わない）
 {X_EXAMPLE_NEWS}
@@ -1998,7 +2000,8 @@ def evening_with_claude(client, today):
         lines += [f"・{e['name']}({e['code']}) {e['note']}" for e in data["earnings"]]
         earnings_text = "\n".join(lines)
     movers = add_hashtags(format_x_post(ensure_x_format(data["movers_post"], "今日大きく動いた銘柄、なんで動いた？🚀\n" + X_GO)), X_HASHTAGS_EVENING) if data["movers_post"] else ""
-    earnings_post = add_hashtags(format_x_post(ensure_x_format(data["earnings_post"], "明日決算の3社、どこを見る？📊\n" + X_GO)), X_HASHTAGS_EVENING) if data["earnings_post"] else ""
+    # Xの決算予告は、LINEに届ける一覧と同じ会社を、決まった型で並べる（2026/12/23。それまではAIが3社を選んで書いていた）
+    earnings_post = chumoku_posts.earnings_post(today, tomorrow, data["earnings"])
     return earnings_text, movers, earnings_post
 
 
@@ -2073,8 +2076,9 @@ def run_evening(today, allow_x=True):
     messages = []
     if sections:
         messages.append({"type": "text", "text": "\n\n".join(sections)[:4900]})
-    # X下書きは本文だけ（そのままコピペできるように）。順番は なぜ動いたか→明日の決算→実績報告（週末のみ）
-    for post, image in ((movers_post, None), (earnings_post, None), (news.get("post", ""), news_image), (perf_post, perf_image)):
+    # X下書きは本文だけ（そのままコピペできるように）。順番は なぜ動いたか→株ニュース→実績報告（週末のみ）
+    # 明日の決算と朝の注目株の結果は、上のまとめと同じ中身をXに出すので、LINEには下書きを重ねて送らない（2026/12/23）
+    for post, image in ((movers_post, None), (news.get("post", ""), news_image), (perf_post, perf_image)):
         if post:
             notion_log.mark_x_draft(post)
             messages.append({"type": "text", "text": post})
@@ -2097,6 +2101,13 @@ def run_evening(today, allow_x=True):
         if notice:
             send_line_text(notice)
         return
+    # 朝の注目株（好材料の銘柄だけ）の結果は、17:35ごろに一覧で出す（2026/12/23。今日の終値がそろっていなければ出さない）
+    try:
+        result_post = chumoku_posts.result_post(today, performance(history.get(today.isoformat(), [])))
+    except Exception as e:
+        result_post = ""
+        print("朝の注目株の結果（X用）を作れませんでした:", e)
+    x_queue.enqueue(today, [(x_queue.slot_time(today, chumoku_posts.RESULT_BASE), result_post, None)], chumoku_posts.RESULT_UNTIL)
     # 夕方は1時間おきに出す。1本目は17:05ごろ、2本目からは18:05ごろ・19:10ごろ…の予約に回す（x_queue.yml の回が出す）
     posts = [p for p in posts if p[0]]
     x_queue.enqueue(today, [(t, post, image) for t, (post, image) in zip(x_queue.evening_times(today), posts[1:])], x_queue.EVENING_UNTIL)
