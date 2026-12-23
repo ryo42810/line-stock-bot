@@ -1690,8 +1690,8 @@ def next_business_day(d):
     return d
 
 
-def kenri_reminder_text(history, today):
-    """明日が権利付き最終日の優待銘柄（直近60日に配信した銘柄から）"""
+def kenri_found(history, today):
+    """次の営業日が権利付き最終日の優待銘柄（直近60日に配信した銘柄から）。戻り値は (次の営業日, [(配信の記録, 権利の月), ...])"""
     tomorrow = next_business_day(today)
     found = {}
     for entries in history.values():
@@ -1701,10 +1701,16 @@ def kenri_reminder_text(history, today):
             for y, m in ((tomorrow.year, tomorrow.month), (tomorrow.year + (tomorrow.month == 12), tomorrow.month % 12 + 1)):
                 if m in e["kenri_months"] and kenri_last_day(y, m, e.get("kenri_day", 0)) == tomorrow:
                     found[e["code"]] = (e, m)
+    return tomorrow, list(found.values())
+
+
+def kenri_reminder_text(history, today):
+    """明日が権利付き最終日の優待銘柄（LINE用）"""
+    tomorrow, found = kenri_found(history, today)
     if not found:
         return ""
     lines = [f"🎁 明日（{tomorrow:%m/%d}）が権利付き最終日"]
-    for e, m in found.values():
+    for e, m in found:
         lines.append(f"・{e['name']}({e['code']}) {m}月権利：{e['yutai']}")
     lines.append("※明日の大引けまでに買えば、優待の権利がもらえます")
     return "\n".join(lines)
@@ -2108,6 +2114,14 @@ def run_evening(today, allow_x=True):
         result_post = ""
         print("朝の注目株の結果（X用）を作れませんでした:", e)
     x_queue.enqueue(today, [(x_queue.slot_time(today, chumoku_posts.RESULT_BASE), result_post, None)], chumoku_posts.RESULT_UNTIL)
+    # 次の営業日が権利付き最終日の優待株は、20:35ごろに一覧で出す（2026/12/23。多い月は、時価総額の大きい順に10社まで）
+    try:
+        kenri_day, kenri_rows = kenri_found(history, today)
+        kenri_post = chumoku_posts.kenri_post(kenri_day, kenri_rows, news_posts.cap_rank(sys.modules[__name__])) if kenri_rows else ""
+    except Exception as e:
+        kenri_post = ""
+        print("権利付き最終日のお知らせ（X用）を作れませんでした:", e)
+    x_queue.enqueue(today, [(x_queue.slot_time(today, chumoku_posts.KENRI_BASE), kenri_post, None)], chumoku_posts.KENRI_UNTIL)
     # 夕方は1時間おきに出す。1本目は17:05ごろ、2本目からは18:05ごろ・19:10ごろ…の予約に回す（x_queue.yml の回が出す）
     posts = [p for p in posts if p[0]]
     x_queue.enqueue(today, [(t, post, image) for t, (post, image) in zip(x_queue.evening_times(today), posts[1:])], x_queue.EVENING_UNTIL)
