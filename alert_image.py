@@ -4,6 +4,7 @@ LINEで文字だけを並べると読みにくいので、1枚の表にまとめ
 - 列：銘柄（コード）／区分（Diego・成長・両方）／株価／前日比／52週高値から／買い時まで／配当利回り
 - 「買い時まで」は、スプシの「買いたい価格」まで、あと何％か（買いたい価格の決め方は price_alert.buy_target）。もう買いたい価格より安ければ「買い時」（緑）と書き、
   まだなら「あと○%」と書く（5%以内は黄色の太字）。マイナスの％は意味が伝わりにくいので使わない（2026/11/25）
+  もう安くても、スプシの「決算の注意」が要確認の銘柄は「要確認」と書く。買いたい価格を出さない成長株は、スプシの判定（業績OK・注意あり・減益予想）を書く（2026/12/23）
 - 知らせる条件に当たった項目は、黄色の地で目立たせる
 - 自分用の通知なので、Xの画像（ミッドナイト×金）とは別の、白地の見やすさ優先の表にしている
 """
@@ -38,6 +39,7 @@ NUM_COLS = (("price", "株価", 548), ("change", "前日比", 676), ("dd", "高�
 NAME_W = X_GROUP - X_NAME - 12
 NUM_SIZE = 19
 BUY_SOON_PCT = 5.0  # 買いたい価格まであと何％以内なら「もうすぐ」
+JUDGE_COLORS = {"業績OK": C["ink"], "注意あり": C["soon_text"], "減益予想": C["sub"]}  # 成長株の判定の文字の色
 
 
 def signed(value, digits=1):
@@ -55,7 +57,13 @@ def cells(row):
     out["change"] = (signed(change), C["down"] if change < 0 else C["up"] if change > 0 else C["ink"]) if change is not None else ("—", C["sub"])
     out["dd"] = (signed(-row["dd"]), C["ink"]) if row.get("dd") is not None else ("—", C["sub"])
     gap = row.get("gap")
-    out["gap"] = ("—", C["sub"]) if gap is None else ("買い時", C["buy"]) if gap <= 0 else (f"あと{gap:.0f}%" if gap >= 100 else f"あと{gap:.1f}%", C["soon_text"] if gap <= BUY_SOON_PCT else C["ink"])
+    if gap is None:  # 買いたい価格を出さない銘柄：成長株はスプシの判定を書く。それも無ければ「—」
+        judge = row.get("judge")
+        out["gap"] = (judge, JUDGE_COLORS.get(judge, C["ink"])) if judge else ("—", C["sub"])
+    elif gap <= 0:
+        out["gap"] = ("要確認", C["soon_text"]) if row.get("caution") else ("買い時", C["buy"])
+    else:
+        out["gap"] = (f"あと{gap:.0f}%" if gap >= 100 else f"あと{gap:.1f}%", C["soon_text"] if gap <= BUY_SOON_PCT else C["ink"])
     out["yield"] = (f"{row['yield']:.2f}%", C["ink"]) if row.get("yield") else ("—", C["sub"])
     return out
 
@@ -170,8 +178,8 @@ def render(path, title, subtitle, sections, page_text=""):
         t = ax.text(x, y + 37, note, fontsize=14, color=C["sub"], va="center", zorder=4)
         x += _width(ax, t) + 26
     for i, note in enumerate((
-        "買い時まで＝買いたい価格まで、あと何％か（スプシと同じ決め方）",
-        "Diego式：「1株配当÷実績4期の最高利回り」と「52週安値×115%」の低いほう／成長株：52週安値×110%",
+        "買い時まで＝買いたい価格まで、あと何％か（スプシと同じ決め方）。「要確認」＝もう安いが、決算に注意の印あり",
+        "Diego式：1株配当÷実績4期の最高利回り（下限3%）／成長株：価格では見ず、スプシの判定を書く",
         "株価はYahoo!ファイナンス（約20分遅れ）",
     )):
         ax.text(PAD, y + 70 + i * 24, note, fontsize=13, color=C["sub"], va="center", zorder=4)

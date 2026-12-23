@@ -135,15 +135,30 @@ class EvaluateTest(unittest.TestCase):
 
     def test_buy_price_follows_the_sheet_rule(self):
         q = {"low": 1339.0, "price": 1423.0}
-        # Diego式：「1株配当÷実績4期の最高利回り」（70÷5.63%＝1243.3円）と「52週安値×115%」（1539.9円）の低いほう
+        # Diego式：1株配当÷実績4期の最高利回り（70÷5.63%＝1243.3円）。52週安値は使わない（2026/12/23にスプシが変わった）
         self.assertAlmostEqual(pa.buy_target(STOCKS["5288"], q), 70 / 0.0563)
-        self.assertAlmostEqual(pa.buy_gap(STOCKS["5288"], q), 14.45, places=1)  # スプシの「買いたい価格まで」は 14.5%
+        self.assertAlmostEqual(pa.buy_gap(STOCKS["5288"], q), 14.45, places=1)
         ncd = {"name": "NCD", "groups": [pa.DIEGO, pa.GROWTH], "div": 140.0, "max_yield": 4.26}
-        self.assertAlmostEqual(pa.buy_target(ncd, {"low": 2254.0, "price": 2314.0}), 2254 * 1.15)  # 安値×115%のほうが低い
-        # 利回りのデータが無いDiego式の銘柄と、成長株は、52週安値×110%
-        self.assertAlmostEqual(pa.buy_target({**STOCKS["5288"], "max_yield": None}, q), 1339 * 1.10)
-        self.assertAlmostEqual(pa.buy_target(STOCKS["3922"], {"low": 1971.0, "price": 2298.0}), 1971 * 1.10)
-        self.assertLess(pa.buy_gap(STOCKS["3922"], {"low": 1971.0, "price": 2100.0}), 0)  # 買いたい価格より安い＝買い時
+        self.assertAlmostEqual(pa.buy_target(ncd, {"low": 2254.0, "price": 2314.0}), 140 / 0.0426)  # スプシは 3286.4円（前は安値×115%の2592.1円）
+        # 最高利回りが3%より低い銘柄は、3%で計算する（スプシのコアは 1株配当÷3%）
+        self.assertAlmostEqual(pa.buy_target({**STOCKS["5288"], "max_yield": 2.1}, q), 70 / 0.03)
+        # 利回りのデータが無いDiego式の銘柄と、成長株は、買いたい価格を出さない
+        self.assertIsNone(pa.buy_target({**STOCKS["5288"], "max_yield": None}, q))
+        self.assertIsNone(pa.buy_gap({**STOCKS["5288"], "max_yield": None}, q))
+        self.assertIsNone(pa.buy_target(STOCKS["3922"], {"low": 1971.0, "price": 2298.0}))
+        self.assertIsNone(pa.buy_gap(STOCKS["3922"], {"low": 1971.0, "price": 2100.0}))
+
+    def test_table_cell_for_buy_column(self):
+        import alert_image
+
+        base = {"price": 1000.0, "change": -1.0, "dd": 12.0, "yield": None}
+        cell = lambda **kw: alert_image.cells({**base, **kw})["gap"][0]  # noqa: E731
+        self.assertEqual(cell(gap=-3.0), "買い時")
+        self.assertEqual(cell(gap=-3.0, caution=True), "要確認")  # 安いが、スプシの「決算の注意」が要確認
+        self.assertEqual(cell(gap=4.2, caution=True), "あと4.2%")
+        self.assertEqual(cell(gap=None, judge="業績OK"), "業績OK")  # 成長株は、スプシの判定を書く
+        self.assertEqual(cell(gap=None), "—")
+        self.assertEqual([pa.growth_judge(t) for t in ("🔵 業績OK(分割で検討)", "🟡 業績OKだが注意の印あり", "⚪ 待ち(減益予想)", None)], ["業績OK", "注意あり", "減益予想", ""])
 
     def test_changing_stages_only_records_position(self):
         # -30%・-40% を足す前の記録（-20%まで通知済み）で、すでに -35% にいる銘柄：足した回は知らせず、記録だけ進める
@@ -206,18 +221,18 @@ class WatchlistTest(unittest.TestCase):
         ws = wb.active
         ws.title = "Diego式"
         ws.append([None, "Diego式スクリーニング（…）", "条件：…"])
-        ws.append(["めも", "判定", "買い時", "銘柄名", "配当利回り(みんかぶ)", "株価", "コード", "1株配当(11/16の利回り×株価から逆算)", "52週安値", "買いたい価格(「1株配当÷実績4期の最高利回り」と「52週安値×115%」の低いほう。利回りがなければ安値×110%)"])
-        ws.append([None, "◎ 合格", "🟢 買い時", "ＮＣＤ", 0.0608, 2304.0, 4783.0, 140.0, 2254.0, 2592.1])
-        ws.append([None, "○ 合格（BPS未確認）", "🟢 買い時", "構造計画研究所ホールディングス", 0.0424, 2595.0, "208A", 110.0, 2513.0, 2764.3])
-        ws.append(["即買い", "△ BPSで不合格", "⚪ 待ち", "佐藤商事", 0.0428, 2454.0, 8065.0, 105.0, 2107.0, 2423.1])
-        ws.append([None, "× 利回り3%未満", "🟢 買い時", "日宣", 0.028, 1179.0, 6543.0, 33.0, 1130.0, 1243.0])
-        ws.append([None, "◎ 合格", "⚪ 待ち", "ロジネット ジャパン", 0.0346, 1240.0, 9027.0, 43.0, 932.5, 1025.75])
+        ws.append(["めも", "判定", "買い時", "銘柄名", "配当利回り(みんかぶ)", "株価", "コード", "1株配当(11/16の利回り×株価から逆算)", "52週安値", "買いたい価格(1株配当÷「実績4期の最高利回り」。利回りは3%を下限にする。52週安値は参考で、価格には使わない)", "決算の注意"])
+        ws.append([None, "◎ 合格", "🟢 買い時", "ＮＣＤ", 0.0608, 2304.0, 4783.0, 140.0, 2254.0, 3286.4, None])
+        ws.append([None, "○ 合格（BPS未確認）", "⚪ 待ち", "構造計画研究所ホールディングス", 0.0424, 2595.0, "208A", 110.0, 2513.0, None, "要確認"])
+        ws.append(["即買い", "△ BPSで不合格", "⚪ 待ち", "佐藤商事", 0.0428, 2454.0, 8065.0, 105.0, 2107.0, None, None])
+        ws.append([None, "× 利回り3%未満", "🟢 買い時", "日宣", 0.028, 1179.0, 6543.0, 33.0, 1130.0, 1100.0, None])
+        ws.append([None, "◎ 合格", "🟡 圏内(決算要確認)", "ロジネット ジャパン", 0.0346, 1240.0, 9027.0, 43.0, 932.5, 1000.0, "要確認"])
         ws = wb.create_sheet("成長株スクリーニング")
-        ws.append(["コード", "銘柄名", "業種"])
-        ws.append(["【抽出条件】2026-11-14時点", None, None])
-        ws.append([3922.0, "ＰＲＴＩＭＥＳ", "商業サービス"])
-        ws.append(["285A", "キオクシアホールディングス", "半導体"])
-        ws.append([8065.0, "佐藤商事", "卸売"])
+        ws.append(["コード", "銘柄名", "業種", "買い時の判定(注意の印で判定。価格は参考)"])
+        ws.append(["【抽出条件】2026-11-14時点", None, None, None])
+        ws.append([3922.0, "ＰＲＴＩＭＥＳ", "商業サービス", "🔵 業績OK(分割で検討)"])
+        ws.append(["285A", "キオクシアホールディングス", "半導体", "⚪ 待ち(減益予想)"])
+        ws.append([8065.0, "佐藤商事", "卸売", "🟡 業績OKだが注意の印あり"])
         ws = wb.create_sheet("実績利回り")
         ws.append(["コード", "銘柄名", "実績4期の最高利回り(判定に使用)", "使った期数"])
         ws.append([4783, "ＮＣＤ", 0.0426, 4])
@@ -230,13 +245,16 @@ class WatchlistTest(unittest.TestCase):
     def test_reads_both_tabs(self):
         stocks = pa.parse_workbook(self.workbook())
         self.assertEqual(set(stocks), {"4783", "208A", "8065", "3922", "285A", "9027"})  # 判定が × の日宣は対象外
-        self.assertEqual(stocks["4783"], {"name": "NCD", "groups": [pa.DIEGO], "div": 140.0, "max_yield": 4.26, "verdict": "◎ 合格"})
+        self.assertEqual(stocks["4783"], {"name": "NCD", "groups": [pa.DIEGO], "div": 140.0, "max_yield": 4.26, "verdict": "◎ 合格", "caution": False, "judge": ""})
         self.assertIsNone(stocks["8065"]["max_yield"])  # 利回りのデータが無い銘柄
         self.assertNotIn("9999", stocks)
-        # スプシが「52週安値×110%」で買いたい価格を出している銘柄は、利回りのデータがあっても使わない（スプシに合わせる）
-        self.assertIsNone(stocks["9027"]["max_yield"])  # 932.5×110%＝1025.75
-        self.assertIsNone(stocks["208A"]["max_yield"])  # 2513×110%＝2764.3
-        self.assertAlmostEqual(pa.buy_target(stocks["9027"], {"low": 932.5, "price": 1240.0}), 1025.75)
+        # スプシが買いたい価格を出していない（空欄の）銘柄は、利回りのデータがあっても使わない（スプシに合わせる）
+        self.assertIsNone(stocks["208A"]["max_yield"])
+        self.assertIsNone(pa.buy_target(stocks["208A"]))
+        self.assertAlmostEqual(pa.buy_target(stocks["9027"]), 43 / 0.043)  # スプシと同じ 1000円
+        # 決算の注意（Diego式）と、成長株の判定
+        self.assertEqual((stocks["9027"]["caution"], stocks["4783"]["caution"]), (True, False))
+        self.assertEqual((stocks["3922"]["judge"], stocks["285A"]["judge"], stocks["8065"]["judge"]), ("業績OK", "減益予想", "注意あり"))
         self.assertEqual(stocks["208A"]["name"], "構造計画研究所HD")
         self.assertEqual(stocks["8065"]["groups"], [pa.DIEGO, pa.GROWTH])
         self.assertEqual(stocks["285A"]["groups"], [pa.GROWTH])
