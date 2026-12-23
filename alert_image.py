@@ -1,7 +1,7 @@
 """値下がりアラートの表の画像（price_alert.py から使う）
 
 LINEで文字だけを並べると読みにくいので、1枚の表にまとめる（2026/11/25。3案を見比べて「表の画像」に決定）。
-- 列：銘柄（コード）／区分（Diego・成長・両方）／株価／前日比／52週高値から／買い時まで／配当利回り
+- 列：銘柄（コード）／区分（Diego・成長・両方・マスター）／株価／前日比／52週高値から／買い時まで／配当利回り
 - 「買い時まで」は、スプシの「買いたい価格」まで、あと何％か（買いたい価格の決め方は price_alert.buy_target）。もう買いたい価格より安ければ「買い時」（緑）と書き、
   まだなら「あと○%」と書く（5%以内は黄色の太字）。マイナスの％は意味が伝わりにくいので使わない（2026/11/25）
   もう安くても、スプシの「決算の注意」が要確認の銘柄は「要確認」と書く。買いたい価格を出さない成長株は、スプシの判定（業績OK・注意あり・減益予想）を書く（2026/12/23）
@@ -22,7 +22,7 @@ HEAD_H = 150  # 題名と日経平均
 COLS_H = 46  # 列の見出し
 SECTION_H = 48
 ROW_H = 68
-FOOT_H = 140
+FOOT_H = 164
 MAX_ROWS = 28  # 1枚に入れる銘柄の行数（これを超えたら、2枚目に分ける）
 
 C = {
@@ -31,7 +31,7 @@ C = {
     "up": "#D32F2F", "down": "#1565C0",  # 上げは赤・下げは青（日本の株価表示の色）
     "hot": "#FFE08A",  # 条件に当たった項目の地
     "buy": "#2E7D32", "soon_text": "#B26A00",  # 買い時（緑）・もうすぐ（5%以内。こい黄）
-    "diego": ("#FFF1CC", "#7A5200"), "growth": ("#DCEBFB", "#0C447C"), "both": ("#E4F3E0", "#1E5B21"),
+    "diego": ("#FFF1CC", "#7A5200"), "growth": ("#DCEBFB", "#0C447C"), "both": ("#E4F3E0", "#1E5B21"), "master": ("#ECEFF3", "#3A4654"),
 }
 # 列：（見出し, 右端のx）。銘柄と区分は左寄せ
 X_NAME, X_GROUP = PAD, 348
@@ -39,7 +39,7 @@ NUM_COLS = (("price", "株価", 548), ("change", "前日比", 676), ("dd", "高�
 NAME_W = X_GROUP - X_NAME - 12
 NUM_SIZE = 19
 BUY_SOON_PCT = 5.0  # 買いたい価格まであと何％以内なら「もうすぐ」
-JUDGE_COLORS = {"業績OK": C["ink"], "注意あり": C["soon_text"], "減益予想": C["sub"]}  # 成長株の判定の文字の色
+JUDGE_COLORS = {"業績OK": C["ink"], "注意あり": C["soon_text"], "減益予想": C["sub"], "業績△": C["soon_text"], "業績×": C["sub"]}  # 判定の文字の色
 
 
 def signed(value, digits=1):
@@ -61,7 +61,8 @@ def cells(row):
         judge = row.get("judge")
         out["gap"] = (judge, JUDGE_COLORS.get(judge, C["ink"])) if judge else ("—", C["sub"])
     elif gap <= 0:
-        out["gap"] = ("要確認", C["soon_text"]) if row.get("caution") else ("買い時", C["buy"])
+        caution = row.get("caution")  # Diego式は True（→「要確認」）、マスターは書く言葉そのもの（「要注意」「未確認」）
+        out["gap"] = (caution if isinstance(caution, str) else "要確認", C["soon_text"]) if caution else ("買い時", C["buy"])
     else:
         out["gap"] = (f"あと{gap:.0f}%" if gap >= 100 else f"あと{gap:.1f}%", C["soon_text"] if gap <= BUY_SOON_PCT else C["ink"])
     out["yield"] = (f"{row['yield']:.2f}%", C["ink"]) if row.get("yield") else ("—", C["sub"])
@@ -155,8 +156,10 @@ def render(path, title, subtitle, sections, page_text=""):
                 ax.plot([PAD, W - PAD], [y, y], color=C["line"], linewidth=1, zorder=2)
             _name(ax, X_NAME, mid, row["name"], row["code"], NAME_W)
             groups = row.get("groups") or []
-            both = len(groups) > 1
-            _chip(ax, X_GROUP, mid, "両方" if both else groups[0] if groups else "—", C["both"] if both else C["diego"] if groups and groups[0] == "Diego" else C["growth"])
+            core = [g for g in groups if g in ("Diego", "成長")]  # マスターは、ほかの区分が無いときだけ区分に書く
+            both = len(core) > 1
+            label = "両方" if both else core[0] if core else groups[0] if groups else "—"
+            _chip(ax, X_GROUP, mid, label, C["both"] if both else C["diego"] if label == "Diego" else C["growth"] if label == "成長" else C["master"])
             # 数字（条件に当たった項目は黄色の地）
             hot = row.get("hot") or ()
             for key, _, right in NUM_COLS:
@@ -178,8 +181,9 @@ def render(path, title, subtitle, sections, page_text=""):
         t = ax.text(x, y + 37, note, fontsize=14, color=C["sub"], va="center", zorder=4)
         x += _width(ax, t) + 26
     for i, note in enumerate((
-        "買い時まで＝買いたい価格まで、あと何％か（スプシと同じ決め方）。「要確認」＝もう安いが、決算に注意の印あり",
-        "Diego式：1株配当÷実績4期の最高利回り（下限3%）／成長株：価格では見ず、スプシの判定を書く",
+        "買い時まで＝買いたい価格まで、あと何％か（スプシと同じ決め方）",
+        "「買い時」と出さない印：要確認＝決算に注意／要注意＝配当性向・減配・業績×／未確認＝業績が未確認",
+        "Diego式：1株配当÷実績4期の最高利回り（下限3%）／マスター：買い時チェックの買いたい価格／成長株：スプシの判定を書く",
         "株価はYahoo!ファイナンス（約20分遅れ）",
     )):
         ax.text(PAD, y + 70 + i * 24, note, fontsize=13, color=C["sub"], va="center", zorder=4)

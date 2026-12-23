@@ -124,7 +124,7 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual((hits["dd"], hits["yield"]), ([(15, "5288")], [(4, "5288")]))
         self.assertEqual((state["dd"]["5288"], state["yield"]["5288"]), (15, 4.0))
         sections = pa.build_sections(STOCKS, quotes, hits, None)
-        self.assertEqual([title for title, _ in sections], ["52週高値から −15%に到達", "配当利回り 4%超え（Diego式）"])
+        self.assertEqual([title for title, _ in sections], ["52週高値から −15%に到達", "配当利回り 4%超え（Diego式・マスター）"])
         row = sections[0][1][0]
         self.assertEqual((row["name"], row["groups"], row["hot"]), ("アジアパイルHD", [pa.DIEGO], {"dd", "yield"}))
         self.assertAlmostEqual(row["yield"], 70 / 1690 * 100)
@@ -260,6 +260,43 @@ class WatchlistTest(unittest.TestCase):
         self.assertEqual(stocks["285A"]["groups"], [pa.GROWTH])
         self.assertIsNone(stocks["3922"]["div"])
 
+    def test_master_watching_stocks_are_added(self):
+        wb = self.workbook()
+        ws = wb.create_sheet("マスター")
+        ws.append(["企業名", "証券コード", "1株配当", "状況", "業績チェック(○良い/△まちまち/×悪い。決算ごとに更新。空欄=未確認)", "業績チェックの状態(自動。OK/要更新/未確認)"])
+        ws.append(["山洋電気", 6516.0, 200.0, "検討中", "○", "OK"])
+        ws.append(["ジャックス", 8584.0, 205.0, "検討中", "×", "OK"])
+        ws.append(["ベルパーク", 9441.0, 144.0, "検討中", None, "未確認"])
+        ws.append(["パーク24", 4666.0, 65.0, "検討中", "×", "OK"])
+        ws.append(["フジクラ", 5803.0, 80.0, "購入済", None, "未確認"])
+        ws.append(["ＮＣＤ", 4783.0, 999.0, "検討中", "×", "OK"])
+        ws.append(["ＰＲＴＩＭＥＳ", 3922.0, None, "検討中", "△", "OK"])
+        ws = wb.create_sheet("買い時チェック")
+        ws.append(["企業名", "現在株価", "買いたい価格(採用)：手入力→希望利回り→1株配当÷「実績4期の最高利回り(下限3%)」", "注意点"])
+        ws.append(["山洋電気", 4855.0, 6666.7, "増配30%超の直後(過去の利回りと比べにくい)"])
+        ws.append(["ジャックス", 3405.0, 4024.1, "業績×"])
+        ws.append(["ベルパーク", 3210.0, 3096.8, "業績未確認 増配30%超の直後(過去の利回りと比べにくい)"])
+        ws.append(["パーク24", 1818.5, None, "業績×"])
+        ws.append(["ＮＣＤ", 2423.0, 1.0, "業績×"])
+        ws.append(["ＰＲＴＩＭＥＳ", 2298.0, None, "業績△"])
+        stocks = pa.parse_workbook(wb)
+        self.assertNotIn("5803", stocks)  # 「検討中」でない銘柄は入れない
+        sanyo = stocks["6516"]
+        self.assertEqual((sanyo["name"], sanyo["groups"], sanyo["div"], sanyo["caution"]), ("山洋電気", [pa.MASTER], 200.0, False))
+        self.assertAlmostEqual(pa.buy_target(sanyo), 6666.7)
+        self.assertAlmostEqual(pa.yield_of(sanyo, {"price": 4000.0}), 5.0)  # マスターの銘柄も、配当利回りを出す
+        self.assertEqual((stocks["8584"]["caution"], stocks["9441"]["caution"]), ("要注意", "未確認"))
+        self.assertEqual((pa.buy_target(stocks["4666"]), stocks["4666"]["judge"]), (None, "業績×"))  # 買いたい価格が無い銘柄は、業績チェックを書く
+        # Diego式にもある銘柄は、区分を足すだけ（買いたい価格・配当・注意はDiego式のまま）
+        ncd = stocks["4783"]
+        self.assertEqual((ncd["groups"], ncd["div"], ncd["caution"]), ([pa.DIEGO, pa.MASTER], 140.0, False))
+        self.assertAlmostEqual(pa.buy_target(ncd), 140 / 0.0426)
+        self.assertEqual((stocks["3922"]["groups"], stocks["3922"]["judge"]), ([pa.GROWTH, pa.MASTER], "業績△"))
+        import alert_image
+
+        cell = lambda **kw: alert_image.cells({"price": 1000.0, "change": -1.0, "dd": 12.0, "yield": None, **kw})["gap"][0]  # noqa: E731
+        self.assertEqual((cell(gap=-3.0, caution="要注意"), cell(gap=-3.0, caution="未確認"), cell(gap=-3.0, caution=True)), ("要注意", "未確認", "要確認"))
+
     def test_missing_tab_is_an_error(self):
         wb = self.workbook()
         del wb["成長株スクリーニング"]
@@ -318,7 +355,7 @@ class RunTest(unittest.TestCase):
         self.assertEqual(len(tools.sent), 1)
         self.assertIn("🔰 値下がりアラートを始めました（対象 2銘柄：Diego式 1／成長株 1）", tools.sent[0])
         self.assertIn("52週高値から：−40%以下 0／−30%台 0／−20%台 0／−15%台 1／−10%台 0（銘柄数）\n・アジアパイルHD −15.5%", tools.sent[0])
-        self.assertIn("配当利回り（Diego式）：4.5%以上 0／4%台 1（銘柄数）\n・アジアパイルHD 4.14%", tools.sent[0])
+        self.assertIn("配当利回り（Diego式・マスター）：4.5%以上 0／4%台 1（銘柄数）\n・アジアパイルHD 4.14%", tools.sent[0])
         self.assertEqual(tools.images, [])  # 初回の「いまの位置」は文章だけ
         # 引け後の分は、変化が無いので送っていない
         self.assertEqual(pa.load_state()["done"], {"midday": "2026-11-25", "close": "2026-11-25"})
