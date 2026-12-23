@@ -1,14 +1,15 @@
 """値下がりアラート：Diego式の銘柄と成長株が下がったときに、LINEで知らせる（price_alert.yml・`python app.py alert`）
 
 2026/11/25に追加。「値下がりしたタイミングで買いたいが、気づく仕組みがない」ための通知。AIは使わない（コスト0）。
-- 対象：スプシ「気になるテーマ株_一覧表」の「Diego式」タブ（判定が「×」の銘柄は除く）と「成長株スクリーニング」タブ
+- 対象：スプシ「気になるテーマ株_一覧表」の「Diego式」タブ（判定が「×」の銘柄は除く）と「成長株スクリーニング」タブ、
+  それに「マスター」タブの状況が「検討中」の銘柄（2026/12/23に追加。下がったら買いたい銘柄なのに、通知の対象から漏れていたため）
   スプシは会社のGoogleアカウントにあり、社外に公開できない（botからは読めない）ので、いまは alert_watchlist.json の一覧を使う。
   銘柄を入れかえたら scripts/make_alert_watchlist.py で作り直す。スプシを読めるようになれば、スプシのほうを先に使う
 - 回数：平日の昼休み（11:52ごろ。前場の終値）と、引け後（15:55ごろ。終値）の2回。知らせるものが無い回は送らない
 - 知らせる条件（数字は Variables で変えられる）
   1. 急落：前日比 -8%以上（1銘柄につき1日1回）
   2. 52週高値からの下げ：-10% / -15% / -20% / -30% / -40% の段階ごとに1回だけ
-  3. 配当利回り（Diego式だけ）：4.0% / 4.5% を超えたとき、段階ごとに1回だけ
+  3. 配当利回り（Diego式とマスター）：4.0% / 4.5% を超えたとき、段階ごとに1回だけ
   4. 相場全体の下げ：日経平均が -3%以上の日に、対象銘柄の下げ幅ランキングを1通（1日1回）
 - 「段階ごとに1回だけ」のやり直し：その段階より 3ポイント（利回りは0.2ポイント）戻ったら、次に同じ段階まで下がったときにもう一度知らせる
 - 初めて動かした回は、いまの位置（すでに -10%以下の銘柄など）を1通にまとめて送り、そこから先の変化だけを知らせる
@@ -18,6 +19,8 @@
   買いたい価格は、Diego式が「1株配当÷実績4期の最高利回り（下限3%）」（buy_target）。52週安値は使わない（2026/12/23にスプシの決め方が変わったので合わせた）。
   もう安くても、スプシの「決算の注意」が要確認の銘柄は「要確認」と書く。利回りのデータが無い銘柄は「—」。
   成長株は価格では見ず、スプシの判定（業績OK・注意あり・減益予想）をそのまま書く。画像を作れないときは、文章だけで送る
+  マスターの銘柄は、買い時チェックタブの「買いたい価格(採用)」をそのまま使う。もう安くても、注意点に配当性向・減配・業績×があれば「要注意」、
+  業績が未確認（要更新も含む）なら「未確認」と書く。買いたい価格が無い銘柄は、業績チェック（業績OK・業績△・業績×）を書く
 
 数字のあつかい
 - 株価は yfinance（Yahoo!ファイナンス。約20分遅れ）。配当で調整していない値を使う（証券アプリの前日比・52週高値と合わせるため）
@@ -41,7 +44,13 @@ FALLBACK_FILE = "alert_watchlist.json"  # スプシを読めないときに使�
 SHEET_ID = (os.environ.get("WATCHLIST_SHEET_ID") or "").strip()
 DIEGO_SHEET = (os.environ.get("ALERT_DIEGO_SHEET") or "Diego式").strip()
 GROWTH_SHEET = (os.environ.get("ALERT_GROWTH_SHEET") or "成長株スクリーニング").strip()
-DIEGO, GROWTH = "Diego", "成長"
+MASTER_SHEET = (os.environ.get("ALERT_MASTER_SHEET") or "マスター").strip()
+CHECK_SHEET = (os.environ.get("ALERT_CHECK_SHEET") or "買い時チェック").strip()  # マスターの銘柄の買いたい価格と注意点が出ているタブ
+DIEGO, GROWTH, MASTER = "Diego", "成長", "マスター"
+MASTER_STATUS = "検討中"  # マスタータブは、状況がこれの銘柄だけを対象にする
+# マスターの銘柄：買い時チェックの「注意点」にこの言葉があれば、もう安くても「買い時」と書かず、右の言葉を書く（上から順）
+MASTER_CAUTIONS = ((("配当性向", "減配", "業績×"), "要注意"), (("業績未確認", "要更新"), "未確認"))
+MASTER_JUDGES = {"○": "業績OK", "△": "業績△", "×": "業績×"}  # 買いたい価格が無いマスターの銘柄に書く言葉（業績チェックの印から）
 DIEGO_EXCLUDE_PREFIX = "×"  # Diego式タブの判定がこれで始まる銘柄（条件外）は対象にしない
 
 
@@ -144,6 +153,57 @@ def growth_judge(text):
     return ""
 
 
+def _first_row_table(ws):
+    """1行目が見出しのタブ（マスター・買い時チェック）の（見出し, 残りの行）"""
+    rows = ws.iter_rows(values_only=True)
+    header = [str(c).strip() if c is not None else "" for c in (next(rows, None) or ())]
+    return header, rows
+
+
+def _cell(row, i):
+    return row[i] if i is not None and len(row) > i else None
+
+
+def parse_master(wb, stocks):
+    """マスタータブの「検討中」の銘柄を stocks に足す。買いたい価格と注意点は、買い時チェックタブの値を使う。
+    Diego式にもある銘柄は、区分を足すだけ（買いたい価格はDiego式のまま）。タブが無ければ何もしない"""
+    if MASTER_SHEET not in wb.sheetnames or CHECK_SHEET not in wb.sheetnames:
+        print(f"「{MASTER_SHEET}」「{CHECK_SHEET}」タブが無いので、マスターの銘柄は対象に入れません")
+        return
+    header, rows = _first_row_table(wb[CHECK_SHEET])
+    i_name, i_target, i_note = _col(header, "企業名"), _col(header, prefix="買いたい価格(採用)"), _col(header, "注意点")
+    check = {}
+    for row in rows:
+        name = str(_cell(row, i_name) or "").strip()
+        if name:
+            check[name] = (_number(_cell(row, i_target)), str(_cell(row, i_note) or ""))
+    header, rows = _first_row_table(wb[MASTER_SHEET])
+    i_name, i_code, i_div = _col(header, "企業名"), _col(header, "証券コード"), _col(header, "1株配当")
+    i_status, i_perf = _col(header, "状況"), _col(header, prefix="業績チェック(")
+    if i_code is None or i_status is None:
+        raise WatchlistError(f"「{MASTER_SHEET}」タブに「証券コード」「状況」の列が見つかりません")
+    count = 0
+    for row in rows:
+        code = clean_code(_cell(row, i_code))
+        if not code or str(_cell(row, i_status) or "").strip() != MASTER_STATUS:
+            continue
+        name = str(_cell(row, i_name) or "").strip()
+        stock = stocks.setdefault(code, {"name": "", "groups": [], "div": None, "max_yield": None, "verdict": "", "caution": False, "judge": ""})
+        stock["name"] = stock["name"] or short_name(name) or code
+        stock["groups"].append(MASTER)
+        count += 1
+        if DIEGO in stock["groups"]:
+            continue
+        div = _number(_cell(row, i_div))
+        stock["div"] = div if div and div > 0 else None
+        target, note = check.get(name, (None, ""))
+        stock["target"] = target if target and target > 0 else None
+        stock["caution"] = next((label for words, label in MASTER_CAUTIONS if any(w in note for w in words)), False)
+        if not stock["target"]:
+            stock["judge"] = MASTER_JUDGES.get(str(_cell(row, i_perf) or "").strip(), "") or stock["judge"]
+    print(f"値下がりアラートの対象（{MASTER_SHEET}の{MASTER_STATUS}）: {count}件")
+
+
 def parse_workbook(wb):
     """スプシ（Excel形式）から、{コード: {name, groups, div, max_yield, verdict, caution, judge}} を作る。タブが無ければ WatchlistError"""
     stocks = {}
@@ -191,6 +251,7 @@ def parse_workbook(wb):
             value = _number(row[i_max]) if i_max is not None and len(row) > i_max else None
             if code in stocks and code not in no_target and value and value > 0:
                 stocks[code]["max_yield"] = round(value * 100 if value < 1 else value, 4)  # スプシは 0.0426 の形。％にそろえる
+    parse_master(wb, stocks)
     return stocks
 
 
@@ -222,7 +283,9 @@ def load_watchlist():
             code = clean_code(row.get("code"))
             if code:
                 div = _number(row.get("div"))
-                stocks[code] = {"name": short_name(row.get("name")) or code, "groups": list(row.get("groups") or [GROWTH]), "div": div, "max_yield": _number(row.get("max_yield")), "verdict": "", "caution": bool(row.get("caution")), "judge": str(row.get("judge") or "")}
+                stocks[code] = {"name": short_name(row.get("name")) or code, "groups": list(row.get("groups") or [GROWTH]), "div": div, "max_yield": _number(row.get("max_yield")), "verdict": "", "caution": row.get("caution") or False, "judge": str(row.get("judge") or "")}
+                if _number(row.get("target")):
+                    stocks[code]["target"] = _number(row.get("target"))
         if stocks:
             print(f"{FALLBACK_FILE} の銘柄一覧を使います: {len(stocks)}件")
             return stocks
@@ -339,16 +402,17 @@ def level_text(level):
 
 
 def yield_of(stock, q):
-    return stock["div"] / q["price"] * 100 if stock.get("div") and DIEGO in stock["groups"] else None
+    return stock["div"] / q["price"] * 100 if stock.get("div") and (DIEGO in stock["groups"] or MASTER in stock["groups"]) else None
 
 
 def buy_target(stock, q=None):
     """買いたい価格（スプシと同じ決め方。2026/12/23に変更）。出せないときは None
     Diego式：1株配当÷「実績4期の最高利回り（下限3%）」。52週安値は使わない。利回りのデータが無ければ出さない
-    成長株：出さない（スプシでは、価格ではなく注意の印で判定する）"""
+    成長株：出さない（スプシでは、価格ではなく注意の印で判定する）
+    マスター：買い時チェックタブの「買いたい価格(採用)」（一覧を作ったときの値）"""
     if DIEGO in stock["groups"] and stock.get("div") and stock.get("max_yield"):
         return stock["div"] / (max(stock["max_yield"], BUY_YIELD_FLOOR) / 100)
-    return None
+    return stock.get("target") or None  # マスターの銘柄は、買い時チェックタブの買いたい価格
 
 
 def buy_gap(stock, q):
@@ -378,7 +442,7 @@ def evaluate(stocks, quotes, state, day, nikkei):
         state["dd"][code], hit = step(state["dd"].get(code), q["dd"], DD_LEVELS, DD_RESET)
         if hit and not (first or new_code or dd_changed):  # 初回と、あとから足した銘柄は、いまの位置を記録するだけ
             hits["dd"].append((hit, code))
-        # 配当利回り（Diego式だけ）
+        # 配当利回り（Diego式とマスター）
         y = yield_of(stock, q)
         if y:
             new_code = code not in state["yield"]
@@ -404,7 +468,7 @@ def has_hits(hits):
 
 def table_row(code, stock, q, hot=()):
     """表の1行（alert_image.render に渡す形）"""
-    return {"code": code, "name": stock["name"], "groups": stock["groups"], "price": q["price"], "change": q["change"], "dd": q["dd"], "gap": buy_gap(stock, q), "caution": bool(stock.get("caution")), "judge": stock.get("judge") or "", "yield": yield_of(stock, q), "hot": set(hot)}
+    return {"code": code, "name": stock["name"], "groups": stock["groups"], "price": q["price"], "change": q["change"], "dd": q["dd"], "gap": buy_gap(stock, q), "caution": stock.get("caution") or False, "judge": stock.get("judge") or "", "yield": yield_of(stock, q), "hot": set(hot)}
 
 
 def build_sections(stocks, quotes, hits, nikkei):
@@ -422,7 +486,7 @@ def build_sections(stocks, quotes, hits, nikkei):
     for level in sorted({lv for lv, _ in hits["dd"]}, reverse=True):
         sections.append((f"52週高値から −{level_text(level)}%に到達", [row(c) for lv, c in hits["dd"] if lv == level]))
     for level in sorted({lv for lv, _ in hits["yield"]}, reverse=True):
-        sections.append((f"配当利回り {level_text(level)}%超え（Diego式）", [row(c) for lv, c in hits["yield"] if lv == level]))
+        sections.append((f"配当利回り {level_text(level)}%超え（Diego式・マスター）", [row(c) for lv, c in hits["yield"] if lv == level]))
     if hits["ranking"]:
         sections.append((f"相場全体の下げ（日経平均 {pct(nikkei['change'])}）：下げ幅ランキング", [row(c) for c in hits["ranking"]]))
     return sections
@@ -487,7 +551,7 @@ def position_lines(stocks, quotes):
         upper = y_bounds[i - 1] if i else None
         n = sum(1 for y, _ in yields if y >= level and (upper is None or y < upper))
         parts.append(f"{level_text(level)}%以上 {n}" if upper is None else f"{level_text(level)}%台 {n}")
-    lines += ["", "配当利回り（Diego式）：" + "／".join(parts) + "（銘柄数）"]
+    lines += ["", "配当利回り（Diego式・マスター）：" + "／".join(parts) + "（銘柄数）"]
     lines += [f"・{stocks[c]['name']} {y:.2f}%" for y, c in yields[:SEED_TOP]]
     return lines
 
@@ -578,7 +642,7 @@ def process(tools, state, slot, day, now, sleep=time.sleep):
             "",
             f"🔰 値下がりアラートを始めました（対象 {len(stocks)}銘柄：Diego式 {counts[DIEGO]}／成長株 {counts[GROWTH]}）",
             f"知らせる条件：前日比 −{level_text(DROP_PCT)}%以上／52週高値から −{'・−'.join(level_text(x) for x in DD_LEVELS)}%"
-            f"／配当利回り {'・'.join(level_text(x) for x in YIELD_LEVELS)}%超え（Diego式）／日経平均 −{level_text(MARKET_PCT)}%以上の日",
+            f"／配当利回り {'・'.join(level_text(x) for x in YIELD_LEVELS)}%超え（Diego式・マスター）／日経平均 −{level_text(MARKET_PCT)}%以上の日",
         ] + position_lines(stocks, quotes)
         state["seeded"] = day.isoformat()
     if has_hits(hits):
