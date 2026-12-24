@@ -114,6 +114,25 @@ class XQueueTest(unittest.TestCase):
 
         return x_queue.run(lambda: self.now, post, self.lines.append, sleep=sleep, relay=relay)
 
+    def test_earlier_item_added_while_waiting_is_posted_on_time(self):
+        # 8:29の予約を待っているあいだに、朝の回が7:21の予約を並べる（2026/12/24に実際に起きた。8:29まで気づかれずに遅れた）
+        today = datetime.date(2026, 11, 24)
+        x_queue.enqueue(today, [("08:29", "〇万円あったら", None)], "10:30")
+        old_sync = x_queue.sync
+
+        def arrive():
+            if self.now >= at(24, 6, 45) and not any(i["post"] == "朝の注目株" for i in x_queue.load()):
+                x_queue.sync = old_sync
+                x_queue.enqueue(today, [("07:21", "朝の注目株", None)], "09:30")
+                x_queue.sync = arrive
+
+        x_queue.sync = arrive
+        try:
+            self.run_queue(at(24, 6, 20))
+        finally:
+            x_queue.sync = old_sync
+        self.assertEqual([(t, p) for t, p, _ in self.posted], [("07:21", "朝の注目株"), ("08:29", "〇万円あったら")])
+
     def test_first_post_waits_until_its_time(self):
         waited = []
         day = datetime.date(2026, 11, 16)
