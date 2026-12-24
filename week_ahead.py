@@ -14,6 +14,7 @@ import news_posts
 
 WEEKDAYS = "月火水木金土日"
 PER_DAY = 6  # 1日に名前を出す会社の数
+X_BASE, X_UNTIL = "17:12", "21:00"  # Xに出す時刻（日ごとに数分ずらす）と、遅れたときに見送る時刻
 
 
 def next_week(today):
@@ -80,6 +81,22 @@ def build(tools, today, watch=()):
     return "\n".join(lines)[:4900]
 
 
+def x_post(tools, today):
+    """Xに出す「来週の予定」（2026/12/23に追加）。LINEと同じ予定を一覧で並べる。
+    ウォッチ・保有銘柄の★と並べ替えは使わない（自分の銘柄を表に出さない）。出典と注意書きの行も付けない"""
+    days = next_week(today)
+    earnings = earnings_lines(tools, days, set())
+    schedule = schedule_lines(tools, days)
+    if not earnings and not schedule:
+        return ""
+    lines = [f"来週（{days[0].month}/{days[0].day}〜{days[-1].month}/{days[-1].day}）の予定🗓"]
+    if schedule:
+        lines += ["", "【日程】"] + schedule
+    if earnings:
+        lines += ["", "【決算発表】"] + earnings
+    return "\n".join(lines)
+
+
 def run(tools, today):
     watch = set()
     try:
@@ -92,3 +109,10 @@ def run(tools, today):
         print("来週の予定を送りました")
     else:
         print("来週の予定はありませんでした")
+    # Xにも、17:15ごろに一覧で出す（x_queue.yml の回が出す）
+    try:
+        post = x_post(tools, today)
+        if post:
+            tools.x_queue.enqueue(today, [(tools.x_queue.slot_time(today, X_BASE), post, None)], X_UNTIL)
+    except Exception as e:
+        print("来週の予定（X用）は並べられませんでした:", e)
