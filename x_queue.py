@@ -201,8 +201,13 @@ def run(now_fn, post_fn, notify, enabled=True, early_limit_min=300, sleep=time.s
             print(f"次の予約（{due:%H:%M}）まで{wait_sec / 60:.0f}分あるので、この回はここで終わります（あとの回に任せます）")
             return
         if wait_sec > 0:
-            print(f"{due:%H:%M}まで{wait_sec / 60:.0f}分待ちます")
-            sleep(wait_sec)
+            # 長い待ちは区切って、そのたびに最新の記録を取り直す（2026/12/24。待っているあいだに、もっと早い時刻の予約が
+            # あとから並ぶことがある。区切らないと、朝7:21の予約が、次の予約の8:29まで気づかれずに遅れた）
+            chunk = min(wait_sec, RELAY_CHECK_MIN * 60)
+            print(f"{due:%H:%M}まで{wait_sec / 60:.0f}分待ちます" + ("" if chunk == wait_sec else f"（{chunk / 60:.0f}分ごとに予約を見直します）"))
+            sleep(chunk)
+            if chunk < wait_sec:
+                continue
         if key:
             waited_anchors.add(key)
             continue
