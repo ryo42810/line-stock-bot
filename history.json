@@ -1,148 +1,4 @@
 {
- "2026-10-28": [
-  {
-   "code": "285A",
-   "name": "キオクシアホールディングス",
-   "category": "好材料",
-   "price": 12605.0,
-   "buy": false,
-   "headline": "SK Hynixの好決算に連動、半導体需要堅調の見通し",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "6976",
-   "name": "太陽誘電",
-   "category": "好材料",
-   "price": 8587.0,
-   "buy": false,
-   "headline": "半導体需要回復の恩恵を受ける電子部品関連",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "6668",
-   "name": "アドテック プラズマ テクノロジー",
-   "category": "好材料",
-   "price": 4800.0,
-   "buy": false,
-   "headline": "半導体製造装置メーカー、ハイテク好調が追い風",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4186",
-   "name": "東京応化工業",
-   "category": "好材料",
-   "price": 7750.0,
-   "buy": false,
-   "headline": "半導体向け材料需要の増加で業績好調",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "6988",
-   "name": "日東電工",
-   "category": "好材料",
-   "price": 3600.0,
-   "buy": false,
-   "headline": "データセンター・半導体向け部材需要が好調",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "4894",
-   "name": "クオリプス",
-   "category": "好材料",
-   "price": 7050.0,
-   "buy": false,
-   "headline": "脊髄損傷の再生医療製品が厚労省に本承認予定",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "5029",
-   "name": "サークレイス",
-   "category": "好材料",
-   "price": 2014.0,
-   "buy": false,
-   "headline": "ヒルハウス系HHH1による1株2020円のTOB実施",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "8697",
-   "name": "日本取引所グループ",
-   "category": "好材料",
-   "price": 2088.0,
-   "buy": true,
-   "headline": "26年9月中間は増収増益、売買代金が過去最高",
-   "yutai": "不明",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3769",
-   "name": "GMOペイメントゲートウェイ",
-   "category": "好材料",
-   "price": 8315.0,
-   "buy": false,
-   "headline": "親会社サイバー攻撃事案で関心高まる、決済プラットフォーム企業",
-   "yutai": "GMOクリック証券における自社株式買付代金×0.03％相当のビットコイン（上限10,000円）",
-   "kenri_months": [
-    3,
-    9
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "3038",
-   "name": "神戸物産",
-   "category": "優待",
-   "price": 2963.0,
-   "buy": false,
-   "headline": "10月末権利確定、飲食料品等の魅力的な優待",
-   "yutai": "業務スーパーのGyomuca取扱い店舗で利用可能カード（3年未満1,000～15,000円分、3年以上3,000～20,000円分）",
-   "kenri_months": [
-    10
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "212A",
-   "name": "フィットイージー",
-   "category": "優待",
-   "price": 2770.0,
-   "buy": false,
-   "headline": "10月末権利確定、スポーツ・買い物券など多様な優待",
-   "yutai": "①会費割引6,000～25,000円分 ②月額割引1,000～4,000円 ③ビジター券4～16枚、長期保有でQUOカード10,000円又は体組成計相当",
-   "kenri_months": [
-    10
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "6574",
-   "name": "5 コンヴァノ +13.04 %",
-   "category": "買い場候補",
-   "price": 92.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "①1,000～5,000円相当 ②6,500～32,500円相当（2026年9月末で廃止）",
-   "kenri_months": [
-    3,
-    9
-   ],
-   "kenri_day": 0
-  }
- ],
  "2026-10-29": [
   {
    "code": "6857",
@@ -10223,6 +10079,149 @@
    "yutai": "ハミガキ粉・長期保存食品セット・自社商品券2,500円から選択（1年以上継続保有）",
    "kenri_months": [
     11
+   ],
+   "kenri_day": 0
+  }
+ ],
+ "2026-12-28": [
+  {
+   "code": "6630",
+   "name": "ヤーマン",
+   "category": "好材料",
+   "price": 494.0,
+   "buy": true,
+   "headline": "通期連結業績予想を上方修正、株主優待制度の変更も発表",
+   "yutai": "自社直営店・直販Webで使える割引（100株・1年未満は30%割引、最大割引5,000円）。長期保有で拡充",
+   "kenri_months": [
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "6982",
+   "name": "リード",
+   "category": "好材料",
+   "price": 572.0,
+   "buy": false,
+   "headline": "配当方針を変更し配当予想を増配に修正",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "1813",
+   "name": "不動テトラ",
+   "category": "懸念材料",
+   "price": 2947.0,
+   "buy": false,
+   "headline": "2027年3月期の期末配当予想を無配に修正",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4060",
+   "name": "rakumo",
+   "category": "懸念材料",
+   "price": 1120.0,
+   "buy": true,
+   "headline": "子会社の減損損失計上と株式譲渡、通期予想を修正",
+   "yutai": "500株以上でデジタルギフト7,500円分（PayPayマネーライト等から選択）",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "6612",
+   "name": "バルミューダ",
+   "category": "懸念材料",
+   "price": 394.0,
+   "buy": false,
+   "headline": "北米での製品販売を当面休止、特別損失の計上見込み",
+   "yutai": "100株以上で自社オンラインストア・直営店で使える優待1枚（内容詳細不明）",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "2370",
+   "name": "メディネット",
+   "category": "懸念材料",
+   "price": 16.0,
+   "buy": false,
+   "headline": "希望退職募集の実施結果を公表し特別損失が発生",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "2685",
+   "name": "アンドエスティHD",
+   "category": "決算",
+   "price": 2766.0,
+   "buy": true,
+   "headline": "本日第3四半期決算を発表予定のプライム銘柄",
+   "yutai": "アダストリアグループ店舗で使える優待1,500円分（2年以上保有で2,500円）",
+   "kenri_months": [
+    2,
+    8
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4825",
+   "name": "ウェザーニューズ",
+   "category": "決算",
+   "price": 1802.0,
+   "buy": false,
+   "headline": "本日第2四半期決算を発表予定のプライム銘柄",
+   "yutai": "ウェザーニュースProの有料コンテンツ約半年分利用権1名分（参考月額680円）",
+   "kenri_months": [
+    5,
+    11
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "3549",
+   "name": "クスリのアオキホールディングス",
+   "category": "決算",
+   "price": 5319.0,
+   "buy": false,
+   "headline": "本日第2四半期決算を発表予定、ドラッグストア大手",
+   "yutai": "不明",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "8011",
+   "name": "三陽商会",
+   "category": "決算",
+   "price": 1175.0,
+   "buy": true,
+   "headline": "本日第3四半期決算を発表予定のプライム銘柄",
+   "yutai": "300株以上で株主優待セール案内。8月末600株以上で2,500pt、長期保有で拡充",
+   "kenri_months": [
+    2,
+    8
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "2702",
+   "name": "日本マクドナルドホールディングス",
+   "category": "優待",
+   "price": 9994.0,
+   "buy": false,
+   "headline": "12月末権利の食事券優待、優待人気ランキング上位",
+   "yutai": "1年以上継続保有でバーガー・サイド・ドリンク引換券6枚ずつの冊子1冊（100株）",
+   "kenri_months": [
+    6,
+    12
    ],
    "kenri_day": 0
   }
