@@ -129,6 +129,8 @@ def to_entries(messages, kind):
 
 def toggle_heading(entry, now):
     label = LABELS.get(entry["kind"], entry["kind"])
+    if entry.get("undelivered"):
+        label = f"【LINE未着】{label}"
     if entry["kind"] == "通知":
         return f"{label}｜{entry['title']}"[:TEXT_LIMIT]
     title = entry["title"] if len(entry["title"]) <= TITLE_LIMIT else entry["title"][:TITLE_LIMIT] + "…"
@@ -237,8 +239,9 @@ def find_or_create_day_page(token, db_id, day):
     return res.json()["id"], 0
 
 
-def log_messages(messages, now=None):
-    """LINEに送ったメッセージをNotionに転記する。失敗してもエラーにしない"""
+def log_messages(messages, now=None, undelivered=False):
+    """LINEに送ったメッセージをNotionに転記する。失敗してもエラーにしない。
+    undelivered=True は、LINEに送れなかったもの（見出しの頭に「LINE未着」を付ける）"""
     token = (os.environ.get("NOTION_TOKEN") or "").strip()
     page_id = page_id_from(os.environ.get("NOTION_PAGE_ID"))
     if not token or not page_id:
@@ -251,7 +254,7 @@ def log_messages(messages, now=None):
         db_id = find_or_create_db(token, page_id)
         day_page, count = find_or_create_day_page(token, db_id, now.date())
         headers = _headers(token)
-        toggles = [toggle_block(e, now) for e in entries]
+        toggles = [toggle_block({**e, "undelivered": undelivered}, now) for e in entries]
         for i in range(0, len(toggles), 10):  # 1回の追加は10通ずつ（中身の数の上限にかからないように）
             res = requests.patch(f"{API}/blocks/{day_page}/children", headers=headers, json={"children": toggles[i : i + 10]}, timeout=30)
             if res.status_code != 200:
