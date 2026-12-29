@@ -105,8 +105,8 @@ def run(tools, today):
         print("ウォッチ銘柄（スプシ）は読めませんでした:", e)
     text = build(tools, today, watch)
     if text:
-        tools.send_line_text(text)
-        print("来週の予定を送りました")
+        if tools.send_line_text(text):
+            print("来週の予定を送りました")
     else:
         print("来週の予定はありませんでした")
     # Xにも、17:15ごろに一覧で出す（x_queue.yml の回が出す）

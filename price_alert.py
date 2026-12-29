@@ -28,6 +28,7 @@
 - 配当利回りは、スプシのDiego式タブにある1株配当 ÷ いまの株価
 - 売買のすすめは書かない。事実（株価・下げ幅・利回り・開示のタイトル）だけを並べる
 """
+import copy
 import datetime
 import io
 import json
@@ -38,6 +39,8 @@ import traceback
 import unicodedata
 
 import requests
+
+from line_send import LineSendError
 
 STATE_FILE = "alert_state.json"
 FALLBACK_FILE = "alert_watchlist.json"  # スプシを読めないときに使う銘柄一覧（あれば）
@@ -677,6 +680,17 @@ def next_slot(now, done, is_holiday):
     return None
 
 
+def process_or_restore(tools, state, slot, day, now, sleep):
+    """process と同じ。LINEに送れなかったら、記録を送る前に戻す（届いていない知らせを「知らせた」扱いにしない。2026/12/29）"""
+    before = copy.deepcopy(state)
+    try:
+        return process(tools, state, slot, day, now, sleep)
+    except LineSendError:
+        state.clear()
+        state.update(before)
+        raise
+
+
 def notify_once(tools, state, key, day, text):
     """同じ知らせは1日1回だけ送る（1時間おきの回が、同じ内容を何度も送らないように）"""
     if state.get(key) == day.isoformat():
@@ -693,7 +707,7 @@ def run(tools, now_fn, scheduled, sleep=time.sleep):
     state = load_state()
     if not scheduled:  # 手動実行は、待たずにいまの値で動かす
         try:
-            process(tools, state, "manual", None, started, sleep)
+            process_or_restore(tools, state, "manual", None, started, sleep)
         finally:
             save_state(state)
         return
@@ -713,7 +727,11 @@ def run(tools, now_fn, scheduled, sleep=time.sleep):
             sleep(wait_sec)
             continue
         try:
-            ok = process(tools, state, slot, day, now, sleep)
+            ok = process_or_restore(tools, state, slot, day, now, sleep)
+        except LineSendError as e:
+            # 記録は送る前に戻してあるので、条件に当たったままなら次の回（昼→引け後→翌日）でもう一度知らせる
+            print(f"{e}。知らせた印は付けずに、次の回でもう一度送ります")
+            ok = True
         except WatchlistError as e:
             print("対象の銘柄を読めませんでした:", e)
             notify_once(tools, state, "warned", now.date(), f"⚠️ 値下がりアラート：対象の銘柄を読めませんでした。\n{e}\n\nスプシ「気になるテーマ株_一覧表」の共有と、タブ名（{DIEGO_SHEET}／{GROWTH_SHEET}）を確認してください。")

@@ -26,6 +26,7 @@ import news_posts
 import chumoku_posts
 import x_queue
 import kyokan_posts
+import line_send
 import quick_posts
 import note_topics
 import notion_log
@@ -1080,19 +1081,38 @@ def build_bubble(stock, today, market_closed):
     }
 
 
+LINE_FAILED = False  # この回に、LINEへ送れなかったものがあるか
+
+
 def push_line(messages):
-    url = "https://api.line.me/v2/bot/message/push"
-    headers = {
-        "Content-Type": "application/json",
-        "Authorization": f"Bearer {LINE_ACCESS_TOKEN}",
-    }
-    for i in range(0, len(messages), 5):  # LINEは1回の送信で5メッセージまで
-        res = requests.post(url, headers=headers, data=json.dumps({"to": USER_ID, "messages": messages[i : i + 5]}))
-        print("送信ステータス:", res.status_code)
-        if res.status_code != 200:
-            print("レスポンス:", res.text)
-            raise RuntimeError(f"LINE送信失敗: {res.status_code}")
+    """LINEに送り、同じ内容をNotionにも転記する。送れなくてもNotionには残してから、LineSendError を出す"""
+    global LINE_FAILED
+    try:
+        line_send.push(LINE_ACCESS_TOKEN, USER_ID, messages)
+    except line_send.LineSendError:
+        LINE_FAILED = True
+        notion_log.log_messages(messages, undelivered=True)
+        raise
     notion_log.log_messages(messages)  # 送った内容をNotionにも転記（失敗してもbotは止めない）
+
+
+def deliver(messages):
+    """LINEに送れなくても止めない。Xへの投稿と「配信済み」の記録まで進め、AIで作り直さないようにする（2026/12/29）"""
+    try:
+        push_line(messages)
+        return True
+    except line_send.LineSendError as e:
+        print(f"{e}。LINE以外（Notion・X・配信の記録）は続けます")
+        return False
+
+
+def exit_if_line_failed():
+    """LINEに送れなかった回は、全部終わってから失敗で終わる（GitHub上で気づけるように）。
+    LINEでの失敗の知らせも届かないので、ワークフロー側の知らせは止める"""
+    if LINE_FAILED:
+        open(NOTIFIED_FLAG, "w").close()
+        print("LINEに送れなかったものがあるので、この回は失敗として終わります")
+        sys.exit(1)
 
 
 def send_line_flex_message(stocks, market_bubble, today, market_closed, extra_messages=()):
@@ -1111,11 +1131,11 @@ def send_line_flex_message(stocks, market_bubble, today, market_closed, extra_me
                 "contents": {"type": "carousel", "contents": chunk},
             }
         )
-    push_line(messages + list(extra_messages))
+    deliver(messages + list(extra_messages))
 
 
 def send_line_text(text):
-    push_line([{"type": "text", "text": text}])
+    return deliver([{"type": "text", "text": text}])
 
 
 # ---------------------------------------------------------------
@@ -2097,7 +2117,7 @@ def run_evening(today, allow_x=True):
     if not messages:
         print("送る内容がありません")
         return
-    push_line(messages)
+    deliver(messages)
     mark_done("evening", today)
     print_cost()
 
@@ -2140,6 +2160,7 @@ def main():
         if mode == "alert":
             # 値下がりアラート（平日の昼休みと引け後）。記録は alert_state.json に分けて持つ。AIは使わない
             price_alert.run(sys.modules[__name__], now_jst, scheduled)
+            exit_if_line_failed()
             return
         if mode == "replies":
             # Xのリプ案（平日10:00・13:00・18:00）。記録は replies_state.json に分けて持つ
@@ -2190,6 +2211,7 @@ def main():
                 state = note_topics.load_state()
                 state["done"] = day.isoformat()
                 note_topics.save_state(state)
+            exit_if_line_failed()
             return
         day, allow_x = schedule_gate(mode, now_jst(), scheduled, load_state()["done"].get(mode, ""))
         if day is None:
@@ -2201,6 +2223,7 @@ def main():
         run_evening(day, allow_x) if mode == "evening" else run(day, allow_x)
         if scheduled:
             mark_done(mode, day)  # 休場日など、送るものが無かった日も「済み」にする
+        exit_if_line_failed()
     except Exception as e:
         traceback.print_exc()
         try:
