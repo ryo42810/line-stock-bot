@@ -1,156 +1,4 @@
 {
- "2026-11-02": [
-  {
-   "code": "7537",
-   "name": "丸文",
-   "category": "好材料",
-   "price": 1780.0,
-   "buy": false,
-   "headline": "配当予想を増配修正、20%超高騰",
-   "yutai": "キャッシュレスポイント交換、100株以上1,000円相当、500株以上3,000円相当、継続保有1年以上",
-   "kenri_months": [
-    3,
-    9
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "5333",
-   "name": "ＮＧＫ",
-   "category": "好材料",
-   "price": 4613.0,
-   "buy": false,
-   "headline": "中間配当及び期末配当予想を増配修正",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "8137",
-   "name": "サンワテクノス",
-   "category": "好材料",
-   "price": 4180.0,
-   "buy": true,
-   "headline": "通期連結業績を上方修正、中間配当増配",
-   "yutai": "電子ギフト、100株以上2,000円分、200株以上5,000円分、400株以上10,000円分、800株以上20,000円分",
-   "kenri_months": [
-    3
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "8035",
-   "name": "東エレク",
-   "category": "懸念材料",
-   "price": 9514.0,
-   "buy": false,
-   "headline": "AI・半導体相場過熱修正で下押し圧力強い",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "7735",
-   "name": "スクリーンＨ",
-   "category": "懸念材料",
-   "price": 11375.0,
-   "buy": false,
-   "headline": "インテル急落で半導体関連が連鎖安",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "6752",
-   "name": "パナソニックＨＤ",
-   "category": "好材料",
-   "price": 3548.0,
-   "buy": false,
-   "headline": "配当予想を増配修正、利益改善続く",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "9020",
-   "name": "ＪＲ東",
-   "category": "好材料",
-   "price": 3638.0,
-   "buy": false,
-   "headline": "業績予想及び配当予想を修正、増配",
-   "yutai": "割引券、300株以上1枚、以降株数に応じて増加、最大250枚",
-   "kenri_months": [
-    3,
-    9
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "8704",
-   "name": "トレイダーズＨＤ",
-   "category": "好材料",
-   "price": 1215.0,
-   "buy": true,
-   "headline": "通期連結業績予想を上方修正",
-   "yutai": "なし",
-   "kenri_months": [],
-   "kenri_day": 0
-  },
-  {
-   "code": "3542",
-   "name": "ベガコーポレーション",
-   "category": "好材料",
-   "price": 1535.0,
-   "buy": false,
-   "headline": "業績及び配当予想を修正、15%超上昇",
-   "yutai": "LOWYA5,000円分割引クーポン、100株以上",
-   "kenri_months": [
-    3
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "6029",
-   "name": "アトラグループ",
-   "category": "懸念材料",
-   "price": 229.0,
-   "buy": true,
-   "headline": "フィジカルAI分野に参入でストック高",
-   "yutai": "電子ギフト、100株以上4,800円相当",
-   "kenri_months": [
-    12
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "3648",
-   "name": "ＡＧＳ",
-   "category": "買い場候補",
-   "price": 1031.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "VJAギフトカード・QUOカード、200株以上継続保有1年以上2,000円分(3月9月各1,000円)、500株以上2,000円分(各1,000円)または3,000円分(各1,500円)、1,000株以上3,000円分(各1,500円)または5,000円分(各2,500円)",
-   "kenri_months": [
-    3,
-    9
-   ],
-   "kenri_day": 0
-  },
-  {
-   "code": "3788",
-   "name": "5 ＧＭＯＧＳ -14.40 %",
-   "category": "買い場候補",
-   "price": 2396.0,
-   "buy": true,
-   "headline": "",
-   "yutai": "ビットコイン付与(上限10,000円)、100株以上、継続保有半年以上",
-   "kenri_months": [
-    6,
-    12
-   ],
-   "kenri_day": 0
-  }
- ],
  "2026-11-03": [
   {
    "code": "9504",
@@ -9615,6 +9463,167 @@
    "headline": "当社株式の上場廃止のお知らせ",
    "yutai": "不明",
    "kenri_months": [],
+   "kenri_day": 0
+  }
+ ],
+ "2027-01-02": [
+  {
+   "code": "4288",
+   "name": "アズジェント",
+   "category": "好材料",
+   "price": 1325.0,
+   "buy": false,
+   "headline": "グーグル生成AIコード流出でセキュリティ株物色、年初来高値",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3788",
+   "name": "GMOグローバルサイン・ホールディングス",
+   "category": "好材料",
+   "price": 3460.0,
+   "buy": false,
+   "headline": "グーグル・ジェミニのコード流出でサイバー防衛需要再燃、9%超高",
+   "yutai": "半年以上継続保有で自社株買付代金×0.03%相当のビットコイン（上限1万円）、GMO商材利用時のポイント",
+   "kenri_months": [
+    6
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "4612",
+   "name": "日本ペイントホールディングス",
+   "category": "好材料",
+   "price": 1542.0,
+   "buy": false,
+   "headline": "米系大手証券がレーティング強気に引上げ、目標株価1,850円",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4967",
+   "name": "小林製薬",
+   "category": "好材料",
+   "price": 6942.0,
+   "buy": false,
+   "headline": "非上場化を提案する日系ファンドが11%強の株式取得へ",
+   "yutai": "5,000円相当の自社製品詰め合わせ（または寄付）、自社通販10%割引。3年以上300株以上で特産品カタログ",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7014",
+   "name": "名村造船所",
+   "category": "好材料",
+   "price": 4450.0,
+   "buy": false,
+   "headline": "香港オアシスの5%超保有が判明、2カ月ぶり高値",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "3727",
+   "name": "アプリックス",
+   "category": "好材料",
+   "price": 147.0,
+   "buy": false,
+   "headline": "米AI企業と合弁会社設立へ基本合意、ストップ高",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "7803",
+   "name": "ブシロード",
+   "category": "好材料",
+   "price": 525.0,
+   "buy": false,
+   "headline": "SBIHDと資本業務提携、IP展開・TCG事業を強化",
+   "yutai": "グループ主催有料イベントへの招待（抽選）、12月末に保有株数に応じたポイント（100株で500ポイント）",
+   "kenri_months": [
+    6,
+    12
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "7068",
+   "name": "フィードフォースグループ",
+   "category": "好材料",
+   "price": 650.0,
+   "buy": false,
+   "headline": "中間・期末配当を各10円増額し年間40円へ、S高買い気配",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "9219",
+   "name": "ギックス",
+   "category": "懸念材料",
+   "price": 509.0,
+   "buy": true,
+   "headline": "中間配当を無配に修正、期末配当も未定でストップ安",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "4420",
+   "name": "イーソル",
+   "category": "懸念材料",
+   "price": 814.0,
+   "buy": false,
+   "headline": "12/30に当社株式の上場廃止を開示",
+   "yutai": "なし",
+   "kenri_months": [],
+   "kenri_day": 0
+  },
+  {
+   "code": "8267",
+   "name": "イオン",
+   "category": "優待",
+   "price": 1184.0,
+   "buy": true,
+   "headline": "2月末権利の買い物優待、優待人気ランキング3位",
+   "yutai": "オーナーズカードで買物金額の1%返金（100株）、感謝デー5%OFF、イオンラウンジ利用等",
+   "kenri_months": [
+    2,
+    8
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "3387",
+   "name": "クリエイト・レストランツ・ホールディングス",
+   "category": "優待",
+   "price": 864.0,
+   "buy": true,
+   "headline": "2月末権利の食事券優待、最低投資金額は約8.6万円",
+   "yutai": "グループ店舗で使える食事優待券1,500円分（100株）、長期保有で追加あり",
+   "kenri_months": [
+    2,
+    8
+   ],
+   "kenri_day": 0
+  },
+  {
+   "code": "1928",
+   "name": "積水ハウス",
+   "category": "優待",
+   "price": 3352.0,
+   "buy": false,
+   "headline": "1月末権利の飲食料品優待、配当利回り4.33%",
+   "yutai": "魚沼産コシヒカリ（新米）5kg（1,000株以上）",
+   "kenri_months": [
+    1
+   ],
    "kenri_day": 0
   }
  ]
